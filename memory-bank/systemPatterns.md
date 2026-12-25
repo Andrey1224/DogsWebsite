@@ -125,6 +125,8 @@
 - **Default OG image**: `lib/seo/metadata.ts` → `DEFAULT_IMAGE = '/images/home/hero/puppy-play.webp'`. Override per-page via the `image` option in `buildMetadata`.
 - **Business profile fallback**: `lib/config/business.ts` `DEFAULT_ADDRESS` uses `postalCode: '35622'` (Falkville, AL). Do not use Montgomery (36117).
 - **Address privacy**: the public location is a constant, never an env var. Do not add a street address, coordinates, `streetAddress`, or `geo` anywhere in the site, docs, or tests (`docs/adr-address-privacy.md`).
+- **Reviews**: real customer reviews only, never sample data as a fallback. Add them in `lib/reviews/curated-reviews.ts` or `/admin/reviews`; the site has no public review form.
+- **Admin server actions**: every action must call `getAdminSession()` itself. The middleware only guards page URLs.
 - **Emails in server actions and webhooks**: await delivery (`Promise.allSettled`) before returning. Fire-and-forget promises can be dropped when the serverless function freezes. A delivery failure must not fail the request.
 - **Dates in client components**: format date-only values with `timeZone: 'UTC'`. Using the viewer's zone shifts the day and causes hydration error #418.
 

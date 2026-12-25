@@ -24,6 +24,9 @@ import { getFaqSchema } from '@/lib/seo/structured-data';
 import { getFeaturedReviews } from '@/lib/reviews/queries';
 import type { Review } from '@/lib/reviews/types';
 
+// Recover if the reviews could not be loaded when the page was built.
+export const revalidate = 3600;
+
 // Dynamic imports for below-the-fold components to reduce initial bundle size
 // These components load in a separate chunk, improving Time to Interactive (TTI)
 const FaqAccordion = dynamic(

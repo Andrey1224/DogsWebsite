@@ -2,7 +2,7 @@
  * Reviews Page Tests
  *
  * Tests the Reviews page rendering, accessibility, and structured data.
- * Tests new dark UI with masonry grid and review form.
+ * Tests new dark UI with masonry grid and Google review links.
  */
 
 import { render, screen } from '@testing-library/react';
@@ -23,10 +23,6 @@ vi.mock('@/lib/reviews/queries', () => ({
         : Number((reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)),
     reviewCount: reviews.length,
   }),
-}));
-
-vi.mock('@/components/reviews/review-form', () => ({
-  ReviewForm: () => <div data-testid="review-form">Review Form</div>,
 }));
 
 import ReviewsPage from './page';
@@ -131,10 +127,36 @@ describe('Reviews Page', () => {
     expect(screen.queryByText(/From Facebook review/i)).not.toBeInTheDocument();
   });
 
-  it('renders the submission form', async () => {
+  it('sends reviewers to Google instead of collecting reviews on the site', async () => {
+    const { container } = await renderReviewsPage();
+
+    expect(screen.getByRole('link', { name: /Leave a Google review/i })).toHaveAttribute(
+      'href',
+      'https://g.page/r/Ce15ECRiPDKREAE/review',
+    );
+    expect(container.querySelector('form')).toBeNull();
+  });
+
+  it('labels Google reviews and shows their real rating', async () => {
+    mocks.getPublishedReviews.mockResolvedValue([
+      {
+        id: 'google-1',
+        source: 'google',
+        isPublished: true,
+        isFeatured: false,
+        authorName: 'Test Author',
+        rating: 3,
+        body: 'Test body',
+        photoUrls: [],
+        createdAt: '2026-12-01T00:00:00.000Z',
+        updatedAt: '2026-12-01T00:00:00.000Z',
+      },
+    ]);
     await renderReviewsPage();
 
-    expect(screen.getByTestId('review-form')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Google review/i })).toBeInTheDocument();
+    const stars = screen.getByRole('img', { name: '3 out of 5 stars' });
+    expect(stars.querySelectorAll('.fill-orange-400')).toHaveLength(3);
   });
 
   it('shows empty state when no reviews', async () => {
@@ -142,10 +164,7 @@ describe('Reviews Page', () => {
 
     await renderReviewsPage();
 
-    expect(screen.getByText(/No reviews published yet/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/Once we approve the first story it will appear here/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText('Read our reviews on Google')).toBeInTheDocument();
   });
 
   it('renders breadcrumbs (sr-only for SEO)', async () => {

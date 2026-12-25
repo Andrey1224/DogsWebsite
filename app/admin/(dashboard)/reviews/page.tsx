@@ -11,14 +11,24 @@ export default async function AdminReviewsPage() {
           Admin Console
         </p>
         <div>
-          <h2 className="text-3xl font-bold">Review moderation</h2>
+          <h2 className="text-3xl font-bold">Reviews</h2>
           <p className="text-sm text-slate-400">
-            Publish, feature, edit, or delete customer stories.
+            Add, publish, feature, edit, or delete customer reviews. Reviews added in the site code
+            are not listed here.
           </p>
         </div>
       </div>
 
-      <ReviewAdminPanel initialReviews={reviews} />
+      {reviews ? (
+        <ReviewAdminPanel initialReviews={reviews} />
+      ) : (
+        <p
+          role="alert"
+          className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-100"
+        >
+          Reviews could not be loaded. Refresh the page in a minute.
+        </p>
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Star, MapPin, Quote } from 'lucide-react';
 
 import type { Review } from '@/lib/reviews/types';
+import { BUSINESS_PROFILE } from '@/lib/config/business';
 import { isRemoteImage } from '@/lib/utils/images';
 
 type ReviewCardProps = {
@@ -29,7 +30,9 @@ export function ReviewCard({ review, variant = 'full' }: ReviewCardProps) {
             <Star
               key={index}
               size={14}
-              className="fill-orange-400 text-orange-400"
+              className={
+                index < review.rating ? 'fill-orange-400 text-orange-400' : 'text-slate-600'
+              }
               aria-hidden="true"
             />
           ))}
@@ -43,7 +46,7 @@ export function ReviewCard({ review, variant = 'full' }: ReviewCardProps) {
 
       {/* Review text */}
       <p
-        className={`mb-6 text-sm leading-relaxed text-slate-300 ${isCompact ? 'line-clamp-4' : ''}`}
+        className={`mb-6 whitespace-pre-line text-sm leading-relaxed text-slate-300 ${isCompact ? 'line-clamp-4' : ''}`}
       >
         &ldquo;{review.body}&rdquo;
       </p>
@@ -87,6 +90,17 @@ export function ReviewCard({ review, variant = 'full' }: ReviewCardProps) {
               </>
             ) : null}
           </div>
+          {review.source === 'google' ? (
+            <a
+              href={BUSINESS_PROFILE.googleProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-slate-400! underline underline-offset-2 hover:text-white!"
+            >
+              Google review
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : null}
         </div>
       </div>
     </article>

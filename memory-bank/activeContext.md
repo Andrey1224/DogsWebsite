@@ -45,14 +45,24 @@ Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no 
 
 **Open question:** Stripe docs say `statement_descriptor` returns an error for card charges and to use `statement_descriptor_suffix`. Two live $1 charges succeeded with this field in Aug 2026, so the parameter was kept. Check the account descriptor in the Stripe Dashboard.
 
-## Form Friction Fix, Dec 25, 2026 (`EBL-T-016b`, `EBL-T-016h`) — local on `dev`, not deployed
+## Form Friction Fix, Dec 25, 2026 (`EBL-T-016b`, `EBL-T-016h`) — live (PR #33)
 
 - **Bug:** after any validation error the contact form could not be resubmitted. React resets the form after an action, which emptied the hidden field that the hCaptcha widget injects under the same name as ours; the server read the empty one and answered "Complete the captcha". The review form had the same code.
 - **Fix:** hCaptcha replaced by Vercel BotID on `/contact` and `/reviews`; the 20-character minimum for inquiries is gone; the contact bar is hidden on phones on `/contact`; sideways page overflow on phones is clipped.
 - **Request failures:** `lib/security/form-fetch-guard.ts` times out stuck form posts and clears a failed BotID script so a retry works.
 - **Checks run:** `check:links`, `lint`, `typecheck`, `test` (854 passed, 12 skipped), `build`, safe Playwright subset (32 passed, 1 skipped), and a blocked-network retry at 384 px. **Not run:** real BotID verdicts, contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
 - **Testing trap:** if you start `next start` yourself, pass `PLAYWRIGHT_MOCK_RESERVATION=true` to the server too. Playwright reuses a running server, and without the flag the reservation test opened one live Stripe Checkout session (unpaid, no DB write, expires in 24 h).
-- **After deploy:** verify a real submission from a phone, because BotID only gives real verdicts on Vercel. Then the `*HCAPTCHA*` variables in Vercel and GitHub secrets can be removed (keep them until then for rollback).
+- **Live check, Dec 25:** a real submission from a phone succeeded and the customer confirmation arrived. Owner email delivery is still to be confirmed. After that the `*HCAPTCHA*` variables in Vercel and GitHub secrets can be removed (keep them until then for rollback).
+
+## Reviews Moved to Google, Dec 25, 2026
+
+- **Removed:** the public review form, its server actions, upload, owner email, and the sample reviews that were shown whenever the database failed.
+- **Added:** Google review links on `/reviews`, `lib/reviews/curated-reviews.ts` for reviews added in code, and a working **Add review** in `/admin/reviews` (the old button only changed the screen).
+- **Content:** 11 Google reviews supplied by the owner were added in code; the two rating-only ones were skipped.
+- **Security fix:** admin review actions did not check the admin session; now they all do.
+- **Fixed:** review cards always showed five stars regardless of the rating.
+- **Checks run:** `check:links`, `lint`, `typecheck`, `test` (851 passed, 12 skipped), `build`, safe Playwright subset (32 passed, 1 skipped), page review at 384 and 1280 px. **Not run:** saving a review in the live admin, contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
+- Details: [docs/features/review-photos.md](../docs/features/review-photos.md).
 
 ## Active Engineering Constraints & Known Technical Risks in Code
 

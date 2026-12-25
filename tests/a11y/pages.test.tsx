@@ -56,11 +56,6 @@ vi.mock('@/lib/reviews/queries', () => ({
   }),
 }));
 
-vi.mock('@/app/(site)/(chrome)/reviews/upload-actions', () => ({
-  createReviewPhotoUploadTarget: vi.fn(),
-  getReviewPhotoPublicUrl: vi.fn(async () => ''),
-}));
-
 type PageComponent = () => Promise<ReactElement> | ReactElement;
 
 const ContactPageNoQuery: PageComponent = () => ContactPage({ searchParams: Promise.resolve({}) });
