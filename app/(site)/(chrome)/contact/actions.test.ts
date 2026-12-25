@@ -220,4 +220,30 @@ describe('submitContactInquiry', () => {
       email: 'jane@example.com',
     });
   });
+
+  it('waits for the emails before responding', async () => {
+    mockSupabaseInsert({ error: null });
+    let delivered = false;
+    mocks.sendOwnerNotification.mockImplementation(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      delivered = true;
+      return { success: true };
+    });
+
+    await submitContactInquiry({ status: 'idle' }, createFormData());
+
+    expect(delivered).toBe(true);
+  });
+
+  it('still succeeds when an email fails', async () => {
+    mockSupabaseInsert({ error: null });
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    mocks.sendOwnerNotification.mockRejectedValue(new Error('Resend is down'));
+
+    const result = await submitContactInquiry({ status: 'idle' }, createFormData());
+
+    expect(result.status).toBe('success');
+    expect(consoleError).toHaveBeenCalled();
+    consoleError.mockRestore();
+  });
 });

@@ -492,7 +492,7 @@ export class StripeWebhookHandler {
     const customerName = session.customer_details?.name || metadata.customer_name || undefined;
 
     if (customerEmail) {
-      void sendAsyncPaymentFailedEmail({
+      await sendAsyncPaymentFailedEmail({
         customerName,
         customerEmail,
         puppyName: metadata.puppy_name,

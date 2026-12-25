@@ -24,7 +24,7 @@ const roleLabels = {
 };
 
 export function ParentCard({ role, name, photoUrl, title, stats = [], quote }: ParentCardProps) {
-  const resolvedImage = resolveLocalImage(photoUrl, '/parent-placeholder.jpg');
+  const resolvedImage = resolveLocalImage(photoUrl, '/images/brand/parent-placeholder.webp');
   const { text: roleText, badgeClass, quoteClass } = roleLabels[role];
 
   return (

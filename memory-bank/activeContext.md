@@ -33,6 +33,8 @@
 
 ## Release Dec 24, 2026 (`EBL-T-016a/b/f/h`)
 
+Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no React #418). CI now installs only Chromium, runs on ubuntu-24.04, and `npm run build` no longer optimizes images. Follow-up: the contact form and the Stripe failed-payment webhook now wait for their emails; the missing parent photo placeholder was added.
+
 - **`EBL-T-016a`:** the public location is a constant (Falkville, AL 35622) in `lib/config/business.ts`. JSON-LD has no `streetAddress`/`geo`; map and directions target the town. `NEXT_PUBLIC_CONTACT_ADDRESS/LATITUDE/LONGITUDE` are retired.
 - **`EBL-T-016b` (code part):** Stripe `statement_descriptor` is `EXOTIC BULLDOG LEGACY`; PromoGate debug logs removed. Production has `NEXT_PUBLIC_PROMO_DISABLED=true` (observed live). `defaultSubscribe` is still a stub, so keep the promo disabled.
 - **`EBL-T-016f`:** React #418 on `/` came from review dates formatted in the viewer's time zone; now UTC. JSON-LD uses `/images/brand/logo.webp`, the favicon is the header paw instead of the framework default, absolute images, and Facebook + GBP in `sameAs`. `aggregateRating` removed from `/reviews`. `public/llms.txt` is a standalone kennel summary; `docs:sync-llms` is gone.
