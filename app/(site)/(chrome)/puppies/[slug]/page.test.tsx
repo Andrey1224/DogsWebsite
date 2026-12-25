@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import PuppyDetailPage from './page';
+import PuppyDetailPage, { generateMetadata } from './page';
 import { notFound } from 'next/navigation';
-import { getPuppiesWithRelations } from '@/lib/supabase/queries';
+import { getPuppiesWithRelations, getPuppyBySlug } from '@/lib/supabase/queries';
 import { getPuppyReservationState } from '@/lib/reservations/state';
 
 // Mock dependencies
@@ -166,5 +166,67 @@ describe('PuppyDetailPage', () => {
     render(Page);
 
     expect(screen.getByRole('heading', { name: 'You may also love' })).toBeInTheDocument();
+  });
+});
+
+describe('generateMetadata', () => {
+  async function metadataFor(description: string | null) {
+    vi.mocked(getPuppyBySlug).mockResolvedValue({
+      slug: 'duddy',
+      name: 'Duddy',
+      breed: 'french_bulldog',
+      description,
+    } as unknown as Awaited<ReturnType<typeof getPuppyBySlug>>);
+    return generateMetadata({ params: Promise.resolve({ slug: 'duddy' }) });
+  }
+
+  it('keeps a short description unchanged', async () => {
+    const metadata = await metadataFor('A cute puppy who loves naps.');
+    expect(metadata.description).toBe('A cute puppy who loves naps.');
+  });
+
+  it('keeps a description of exactly 160 characters', async () => {
+    const text = `${'word '.repeat(31)}words`;
+    expect(text).toHaveLength(160);
+    expect((await metadataFor(text)).description).toBe(text);
+  });
+
+  it('cuts a long description between words, within 160 characters', async () => {
+    const text = 'playful gentle curious bulldog '.repeat(20).trim();
+    const { description } = await metadataFor(text);
+
+    expect(description!.length).toBeLessThanOrEqual(160);
+    expect(description!.length).toBeGreaterThan(130);
+    expect(description).toMatch(/[a-z]…$/);
+    const kept = description!.slice(0, -1);
+    expect(text.startsWith(`${kept} `)).toBe(true);
+  });
+
+  it('ends on a full sentence when one fits', async () => {
+    const first =
+      'Duddy is a calm blue French Bulldog who loves people, naps on the couch, and short walks around the yard with his littermates.';
+    const { description } = await metadataFor(`${first} ${'He is growing well. '.repeat(20)}`);
+
+    expect(description!.startsWith(first)).toBe(true);
+    expect(description!.length).toBeLessThanOrEqual(160);
+    expect(description).toMatch(/\.$/);
+  });
+
+  it('collapses line breaks', async () => {
+    expect((await metadataFor('Line one.\n\nLine two.')).description).toBe('Line one. Line two.');
+  });
+
+  it('shortens only the meta description, not social cards, title, or URL', async () => {
+    const text = 'playful gentle curious bulldog '.repeat(20).trim();
+    const metadata = await metadataFor(text);
+
+    expect(metadata.title).toBe('Duddy');
+    expect(metadata.openGraph?.description).toBe(text);
+    expect(metadata.twitter?.description).toBe(text);
+    expect(String(metadata.alternates?.canonical)).toMatch(/\/puppies\/duddy$/);
+  });
+
+  it('uses the fallback text when there is no description', async () => {
+    expect((await metadataFor(null)).description).toMatch(/^Learn more about Duddy/);
   });
 });

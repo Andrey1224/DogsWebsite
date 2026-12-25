@@ -6,7 +6,7 @@ See `memory-bank/systemPatterns.md` for the current architecture and conventions
 
 ## 1. Re-sanitize Meta CAPI `sourceUrl` server-side, restrict to the site's own domain
 
-**Status**: Pending
+**Status**: Done (Dec 25, 2026)
 **Priority**: Medium
 **Component**: `app/api/analytics/meta/route.ts`
 
@@ -24,9 +24,12 @@ origins to Meta.
 - Validate `new URL(sourceUrl).origin` against the expected site origin (e.g.
   `NEXT_PUBLIC_SITE_URL`); drop or replace `sourceUrl` if it doesn't match.
 
+**Implemented**: `sanitizeSourceUrl()` in the route. A foreign or unparseable URL becomes the site
+origin; without a configured site URL the field is dropped.
+
 ## 2. Strengthen the PII filter for event params
 
-**Status**: Pending
+**Status**: Done (Dec 25, 2026)
 **Priority**: Medium
 **Component**: `lib/analytics/sensitive-params.ts`, `app/api/analytics/meta/route.ts`
 
@@ -50,6 +53,10 @@ recursively inspect values that happen to be objects for nested PII.
   - a nested object containing an `email` key (e.g. `{ user: { email: '...' } }`) — must be
     dropped entirely, not partially forwarded.
 
+**Implemented**: fragments match anywhere in the key, ignoring case and separators. Exceptions are
+listed in `SAFE_KEYS` (`content_name`, `item_name`, `puppy_name`, `error_code`). Nested values are
+dropped except GA4 `items` (flat, filtered per item) and Meta `content_ids`.
+
 ---
 
-_Last Updated: 2026-08-03_
+_Last Updated: 2026-12-25_

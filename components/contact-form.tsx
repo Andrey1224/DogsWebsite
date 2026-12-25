@@ -163,8 +163,10 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
                 <Check size={16} />
               </div>
               <div>
-                <p className="text-sm font-bold text-white">Priority Waitlist</p>
-                <p className="text-xs text-slate-500">Get notified before public listing.</p>
+                <p className="text-sm font-bold text-white">Talk Directly With the Breeder</p>
+                <p className="text-xs text-slate-500">
+                  Ask us about available puppies, their health, and pickup or delivery.
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-4">
