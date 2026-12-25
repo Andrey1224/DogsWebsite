@@ -66,7 +66,7 @@ describe('Privacy Policy Page', () => {
     expect(screen.getAllByText(/Google Analytics/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Vercel Analytics & hosting/i)).toBeInTheDocument();
     expect(screen.getByText(/Stripe & PayPal/i)).toBeInTheDocument();
-    expect(screen.getByText(/hCaptcha/i)).toBeInTheDocument();
+    expect(screen.getByText(/Vercel BotID/i)).toBeInTheDocument();
     expect(screen.getByText(/Resend/i)).toBeInTheDocument();
   });
 

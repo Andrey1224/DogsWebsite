@@ -42,10 +42,6 @@ vi.mock('@/components/analytics-provider', () => ({
   }),
 }));
 
-vi.mock('@hcaptcha/react-hcaptcha', () => ({
-  default: () => <div data-testid="hcaptcha-widget">Mock HCaptcha</div>,
-}));
-
 vi.mock('@/lib/supabase/queries', () => ({
   getAllPuppies: vi.fn(async () => []),
   getAllBreeds: vi.fn(async () => []),
@@ -82,7 +78,6 @@ async function renderPage(component: PageComponent) {
 describe('Page Accessibility Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN = 'test-bypass';
   });
 
   describe('Home Page', () => {

@@ -29,7 +29,7 @@ Read first (in order):
 `npm run verify` executes:
 `npm run check:links && npm run lint && npm run typecheck && npm run test && npm run e2e`
 
-Running unfiltered `npm run verify` / `npm run e2e` locally is **unsafe against the shared production DB** because `playwright.config.ts` sets a default `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN`, causing `tests/e2e/contact.spec.ts` (`submits contact inquiry with captcha bypass`) to write a real row into the shared production `inquiries` table.
+Running unfiltered `npm run verify` / `npm run e2e` locally is **unsafe against the shared production DB**: with `E2E_ALLOW_CONTACT_SUBMISSION=true`, `tests/e2e/contact.spec.ts` (`submits contact inquiry`) writes a real row into the shared production `inquiries` table. The same applies to submitting the contact or review form by hand on localhost.
 
 ### Required Safe Local Verification Order (Zero Prod Mutations / Zero Live Payments)
 
@@ -50,7 +50,7 @@ Run all applicable quality gates in order without weakening standards:
      tests/e2e/analytics-consent.spec.ts \
      tests/e2e/reservation.spec.ts
    ```
-   _(When testing against a local production build `next start`, also pass `HCAPTCHA_ALLOW_BYPASS_IN_PROD=true` if needed; keep `E2E_ALLOW_ADMIN_MUTATIONS` unset.)_
+   _(Keep `E2E_ALLOW_ADMIN_MUTATIONS` unset.)_
 
 ### Checks That Require an Isolated Staging/Test Environment (Explicitly Unrun Locally)
 

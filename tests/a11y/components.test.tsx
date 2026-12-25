@@ -36,10 +36,6 @@ vi.mock('next/link', () => ({
   },
 }));
 
-vi.mock('@hcaptcha/react-hcaptcha', () => ({
-  default: () => <div data-testid="hcaptcha-widget">Mock HCaptcha</div>,
-}));
-
 vi.mock('@/app/(site)/(chrome)/contact/actions', () => ({
   submitContactInquiry: vi.fn(async () => ({
     status: 'idle' as const,
@@ -59,7 +55,6 @@ async function renderWithAct(ui: React.ReactElement) {
 describe('Component Accessibility Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN = 'test-bypass';
   });
 
   describe('ContactForm', () => {

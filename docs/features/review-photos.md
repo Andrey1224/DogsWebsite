@@ -14,7 +14,7 @@ The Review Photos feature allows customers to submit public testimonials with op
 
 - ✅ Public submission form at `/reviews`
 - ✅ Client-side photo uploads via signed URLs (bypasses 1MB Server Action limit)
-- ✅ hCaptcha spam protection
+- ✅ Invisible spam protection (Vercel BotID)
 - ✅ Moderation queue: new reviews are `pending` until published in `/admin/reviews`
 - ✅ Owner email for each new review (`OWNER_EMAIL`, via Resend)
 - ✅ Client IP tracking for spam mitigation
@@ -85,7 +85,7 @@ The Review Photos feature allows customers to submit public testimonials with op
 - Form validation (Zod schema)
 - Photo upload with preview thumbnails
 - Remove photo buttons
-- hCaptcha integration
+- Vercel BotID integration
 - Progress indicators during upload
 - Analytics event tracking
 - Instant feedback on submission
@@ -106,7 +106,7 @@ The Review Photos feature allows customers to submit public testimonials with op
 **Main Action**: `submitReview`
 
 1. Validate form data (Zod schema)
-2. Verify hCaptcha token
+2. Run the BotID check
 3. Extract client IP address
 4. Insert into `reviews` table via service role
 5. Set `status: 'pending'` (hidden until approved)
@@ -143,7 +143,7 @@ Form submitted with photo URLs
     ↓
 Server Action: submitReview
     ├─ Validate schema
-    ├─ Verify hCaptcha
+    ├─ BotID check
     ├─ Extract client IP
     └─ Insert to database (status: 'pending')
     ↓
@@ -191,7 +191,7 @@ mcp__supabase__apply_migration({
 **Location**: `app/reviews/actions.test.ts`
 
 - Form validation edge cases
-- hCaptcha verification
+- BotID check
 - Database persistence
 - Error handling
 
@@ -207,8 +207,7 @@ mcp__supabase__apply_migration({
 - [ ] Submit review with 1-3 photos
 - [ ] Verify photo upload progress indicators
 - [ ] Test photo removal before submit
-- [ ] Verify hCaptcha challenge appears
-- [ ] Submit with invalid hCaptcha token (should fail)
+- [ ] Submit from a phone on the deployed site (no captcha should appear)
 - [ ] Verify the review stays hidden until published in `/admin/reviews`
 - [ ] Check photo URLs are publicly accessible
 - [ ] Verify JSON-LD schema includes reviews
@@ -239,9 +238,8 @@ a review there.
 
 ### Spam Protection
 
-- hCaptcha verification (server-side)
+- BotID check (server-side)
 - Client IP tracking
-- Rate limiting (via hCaptcha)
 - Photo size limits (5MB)
 - Text length limits (900 chars max)
 
@@ -266,19 +264,12 @@ a review there.
 **Required**:
 
 ```bash
-NEXT_PUBLIC_HCAPTCHA_SITE_KEY=     # For form validation
-HCAPTCHA_SECRET_KEY=               # For server-side verification
 SUPABASE_URL=                       # Database connection
 SUPABASE_ANON_KEY=                 # Public client key
 SUPABASE_SERVICE_ROLE=             # Service role for server actions
 ```
 
-**Optional** (for local testing):
-
-```bash
-NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN= # Bypass hCaptcha in dev
-HCAPTCHA_BYPASS_TOKEN=
-```
+BotID needs no variables: it uses the Vercel project's OIDC token.
 
 ---
 
@@ -324,11 +315,11 @@ HCAPTCHA_BYPASS_TOKEN=
 
 ---
 
-### Issue: hCaptcha failing in production
+### Issue: every visitor is treated as a bot
 
-**Cause**: Invalid site key or secret key
+**Cause**: the form's page path is missing from `instrumentation-client.ts`
 
-**Solution**: Verify `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` and `HCAPTCHA_SECRET_KEY` in environment variables
+**Solution**: add the path with method `POST` and redeploy
 
 ---
 

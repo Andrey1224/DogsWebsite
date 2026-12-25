@@ -19,7 +19,7 @@ export default function ChromeLayout({
       </a>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
-        <main id="main-content" className="flex-1 bg-bg">
+        <main id="main-content" className="flex-1 overflow-x-clip bg-bg">
           {children}
         </main>
         <SiteFooter />

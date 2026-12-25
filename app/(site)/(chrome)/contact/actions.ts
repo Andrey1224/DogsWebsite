@@ -2,9 +2,10 @@
 
 import { headers } from 'next/headers';
 
-import { verifyHCaptcha } from '@/lib/captcha/hcaptcha';
+import { CONTACT_DETAILS } from '@/lib/config/contact';
 import { checkInquiryRateLimit } from '@/lib/inquiries/rate-limit';
 import { inquirySubmissionSchema } from '@/lib/inquiries/schema';
+import { isLikelyBot } from '@/lib/security/bot-check';
 import { createServiceRoleClient } from '@/lib/supabase/client';
 import { sendOwnerNotification } from '@/lib/emails/owner-notification';
 import { sendCustomerConfirmation } from '@/lib/emails/customer-confirmation';
@@ -24,12 +25,11 @@ function extractFieldErrors(error: unknown): Partial<Record<string, string>> {
 
   if ('flatten' in error && typeof error.flatten === 'function') {
     const flattened = error.flatten();
-    const allowed = new Set(['name', 'email', 'phone', 'message', 'captcha']);
+    const allowed = new Set(['name', 'email', 'phone', 'message']);
     const fieldEntries = Object.entries(flattened.fieldErrors ?? {})
       .map(([key, value]) => {
-        const normalizedKey = key === 'hcaptchaToken' ? 'captcha' : key;
         const message = Array.isArray(value) && value.length > 0 ? value[0] : undefined;
-        return [normalizedKey, message] as const;
+        return [key, message] as const;
       })
       .filter(([key, value]) => Boolean(value) && allowed.has(key));
 
@@ -64,7 +64,6 @@ export async function submitContactInquiry(
     puppyId: asString(formData.get('puppyId')),
     puppySlug: asString(formData.get('puppySlug')),
     contextPath: asString(formData.get('contextPath')),
-    hcaptchaToken: asString(formData.get('h-captcha-response')),
   };
 
   const parsed = inquirySubmissionSchema.safeParse(shape);
@@ -92,14 +91,10 @@ export async function submitContactInquiry(
     };
   }
 
-  const captchaResult = await verifyHCaptcha(submission.hcaptchaToken, clientIp);
-  if (!captchaResult.ok) {
+  if (await isLikelyBot()) {
     return {
       status: 'error',
-      message: captchaResult.message,
-      fieldErrors: {
-        captcha: captchaResult.message,
-      },
+      message: `We couldn't send your message automatically. Please call or text us at ${CONTACT_DETAILS.phone.display}.`,
     };
   }
 

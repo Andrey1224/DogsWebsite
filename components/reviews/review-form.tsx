@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useActionState, useEffect, useId, useRef, useState } from 'react';
-import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { useRouter } from 'next/navigation';
 import { Star, UploadCloud, ArrowRight, X } from 'lucide-react';
 
@@ -13,9 +12,9 @@ import {
   getReviewPhotoPublicUrl,
 } from '@/app/(site)/(chrome)/reviews/upload-actions';
 import { useAnalytics } from '@/components/analytics-provider';
+import { withSubmitFallback } from '@/lib/forms/with-submit-fallback';
 
-const HC_SITE_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
-const HC_BYPASS_TOKEN = process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN;
+const submitReviewForm = withSubmitFallback(submitReview);
 const MAX_PHOTO_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 const MAX_PHOTOS = 3;
 const ACCEPTED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -30,27 +29,23 @@ type FieldName =
   | 'rating'
   | 'body'
   | 'photoUrl'
-  | 'captcha'
   | 'agreeToPublish';
 
 const ratingOptions = [1, 2, 3, 4, 5];
 
 export function ReviewForm() {
   const formRef = useRef<HTMLFormElement>(null);
-  type HCaptchaInstance = InstanceType<typeof HCaptcha>;
-  const captchaRef = useRef<HCaptchaInstance | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const router = useRouter();
   const { trackEvent } = useAnalytics();
   const [state, formAction, isPending] = useActionState<ReviewFormState, FormData>(
-    submitReview,
+    submitReviewForm,
     INITIAL_STATE,
   );
   const nameId = useId();
   const locationId = useId();
   const storyId = useId();
   const agreeId = useId();
-  const [captchaToken, setCaptchaToken] = useState<string | null>(HC_BYPASS_TOKEN ?? null);
   const [formValues, setFormValues] = useState({
     authorName: '',
     authorLocation: '',
@@ -61,8 +56,6 @@ export function ReviewForm() {
   const [photoUrls, setPhotoUrls] = useState<string[]>([]);
   const [isUploadingPhoto, setIsUploadingPhoto] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
-  const showCaptchaWarning = !HC_SITE_KEY && !HC_BYPASS_TOKEN;
-  const isBypass = Boolean(HC_BYPASS_TOKEN);
 
   useEffect(() => {
     if (state.status === 'success') {
@@ -74,19 +67,15 @@ export function ReviewForm() {
         body: '',
         agreeToPublish: false,
       });
-      setCaptchaToken(HC_BYPASS_TOKEN ?? null);
       setPhotoUrls([]);
       setUploadError(null);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-      if (!isBypass) {
-        captchaRef.current?.resetCaptcha();
-      }
       router.refresh();
       trackEvent('review_form_success');
     }
-  }, [isBypass, router, state.status, trackEvent]);
+  }, [router, state.status, trackEvent]);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     const data = new FormData(event.currentTarget);
@@ -108,12 +97,6 @@ export function ReviewForm() {
 
     if (photoUrls.length >= MAX_PHOTOS) {
       setUploadError(`Maximum ${MAX_PHOTOS} photos allowed.`);
-      event.target.value = '';
-      return;
-    }
-
-    if (!captchaToken) {
-      setUploadError('Complete the captcha before uploading a photo.');
       event.target.value = '';
       return;
     }
@@ -327,7 +310,7 @@ export function ReviewForm() {
               accept={ACCEPTED_MIME_TYPES.join(',')}
               className="sr-only"
               onChange={handlePhotoSelect}
-              disabled={isUploadingPhoto || showCaptchaWarning}
+              disabled={isUploadingPhoto}
             />
             <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 transition-transform group-hover:scale-110">
               <UploadCloud className="text-orange-400" />
@@ -343,33 +326,6 @@ export function ReviewForm() {
 
         {uploadError ? <p className="mt-2 text-xs text-red-600">{uploadError}</p> : null}
         {renderError('photoUrl')}
-      </div>
-
-      {/* Captcha */}
-      <div className="mb-6 space-y-2">
-        {showCaptchaWarning ? (
-          <p className="rounded-xl border border-dashed border-orange-500/50 bg-orange-500/10 px-4 py-3 text-sm text-orange-400">
-            Add `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` and `HCAPTCHA_SECRET_KEY` to enable spam protection.
-          </p>
-        ) : isBypass ? (
-          <p className="rounded-xl border border-dashed border-blue-500/40 bg-blue-500/10 px-4 py-3 text-sm text-blue-400">
-            Captcha bypass enabled for local testing. Remove `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN` in
-            production.
-          </p>
-        ) : (
-          <HCaptcha
-            ref={(instance) => {
-              captchaRef.current = instance;
-            }}
-            sitekey={HC_SITE_KEY!}
-            onVerify={(token) => setCaptchaToken(token)}
-            onExpire={() => setCaptchaToken(null)}
-            onError={() => setCaptchaToken(null)}
-            theme="dark"
-          />
-        )}
-        <input type="hidden" name="h-captcha-response" value={captchaToken ?? ''} />
-        {renderError('captcha')}
       </div>
 
       <div className="mb-6 space-y-2">
@@ -399,7 +355,7 @@ export function ReviewForm() {
       <button
         type="submit"
         className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-4 font-bold text-black shadow-xl transition-all hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-75"
-        disabled={isPending || showCaptchaWarning || !captchaToken || isUploadingPhoto}
+        disabled={isPending || isUploadingPhoto}
       >
         {isPending ? 'Submitting...' : 'Publish my review'} <ArrowRight size={18} />
       </button>

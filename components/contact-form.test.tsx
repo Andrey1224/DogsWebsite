@@ -25,16 +25,6 @@ vi.mock('@/components/analytics-provider', () => ({
   }),
 }));
 
-vi.mock('@hcaptcha/react-hcaptcha', () => ({
-  default: vi.fn(({ onVerify }) => {
-    return (
-      <button type="button" onClick={() => onVerify('mock-token')} data-testid="hcaptcha-widget">
-        Mock HCaptcha
-      </button>
-    );
-  }),
-}));
-
 vi.mock('@/app/(site)/(chrome)/contact/actions', () => ({
   submitContactInquiry: submitContactInquiryMock,
 }));
@@ -47,9 +37,6 @@ describe('ContactForm', () => {
       message: 'Thank you for your inquiry!',
     });
     (usePathname as ReturnType<typeof vi.fn>).mockReturnValue('/contact');
-
-    process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY = 'test-site-key';
-    process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN = '';
 
     vi.resetModules();
     ({ ContactForm } = await import('./contact-form'));
@@ -177,27 +164,8 @@ describe('ContactForm', () => {
       await user.type(screen.getByLabelText(/email/i), 'john@example.com');
       await user.type(screen.getByLabelText(/phone/i), '+1 205 555 1234');
       await user.type(screen.getByLabelText(/how can we help/i), 'Interested in a puppy');
-      await user.click(screen.getByTestId('hcaptcha-widget'));
 
       const submitButton = screen.getByRole('button', { name: /share my inquiry/i });
-      expect(submitButton).not.toBeDisabled();
-    });
-
-    it('keeps submit disabled until captcha token is present', async () => {
-      const user = userEvent.setup();
-      render(<ContactForm />);
-
-      await user.type(screen.getByLabelText(/your name/i), 'Jane Smith');
-      await user.type(screen.getByLabelText(/email/i), 'jane@example.com');
-      await user.type(
-        screen.getByLabelText(/how can we help/i),
-        'We are interested in reserving a puppy this spring.',
-      );
-
-      const submitButton = screen.getByRole('button', { name: /share my inquiry/i });
-      expect(submitButton).toBeDisabled();
-
-      await user.click(screen.getByTestId('hcaptcha-widget'));
       expect(submitButton).not.toBeDisabled();
     });
 
@@ -210,7 +178,6 @@ describe('ContactForm', () => {
           email: 'Provide a valid email',
           phone: 'Phone number looks incorrect',
           message: 'Message is required',
-          captcha: 'Complete the captcha',
         },
       });
 
@@ -223,7 +190,6 @@ describe('ContactForm', () => {
         screen.getByLabelText(/how can we help/i),
         'We are interested in learning more about your puppies.',
       );
-      await user.click(screen.getByTestId('hcaptcha-widget'));
       await user.click(screen.getByRole('button', { name: /share my inquiry/i }));
 
       expect(await screen.findByText('Name is required')).toBeInTheDocument();
@@ -231,7 +197,6 @@ describe('ContactForm', () => {
       expect(screen.getByText('Provide a valid email')).toBeInTheDocument();
       expect(screen.getByText('Phone number looks incorrect')).toBeInTheDocument();
       expect(screen.getByText('Message is required')).toBeInTheDocument();
-      expect(screen.getByText('Complete the captcha')).toBeInTheDocument();
       expect(submitContactInquiryMock).toHaveBeenCalled();
     });
 
@@ -253,24 +218,49 @@ describe('ContactForm', () => {
     });
   });
 
-  describe('Captcha Integration', () => {
-    it('has captcha field in form', () => {
-      render(<ContactForm />);
+  describe('Retry after an error', () => {
+    it.each(['default', 'dark'] as const)(
+      'keeps the typed values and sends again without extra steps (%s)',
+      async (variant) => {
+        submitContactInquiryMock.mockResolvedValueOnce({
+          status: 'error',
+          message: 'Please correct the highlighted fields.',
+          fieldErrors: { phone: 'Phone number looks incorrect' },
+        });
+        const user = userEvent.setup();
+        render(<ContactForm variant={variant} />);
 
-      // Hidden captcha response field is always present
-      const captchaInput = document.querySelector('input[name="h-captcha-response"]');
-      expect(captchaInput).toBeInTheDocument();
-    });
+        await user.type(screen.getByLabelText(/your name/i), 'Jane Doe');
+        await user.type(screen.getByLabelText(/email/i), 'jane@example.com');
+        await user.type(screen.getByLabelText(/how can we help/i), 'Is Bella available?');
+        const submit = screen.getByRole('button', { name: /share my inquiry/i });
+        await user.click(submit);
 
-    it('enables submit button after captcha verification', async () => {
+        expect(await screen.findByText('Phone number looks incorrect')).toBeInTheDocument();
+        expect(submit).toBeEnabled();
+        await user.click(submit);
+
+        await screen.findByText('Thank you for your inquiry!');
+        const formData = submitContactInquiryMock.mock.calls.at(-1)![1];
+        expect(formData.get('name')).toBe('Jane Doe');
+        expect(formData.get('message')).toBe('Is Bella available?');
+      },
+    );
+
+    it('shows a message when the request itself fails', async () => {
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+      submitContactInquiryMock.mockRejectedValueOnce(new Error('network'));
       const user = userEvent.setup();
-      render(<ContactForm />);
+      render(<ContactForm variant="dark" />);
 
-      const submitButton = screen.getByRole('button', { name: /share my inquiry/i });
-      expect(submitButton).toBeDisabled();
+      await user.type(screen.getByLabelText(/your name/i), 'Jane Doe');
+      await user.type(screen.getByLabelText(/email/i), 'jane@example.com');
+      await user.type(screen.getByLabelText(/how can we help/i), 'Hello');
+      await user.click(screen.getByRole('button', { name: /share my inquiry/i }));
 
-      await user.click(screen.getByTestId('hcaptcha-widget'));
-      expect(submitButton).not.toBeDisabled();
+      expect(await screen.findByText(/call or text us instead/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/how can we help/i)).toHaveValue('Hello');
+      consoleError.mockRestore();
     });
   });
 
@@ -312,17 +302,6 @@ describe('ContactForm', () => {
       const submitButton = screen.getByRole('button', { name: /share my inquiry/i });
       expect(submitButton).toBeInTheDocument();
       expect(submitButton).toHaveAttribute('type', 'submit');
-    });
-
-    it('submit button becomes enabled after captcha verification', async () => {
-      const user = userEvent.setup();
-      render(<ContactForm />);
-
-      const submitButton = screen.getByRole('button', { name: /share my inquiry/i });
-      expect(submitButton).toBeDisabled();
-
-      await user.click(screen.getByTestId('hcaptcha-widget'));
-      expect(submitButton).not.toBeDisabled();
     });
 
     it('has proper button styling classes', () => {
@@ -382,7 +361,6 @@ describe('ContactForm', () => {
         screen.getByLabelText(/how can we help/i),
         'We would like to reserve a puppy later this month.',
       );
-      await user.click(screen.getByTestId('hcaptcha-widget'));
       await user.click(screen.getByRole('button', { name: /share my inquiry/i }));
 
       expect(await screen.findByText(successMessage)).toBeInTheDocument();

@@ -2,6 +2,7 @@
 
 import crypto from 'node:crypto';
 
+import { isLikelyBot } from '@/lib/security/bot-check';
 import { createServiceRoleClient } from '@/lib/supabase/client';
 
 const BUCKET_ID = 'reviews';
@@ -23,6 +24,9 @@ function buildObjectPath(extension: string) {
 
 export async function createReviewPhotoUploadTarget({ extension }: { extension: string }) {
   const normalizedExtension = normalizeExtension(extension);
+  if (await isLikelyBot()) {
+    throw new Error('Unable to prepare upload. Please try again.');
+  }
   const supabase = createServiceRoleClient();
   const objectPath = buildObjectPath(normalizedExtension);
 

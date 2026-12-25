@@ -239,7 +239,7 @@ export function PromoModal({ open, onClose, subscribe = defaultSubscribe }: Prom
             <div className="mt-4 flex items-center justify-between opacity-80 md:mt-6">
               <p className="flex items-center gap-1.5 text-[9px] text-gray-500">
                 <Lock size={10} />
-                HCaptcha Secured
+                Spam protected
               </p>
               <div className="flex items-center gap-1.5 text-[9px] text-gray-500">
                 <PlayCircle size={10} className="text-[#FF6B00]/70" />

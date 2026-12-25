@@ -41,13 +41,6 @@ vi.mock('@/components/analytics-provider', () => {
   return { AnalyticsProvider: Provider, useAnalytics };
 });
 
-vi.mock('@hcaptcha/react-hcaptcha', () => ({
-  __esModule: true,
-  default: ({ onVerify }: { onVerify: (token: string) => void }) => (
-    <div data-testid="hcaptcha-mock" onClick={() => onVerify('mock-captcha-token')} />
-  ),
-}));
-
 async function renderContactPage(searchParams: { puppy?: string } = {}) {
   const Page = await ContactPage({ searchParams: Promise.resolve(searchParams) });
   return render(Page);

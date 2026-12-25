@@ -9,7 +9,7 @@
 
 ## Current Engineering Snapshot
 
-- **Stack:** Next.js 15.5 (App Router), React 19, TypeScript (`strict`), Tailwind CSS v4, Supabase (PostgreSQL + Storage + RLS), Sanity CMS (`/studio`, `/admin/blog`), Stripe + PayPal, Resend + `@react-email`, hCaptcha, GA4 Advanced Consent Mode v2, Meta Pixel + Server CAPI, Vercel Analytics & Speed Insights.
+- **Stack:** Next.js 15.5 (App Router), React 19, TypeScript (`strict`), Tailwind CSS v4, Supabase (PostgreSQL + Storage + RLS), Sanity CMS (`/studio`, `/admin/blog`), Stripe + PayPal, Resend + `@react-email`, Vercel BotID, GA4 Advanced Consent Mode v2, Meta Pixel + Server CAPI, Vercel Analytics & Speed Insights.
 - **Latest deployed code baselines (from archived log):**
   - Batch 1 `/puppies` availability-first layout (Oct 4, 2026) and Batch 2B `/locations/birmingham-al` restructure (PR #26, `75014e1`, Oct 5, 2026 — `huntsville-al`, `cullman-al`, and `decatur-al` were not modified in PR #26).
   - Admin E2E mutation-safety guards (`tests/e2e/admin.spec.ts`, Oct 5, 2026 — status-mutation test skipped by default unless `E2E_ALLOW_ADMIN_MUTATIONS=true`, `E2E_TEST_PUPPY_SLUG`, and `E2E_TEST_SUPABASE_PROJECT_REF` are explicitly set).
@@ -45,9 +45,18 @@ Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no 
 
 **Open question:** Stripe docs say `statement_descriptor` returns an error for card charges and to use `statement_descriptor_suffix`. Two live $1 charges succeeded with this field in Aug 2026, so the parameter was kept. Check the account descriptor in the Stripe Dashboard.
 
+## Form Friction Fix, Dec 25, 2026 (`EBL-T-016b`, `EBL-T-016h`) — local on `dev`, not deployed
+
+- **Bug:** after any validation error the contact form could not be resubmitted. React resets the form after an action, which emptied the hidden field that the hCaptcha widget injects under the same name as ours; the server read the empty one and answered "Complete the captcha". The review form had the same code.
+- **Fix:** hCaptcha replaced by Vercel BotID on `/contact` and `/reviews`; the 20-character minimum for inquiries is gone; the contact bar is hidden on phones on `/contact`; sideways page overflow on phones is clipped.
+- **Request failures:** `lib/security/form-fetch-guard.ts` times out stuck form posts and clears a failed BotID script so a retry works.
+- **Checks run:** `check:links`, `lint`, `typecheck`, `test` (854 passed, 12 skipped), `build`, safe Playwright subset (32 passed, 1 skipped), and a blocked-network retry at 384 px. **Not run:** real BotID verdicts, contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
+- **Testing trap:** if you start `next start` yourself, pass `PLAYWRIGHT_MOCK_RESERVATION=true` to the server too. Playwright reuses a running server, and without the flag the reservation test opened one live Stripe Checkout session (unpaid, no DB write, expires in 24 h).
+- **After deploy:** verify a real submission from a phone, because BotID only gives real verdicts on Vercel. Then the `*HCAPTCHA*` variables in Vercel and GitHub secrets can be removed (keep them until then for rollback).
+
 ## Active Engineering Constraints & Known Technical Risks in Code
 
-- **Single shared Supabase project (no staging DB):** Local `.env.local` and production both point to `exotic-bulldog` (`vsjsrbmcxryuodlqscnl`). Any DB write locally immediately affects production. Follow the **Safe Local Verification Order** in [AGENTS.md](../AGENTS.md) — never run unfiltered `npm run verify` / `npm run e2e` locally (`tests/e2e/contact.spec.ts` writes to prod `inquiries` via default `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN`).
+- **Single shared Supabase project (no staging DB):** Local `.env.local` and production both point to `exotic-bulldog` (`vsjsrbmcxryuodlqscnl`). Any DB write locally immediately affects production. Follow the **Safe Local Verification Order** in [AGENTS.md](../AGENTS.md) — never run unfiltered `npm run verify` / `npm run e2e` locally; submitting a form on localhost also writes to production.
 - **Live Stripe keys locally + independent prod webhook:** `.env.local` holds live Stripe keys (`sk_live_`/`pk_live_`), while Vercel Production runs its own live webhook endpoint (`OWNER_EMAIL=mosss73@myyahoo.com`). Never trigger live charges for verification.
 - **Uncommitted Nov 9 docs in working tree:** `docs/seo/README.md` and `SEO-GSC-report-2026-11-09.md` (alongside this file) remain uncommitted from Nov 9, 2026 — preserve until explicitly committed or reconciled by owner.
 - **PayPal / UI state:** `reserve-button.tsx` renders a disabled PayPal placeholder when `PAYPAL_CLIENT_ID` is set; `/puppies` vs `/terms` delivery wording differs; `Meta Purchase` CAPI event remains unimplemented; full-pay Stripe charges `>$250` trigger Stripe Radar if re-enabled.
@@ -55,5 +64,4 @@ Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no 
 ## Verification & Testing Notes
 
 - Always follow [AGENTS.md](../AGENTS.md) (`check:links`, `lint`, `typecheck`, `test`, `build`, and read-only/mocked Playwright E2E with `PLAYWRIGHT_MOCK_RESERVATION=true`).
-- Running Playwright against a local production build (`next start`) requires `HCAPTCHA_ALLOW_BYPASS_IN_PROD=true` in addition to bypass token env vars.
 - Explicitly note unrun staging-only checks in every PR/report: contact DB-persistence E2E, admin mutation E2E, and real Stripe/PayPal gateway E2E.

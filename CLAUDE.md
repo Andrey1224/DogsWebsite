@@ -19,7 +19,7 @@ For deep dives, see:
 
 ## Tech Stack
 
-Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (PostgreSQL + Storage) · Stripe & PayPal · Vitest + Playwright · GA4/Meta Pixel · Resend email · hCaptcha
+Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase (PostgreSQL + Storage) · Stripe & PayPal · Vitest + Playwright · GA4/Meta Pixel · Resend email · Vercel BotID
 
 ## Working Style
 
@@ -90,7 +90,7 @@ the user rather than treating it as routine cleanup.
 ## Testing Configuration
 
 - **E2E consent handling**: Use `acceptConsent(page)` helper from `tests/e2e/helpers/consent.ts`
-- **hCaptcha bypass**: Set `HCAPTCHA_BYPASS_TOKEN` env var for automated tests
+- **Bot check**: Vercel BotID always passes in local development and fails open under `next start`; no bypass token is needed
 - **Playwright mock mode**: `PLAYWRIGHT_MOCK_RESERVATION=true` for payment flow tests without real gateways
 - **Webhook handler tests**: Mock patterns in `lib/stripe/webhook-handler.test.ts` and `lib/paypal/webhook-handler.test.ts`:
   - Use chainable Supabase query builder mocks (supports multiple `.eq()` calls and `.maybeSingle()`)

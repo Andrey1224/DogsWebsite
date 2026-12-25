@@ -12,7 +12,6 @@ describe('inquirySubmissionSchema', () => {
       puppyId: '11111111-1111-4111-8111-111111111111',
       puppySlug: ' duke-english-bulldog ',
       contextPath: '/puppies/duke',
-      hcaptchaToken: 'token',
     });
 
     expect(result).toMatchObject({
@@ -34,7 +33,6 @@ describe('inquirySubmissionSchema', () => {
       puppyId: '',
       puppySlug: '',
       contextPath: '',
-      hcaptchaToken: 'token',
     });
 
     expect(result.phone).toBeUndefined();
@@ -50,7 +48,6 @@ describe('inquirySubmissionSchema', () => {
         email: 'jane@example.com',
         phone: 'hello',
         message: 'Tell me more about availability',
-        hcaptchaToken: 'token',
       }),
     ).toThrowError(/phone number/i);
   });
