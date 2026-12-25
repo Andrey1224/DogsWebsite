@@ -204,13 +204,44 @@ describe('submitContactInquiry', () => {
         message:
           'Looking for a healthy bulldog with gentle temperament. Please share next litter availability.',
         puppy_id: '550e8400-e29b-41d4-a716-446655440000',
-        source: 'form',
+        source: 'Unknown',
       }),
     });
     expect(mocks.sendCustomerConfirmation).toHaveBeenCalledWith({
       name: 'Jane Doe',
       email: 'jane@example.com',
     });
+  });
+
+  it('saves where the family came from and tells the owner', async () => {
+    const { insert } = mockSupabaseInsert({ error: null });
+    const visitSource = JSON.stringify({ utm_source: 'google', utm_campaign: 'gbp', host: 'evil' });
+
+    await submitContactInquiry({ status: 'idle' }, createFormData({ visitSource }));
+
+    expect(insert).toHaveBeenCalledWith(
+      expect.objectContaining({
+        utm: expect.objectContaining({
+          utm_source: 'google',
+          utm_campaign: 'gbp',
+          host: 'puppy.test',
+        }),
+      }),
+    );
+    expect(mocks.sendOwnerNotification).toHaveBeenCalledWith({
+      inquiry: expect.objectContaining({ source: 'Google Business Profile' }),
+    });
+  });
+
+  it('accepts the inquiry when the visit source is malformed', async () => {
+    mockSupabaseInsert({ error: null });
+
+    const result = await submitContactInquiry(
+      { status: 'idle' },
+      createFormData({ visitSource: '{broken' }),
+    );
+
+    expect(result.status).toBe('success');
   });
 
   it('accepts a very short question', async () => {

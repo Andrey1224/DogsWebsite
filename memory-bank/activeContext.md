@@ -31,6 +31,14 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
+## In `dev`, not released: inquiry source and menu contrast (Dec 25, 2026)
+
+- The contact form saves how the visitor arrived to `inquiries.utm`; the owner email shows it as "Came from". Privacy text updated. No schema change. A full page reload in the middle of a visit resets the source.
+- Header and mobile menu links stay light in the light theme (`!` over the global `a { color: inherit }`).
+
+**Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`, safe Playwright subset (35 passed, 1 skipped, 1 failed: the mocked deposit test on the first dev-server run; it then passed 3 of 3 repeats, cause not confirmed).
+**Not run:** saving a real inquiry with its source and receiving the owner email (writes to the production DB); admin mutation and real Stripe/PayPal E2E.
+
 ## Release Dec 24, 2026 (`EBL-T-016a/b/f/h`)
 
 Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no React #418). CI now installs only Chromium, runs on ubuntu-24.04, and `npm run build` no longer optimizes images. Follow-up: the contact form and the Stripe failed-payment webhook now wait for their emails; the missing parent photo placeholder was added.

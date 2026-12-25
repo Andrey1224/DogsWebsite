@@ -64,6 +64,11 @@
   - **E2E never reports to live analytics**: Playwright specs import `test` from
     `tests/e2e/fixtures.ts`, not from `@playwright/test`. The fixture answers GA4/Meta delivery
     requests locally, because local runs use the production IDs from `.env.local`.
+  - **Inquiry source** (`lib/attribution/visit-source.ts`): the landing UTM labels, referrer host and
+    click-ID name are captured once per full page load in `instrumentation-client.ts`, kept in memory
+    only (no cookie or storage), and saved to `inquiries.utm` when the form is submitted. Never store
+    click-ID values. A bad source value must never block an inquiry. New profile campaigns need a
+    label in `CAMPAIGN_LABELS`.
   - **URL sanitization**: every analytics integration (GA4, Meta, Vercel Analytics) must route
     URL-shaped values through `lib/analytics/safe-url.ts` (`getSafeUrlParts()` /
     `sanitizeUrlValue()`) — an allowlist of `utm_*`/`gclid`/`dclid`/`fbclid`/`msclkid` query

@@ -36,6 +36,7 @@ type GtagFunction = (...args: GtagArgs) => void;
 
 declare global {
   interface Window {
+    __visitSource?: import('@/lib/attribution/visit-source').VisitSource;
     $crisp?: CrispCommand[];
     CRISP_WEBSITE_ID?: string;
     _fbq?: FacebookPixel;

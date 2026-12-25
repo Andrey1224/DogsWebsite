@@ -48,6 +48,11 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
   const phoneId = useId();
   const messageId = useId();
 
+  const [visitSource, setVisitSource] = useState('');
+  useEffect(() => {
+    if (window.__visitSource) setVisitSource(JSON.stringify(window.__visitSource));
+  }, []);
+
   // Persist form values on validation errors
   const [formValues, setFormValues] = useState({
     name: '',
@@ -266,6 +271,7 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
           <input type="hidden" name="puppyId" value={context?.puppyId ?? ''} />
           <input type="hidden" name="puppySlug" value={context?.puppySlug ?? ''} />
           <input type="hidden" name="contextPath" value={pathname} />
+          <input type="hidden" name="visitSource" value={visitSource} />
 
           <button
             type="submit"
@@ -395,6 +401,7 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
       <input type="hidden" name="puppyId" value={context?.puppyId ?? ''} />
       <input type="hidden" name="puppySlug" value={context?.puppySlug ?? ''} />
       <input type="hidden" name="contextPath" value={pathname} />
+      <input type="hidden" name="visitSource" value={visitSource} />
 
       <p className="text-xs text-muted">
         We respond within one business day. By submitting, you agree to be contacted about this
