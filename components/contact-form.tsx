@@ -2,7 +2,6 @@
 'use client';
 
 import { useActionState, useCallback, useEffect, useId, useRef, useState } from 'react';
-import HCaptcha from '@hcaptcha/react-hcaptcha';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Check, Send } from 'lucide-react';
@@ -10,9 +9,9 @@ import { Check, Send } from 'lucide-react';
 import { submitContactInquiry } from '@/app/(site)/(chrome)/contact/actions';
 import type { ContactFormState } from '@/app/(site)/(chrome)/contact/actions';
 import { useAnalytics } from '@/components/analytics-provider';
+import { withSubmitFallback } from '@/lib/forms/with-submit-fallback';
 
-const HC_SITE_KEY = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
-const HC_BYPASS_TOKEN = process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN;
+const submitInquiry = withSubmitFallback(submitContactInquiry);
 
 const CONTACT_FORM_INITIAL_STATE: ContactFormState = {
   status: 'idle',
@@ -32,19 +31,15 @@ type ContactFormProps = {
   variant?: 'default' | 'dark';
 };
 
-type FieldName = 'name' | 'email' | 'phone' | 'message' | 'captcha';
+type FieldName = 'name' | 'email' | 'phone' | 'message';
 
 export function ContactForm({ heading, context, variant = 'default' }: ContactFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
-  type HCaptchaInstance = InstanceType<typeof HCaptcha>;
-  const captchaRef = useRef<HCaptchaInstance | null>(null);
   const pathname = usePathname();
-  const isBypass = Boolean(HC_BYPASS_TOKEN);
-  const [captchaToken, setCaptchaToken] = useState<string | null>(HC_BYPASS_TOKEN ?? null);
   const successTrackedRef = useRef(false);
   const { trackEvent } = useAnalytics();
   const [state, formAction, isPending] = useActionState<ContactFormState, FormData>(
-    submitContactInquiry,
+    submitInquiry,
     CONTACT_FORM_INITIAL_STATE,
   );
 
@@ -65,12 +60,8 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
     if (state.status === 'success') {
       formRef.current?.reset();
       setFormValues({ name: '', email: '', phone: '', message: '' });
-      setCaptchaToken(HC_BYPASS_TOKEN ?? null);
-      if (!isBypass) {
-        captchaRef.current?.resetCaptcha();
-      }
     }
-  }, [isBypass, state.status]);
+  }, [state.status]);
 
   useEffect(() => {
     if (state.status === 'success' && !successTrackedRef.current) {
@@ -114,15 +105,9 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
   const handleResetForm = () => {
     formRef.current?.reset();
     setFormValues({ name: '', email: '', phone: '', message: '' });
-    setCaptchaToken(HC_BYPASS_TOKEN ?? null);
-    if (!isBypass) {
-      captchaRef.current?.resetCaptcha();
-    }
     // Reset state by triggering a re-render
     window.location.reload();
   };
-
-  const showCaptchaWarning = !HC_SITE_KEY && !isBypass;
 
   const fieldErrors = state.fieldErrors ?? {};
 
@@ -282,37 +267,10 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
           <input type="hidden" name="puppySlug" value={context?.puppySlug ?? ''} />
           <input type="hidden" name="contextPath" value={pathname} />
 
-          <div className="space-y-2">
-            {showCaptchaWarning ? (
-              <p className="rounded-2xl border border-dashed border-orange-500/50 bg-orange-500/10 px-4 py-3 text-sm text-orange-400">
-                Add `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` and `HCAPTCHA_SECRET_KEY` to enable spam
-                protection.
-              </p>
-            ) : isBypass ? (
-              <p className="rounded-2xl border border-dashed border-orange-500/40 bg-orange-500/10 px-4 py-3 text-sm text-orange-400">
-                Captcha bypass enabled for local testing. Remove `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN`
-                in production.
-              </p>
-            ) : (
-              <HCaptcha
-                ref={(instance) => {
-                  captchaRef.current = instance;
-                }}
-                sitekey={HC_SITE_KEY!}
-                onVerify={(token) => setCaptchaToken(token)}
-                onExpire={() => setCaptchaToken(null)}
-                onError={() => setCaptchaToken(null)}
-                theme="dark"
-              />
-            )}
-            <input type="hidden" name="h-captcha-response" value={captchaToken ?? ''} />
-            {renderError('captcha')}
-          </div>
-
           <button
             type="submit"
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 py-4 font-bold text-white shadow-lg shadow-orange-500/20 transition-all hover:from-orange-400 hover:to-orange-500 disabled:cursor-not-allowed disabled:opacity-70"
-            disabled={isPending || showCaptchaWarning || !captchaToken}
+            disabled={isPending}
           >
             {isPending ? (
               'Sending...'
@@ -438,32 +396,6 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
       <input type="hidden" name="puppySlug" value={context?.puppySlug ?? ''} />
       <input type="hidden" name="contextPath" value={pathname} />
 
-      <div className="space-y-2">
-        {showCaptchaWarning ? (
-          <p className="rounded-2xl border border-dashed border-accent/50 bg-[color:color-mix(in srgb, var(--accent) 18%, var(--bg))] px-4 py-3 text-sm text-accent-aux">
-            Add `NEXT_PUBLIC_HCAPTCHA_SITE_KEY` and `HCAPTCHA_SECRET_KEY` to enable spam protection.
-          </p>
-        ) : isBypass ? (
-          <p className="rounded-2xl border border-dashed border-accent-aux/40 bg-[color:color-mix(in srgb, var(--accent-aux) 14%, var(--bg))] px-4 py-3 text-sm text-accent-aux">
-            Captcha bypass enabled for local testing. Remove `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN` in
-            production.
-          </p>
-        ) : (
-          <HCaptcha
-            ref={(instance) => {
-              captchaRef.current = instance;
-            }}
-            sitekey={HC_SITE_KEY!}
-            onVerify={(token) => setCaptchaToken(token)}
-            onExpire={() => setCaptchaToken(null)}
-            onError={() => setCaptchaToken(null)}
-            theme="light"
-          />
-        )}
-        <input type="hidden" name="h-captcha-response" value={captchaToken ?? ''} />
-        {renderError('captcha')}
-      </div>
-
       <p className="text-xs text-muted">
         We respond within one business day. By submitting, you agree to be contacted about this
         inquiry. See our{' '}
@@ -476,7 +408,7 @@ export function ContactForm({ heading, context, variant = 'default' }: ContactFo
       <button
         type="submit"
         className="w-full rounded-full bg-[color:var(--btn-bg)] px-6 py-3 text-sm font-semibold text-[color:var(--btn-text)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-75"
-        disabled={isPending || showCaptchaWarning || !captchaToken}
+        disabled={isPending}
       >
         {isPending ? 'Sending…' : 'Share my inquiry'}
       </button>

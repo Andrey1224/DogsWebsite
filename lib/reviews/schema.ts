@@ -40,7 +40,6 @@ export const publicReviewSubmissionSchema = z.object({
     .max(3, 'Maximum 3 photos allowed')
     .optional()
     .default([]),
-  hcaptchaToken: z.string().trim().min(1, 'Complete the captcha'),
   agreeToPublish: z.literal('on').refine((val) => val === 'on', {
     message: 'You must agree to publish your review.',
   }),

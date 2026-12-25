@@ -4,7 +4,7 @@ import { submitReview } from './actions';
 
 const mocks = vi.hoisted(() => ({
   headers: vi.fn(),
-  verifyHCaptcha: vi.fn(),
+  isLikelyBot: vi.fn(),
   createServiceRoleClient: vi.fn(),
   revalidatePath: vi.fn(),
   sendReviewNotification: vi.fn(),
@@ -18,8 +18,8 @@ vi.mock('next/cache', () => ({
   revalidatePath: mocks.revalidatePath,
 }));
 
-vi.mock('@/lib/captcha/hcaptcha', () => ({
-  verifyHCaptcha: mocks.verifyHCaptcha,
+vi.mock('@/lib/security/bot-check', () => ({
+  isLikelyBot: mocks.isLikelyBot,
 }));
 
 vi.mock('@/lib/emails/review-notification', () => ({
@@ -35,7 +35,6 @@ type FormOverrides = Partial<{
   authorLocation: string;
   rating: string;
   body: string;
-  'h-captcha-response': string;
   photoUrls: string[];
   agreeToPublish: string | null;
 }>;
@@ -46,7 +45,6 @@ function createFormData(overrides: FormOverrides = {}) {
     authorLocation: 'Huntsville, AL',
     rating: '5',
     body: 'Charlie came home healthy and happy. The breeder kept us updated the entire time and the pickup was so smooth.',
-    'h-captcha-response': 'captcha-token',
     agreeToPublish: 'on',
     photoUrls: [],
   };
@@ -99,7 +97,7 @@ describe('submitReview', () => {
     vi.clearAllMocks();
     process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-key';
     mockHeaders();
-    mocks.verifyHCaptcha.mockResolvedValue({ ok: true, message: 'Captcha verified' });
+    mocks.isLikelyBot.mockResolvedValue(false);
     mocks.revalidatePath.mockResolvedValue(undefined);
     mockSupabaseInsert({ error: null });
   });
@@ -112,7 +110,6 @@ describe('submitReview', () => {
         authorLocation: '',
         rating: '9',
         body: 'Tiny',
-        'h-captcha-response': '',
         agreeToPublish: null,
         photoUrls: ['https://example.com/invalid.jpg'],
       }),
@@ -125,27 +122,22 @@ describe('submitReview', () => {
         authorName: expect.any(String),
         rating: expect.any(String),
         body: expect.any(String),
-        captcha: expect.any(String),
         agreeToPublish: expect.any(String),
         photoUrls: expect.any(String),
       }),
     );
-    expect(mocks.verifyHCaptcha).not.toHaveBeenCalled();
+    expect(mocks.isLikelyBot).not.toHaveBeenCalled();
   });
 
-  it('returns captcha error when verification fails', async () => {
-    mocks.verifyHCaptcha.mockResolvedValue({
-      ok: false,
-      message: 'Captcha failed',
-    });
+  it('points a suspected bot to the phone and saves nothing', async () => {
+    const { insert } = mockSupabaseInsert({ error: null });
+    mocks.isLikelyBot.mockResolvedValue(true);
 
     const result = await submitReview({ status: 'idle' }, createFormData());
 
-    expect(result).toEqual({
-      status: 'error',
-      message: 'Captcha failed',
-      fieldErrors: { captcha: 'Captcha failed' },
-    });
+    expect(result.status).toBe('error');
+    expect(result.message).toMatch(/call or text us at \+1 \(\d{3}\)/);
+    expect(insert).not.toHaveBeenCalled();
   });
 
   it('returns persistence error when Supabase insert fails', async () => {
@@ -183,7 +175,6 @@ describe('submitReview', () => {
         visit_date: expect.any(String),
       }),
     );
-    expect(mocks.verifyHCaptcha).toHaveBeenCalledWith('captcha-token', '198.51.100.3');
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/reviews');
     expect(mocks.sendReviewNotification).toHaveBeenCalledWith(
       expect.objectContaining({ authorName: 'Sarah W.', rating: 5, photoCount: 0 }),

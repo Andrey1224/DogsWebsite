@@ -108,11 +108,13 @@
   locator's regex no longer matches, since Playwright waits the full timeout before erroring. This
   bit the Aug 10, 2026 CTA restructuring (`tests/e2e/reservation.spec.ts` still matched the old
   "Reserve …" name).
-- **Testing an e2e fix locally against a production build**: `next start` (not `next dev`) needs
-  `HCAPTCHA_ALLOW_BYPASS_IN_PROD=true` in addition to `NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN`/
-  `HCAPTCHA_BYPASS_TOKEN`, or the hCaptcha bypass silently no-ops even though it works under
-  `next dev`. CI sets this automatically; reproduce it locally with
-  `CI=true HCAPTCHA_ALLOW_BYPASS_IN_PROD=true npx playwright test` after `npm run build`.
+- **Public form protection**: forms use Vercel BotID (no visible captcha). A server action behind a
+  public form calls `isLikelyBot()` (`lib/security/bot-check.ts`) before writing, and the page path
+  must be listed in `instrumentation-client.ts` — a missing path makes every visitor look like a bot.
+  The check fails open, and a "bot" verdict must show the phone number. Wrap the action with
+  `withSubmitFallback()` on the client so a failed request shows a message.
+- **Mobile overflow**: `<main>` in the chrome layout uses `overflow-x-clip` because decorative blur
+  shapes otherwise widen the page on phones and push the fixed contact bar off screen.
 
 ## SEO Conventions
 

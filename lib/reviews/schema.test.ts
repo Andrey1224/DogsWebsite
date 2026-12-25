@@ -12,7 +12,6 @@ describe('publicReviewSubmissionSchema', () => {
       photoUrls: [
         'https://example.supabase.co/storage/v1/object/public/reviews/submissions/photo.webp',
       ],
-      hcaptchaToken: 'token',
       agreeToPublish: 'on',
     });
 
@@ -29,7 +28,6 @@ describe('publicReviewSubmissionSchema', () => {
       authorLocation: '',
       rating: '9',
       body: 'Too short',
-      hcaptchaToken: '',
       agreeToPublish: 'off',
       photoUrls: [
         'https://example.supabase.co/storage/v1/object/public/reviews/a.jpg',
@@ -46,7 +44,6 @@ describe('publicReviewSubmissionSchema', () => {
     expect(fieldErrors.authorName?.[0]).toMatch(/at least 2 characters/i);
     expect(fieldErrors.rating?.[0]).toMatch(/between 1 and 5/i);
     expect(fieldErrors.body?.[0]).toMatch(/20 characters/i);
-    expect(fieldErrors.hcaptchaToken?.[0]).toMatch(/captcha/i);
     expect(fieldErrors.photoUrls?.[0]).toMatch(/Maximum 3 photos/i);
   });
 
@@ -57,7 +54,6 @@ describe('publicReviewSubmissionSchema', () => {
       rating: '5',
       body: 'This is a valid story with enough characters to pass validation easily and meet the minimum requirement.',
       photoUrls: ['https://example.com/not-supabase.jpg'],
-      hcaptchaToken: 'token',
       agreeToPublish: 'on',
     });
 
@@ -75,7 +71,6 @@ describe('publicReviewSubmissionSchema', () => {
       rating: '5',
       body: 'This is a valid story with enough characters to pass validation easily and meet the minimum requirement.',
       photoUrls: [],
-      hcaptchaToken: 'token',
       agreeToPublish: 'on',
     });
 

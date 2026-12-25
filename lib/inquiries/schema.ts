@@ -25,7 +25,7 @@ export const inquirySubmissionSchema = z.object({
   message: z
     .string()
     .trim()
-    .min(20, 'Message should be at least 20 characters')
+    .min(1, 'Add a short message')
     .max(1200, 'Message should be under 1200 characters'),
   puppyId: z
     .string()
@@ -48,7 +48,6 @@ export const inquirySubmissionSchema = z.object({
     .refine((value) => !value || value.length <= 160, {
       message: 'Context path is too long',
     }),
-  hcaptchaToken: z.string().trim().min(1, 'Complete the captcha'),
 });
 
 export type InquirySubmission = z.infer<typeof inquirySubmissionSchema>;

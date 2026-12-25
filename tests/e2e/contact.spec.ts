@@ -44,15 +44,11 @@ test('filters puppies by status and breed', async ({ page }) => {
   }
 });
 
-test('submits contact inquiry with captcha bypass', async ({ page }) => {
+test('submits contact inquiry', async ({ page }) => {
   // Writes a real `inquiries` row, and there is no staging database (EBL-D-011).
   test.skip(
     process.env.E2E_ALLOW_CONTACT_SUBMISSION !== 'true',
     'Requires explicit opt-in: set E2E_ALLOW_CONTACT_SUBMISSION=true against an isolated test database.',
-  );
-  test.skip(
-    !process.env.NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN,
-    'Requires NEXT_PUBLIC_HCAPTCHA_BYPASS_TOKEN for automated submission',
   );
 
   await page.goto('/contact');

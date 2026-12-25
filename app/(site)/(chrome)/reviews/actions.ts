@@ -3,9 +3,10 @@
 import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 
-import { verifyHCaptcha } from '@/lib/captcha/hcaptcha';
+import { CONTACT_DETAILS } from '@/lib/config/contact';
 import { sendReviewNotification } from '@/lib/emails/review-notification';
 import { publicReviewSubmissionSchema } from '@/lib/reviews/schema';
+import { isLikelyBot } from '@/lib/security/bot-check';
 import { createServiceRoleClient } from '@/lib/supabase/client';
 
 export type ReviewFormState = {
@@ -41,16 +42,14 @@ function extractFieldErrors(error: unknown): Partial<Record<string, string>> {
     'rating',
     'body',
     'photoUrls',
-    'hcaptchaToken',
     'agreeToPublish',
   ]);
 
   const entries = Object.entries(flattened.fieldErrors ?? {}).flatMap(([key, messages]) => {
-    const normalizedKey = key === 'hcaptchaToken' ? 'captcha' : key;
     if (!allowedFields.has(key) || !Array.isArray(messages) || messages.length === 0) {
       return [];
     }
-    return [[normalizedKey, messages[0]]];
+    return [[key, messages[0]]];
   });
 
   return Object.fromEntries(entries) as Partial<Record<string, string>>;
@@ -71,7 +70,6 @@ export async function submitReview(
     rating: asString(formData.get('rating')),
     body: asString(formData.get('body')),
     photoUrls,
-    hcaptchaToken: asString(formData.get('h-captcha-response')),
     agreeToPublish: asString(formData.get('agreeToPublish')),
   };
 
@@ -88,14 +86,10 @@ export async function submitReview(
   const headerList = await headers();
   const clientIp = getClientIp(headerList);
 
-  const captchaResult = await verifyHCaptcha(submission.hcaptchaToken, clientIp);
-  if (!captchaResult.ok) {
+  if (await isLikelyBot()) {
     return {
       status: 'error',
-      message: captchaResult.message,
-      fieldErrors: {
-        captcha: captchaResult.message,
-      },
+      message: `We couldn't post your review automatically. Please call or text us at ${CONTACT_DETAILS.phone.display}.`,
     };
   }
 

@@ -5,7 +5,7 @@ import { submitContactInquiry } from './actions';
 const mocks = vi.hoisted(() => ({
   headers: vi.fn(),
   checkInquiryRateLimit: vi.fn(),
-  verifyHCaptcha: vi.fn(),
+  isLikelyBot: vi.fn(),
   createServiceRoleClient: vi.fn(),
   sendOwnerNotification: vi.fn(),
   sendCustomerConfirmation: vi.fn(),
@@ -19,8 +19,8 @@ vi.mock('@/lib/inquiries/rate-limit', () => ({
   checkInquiryRateLimit: mocks.checkInquiryRateLimit,
 }));
 
-vi.mock('@/lib/captcha/hcaptcha', () => ({
-  verifyHCaptcha: mocks.verifyHCaptcha,
+vi.mock('@/lib/security/bot-check', () => ({
+  isLikelyBot: mocks.isLikelyBot,
 }));
 
 vi.mock('@/lib/supabase/client', () => ({
@@ -45,7 +45,6 @@ function createFormData(overrides: Record<string, string | undefined> = {}) {
     puppyId: '550e8400-e29b-41d4-a716-446655440000',
     puppySlug: 'blue-merle-tri',
     contextPath: '/puppies/blue-merle-tri',
-    'h-captcha-response': 'captcha-token',
   };
 
   const data = new FormData();
@@ -88,7 +87,7 @@ describe('submitContactInquiry', () => {
     vi.clearAllMocks();
     mockHeaders();
     mocks.checkInquiryRateLimit.mockResolvedValue({ ok: true });
-    mocks.verifyHCaptcha.mockResolvedValue({ ok: true, message: 'Captcha verified' });
+    mocks.isLikelyBot.mockResolvedValue(false);
     mockSupabaseInsert({ error: null });
     mocks.sendOwnerNotification.mockResolvedValue({ success: true });
     mocks.sendCustomerConfirmation.mockResolvedValue({ success: true });
@@ -98,8 +97,7 @@ describe('submitContactInquiry', () => {
     const formData = createFormData({
       name: 'A',
       email: 'not-an-email',
-      message: 'too short',
-      'h-captcha-response': '',
+      message: '   ',
     });
 
     const result = await submitContactInquiry({ status: 'idle' }, formData);
@@ -109,11 +107,10 @@ describe('submitContactInquiry', () => {
     expect(result.fieldErrors).toMatchObject({
       name: expect.stringContaining('at least 2 characters'),
       email: expect.stringContaining('valid email'),
-      message: expect.stringContaining('at least 20 characters'),
-      captcha: expect.stringContaining('captcha'),
+      message: expect.stringContaining('short message'),
     });
     expect(mocks.checkInquiryRateLimit).not.toHaveBeenCalled();
-    expect(mocks.verifyHCaptcha).not.toHaveBeenCalled();
+    expect(mocks.isLikelyBot).not.toHaveBeenCalled();
   });
 
   it('returns rate limit message when inquiries exceed threshold', async () => {
@@ -134,23 +131,19 @@ describe('submitContactInquiry', () => {
       email: 'jane@example.com',
       clientIp: '203.0.113.5',
     });
-    expect(mocks.verifyHCaptcha).not.toHaveBeenCalled();
+    expect(mocks.isLikelyBot).not.toHaveBeenCalled();
     expect(insert).not.toHaveBeenCalled();
   });
 
-  it('returns captcha error when verification fails', async () => {
+  it('points a suspected bot to the phone and saves nothing', async () => {
     const { insert } = mockSupabaseInsert({ error: null });
-    mocks.verifyHCaptcha.mockResolvedValue({
-      ok: false,
-      message: 'Captcha failed',
-    });
+    mocks.isLikelyBot.mockResolvedValue(true);
 
     const formData = createFormData();
     const result = await submitContactInquiry({ status: 'idle' }, formData);
 
     expect(result.status).toBe('error');
-    expect(result.message).toBe('Captcha failed');
-    expect(result.fieldErrors).toEqual({ captcha: 'Captcha failed' });
+    expect(result.message).toMatch(/call or text us at \+1 \(\d{3}\)/);
     expect(insert).not.toHaveBeenCalled();
   });
 
@@ -183,7 +176,6 @@ describe('submitContactInquiry', () => {
       email: 'jane@example.com',
       clientIp: '203.0.113.5',
     });
-    expect(mocks.verifyHCaptcha).toHaveBeenCalledWith('captcha-token', '203.0.113.5');
 
     expect(insert).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -219,6 +211,18 @@ describe('submitContactInquiry', () => {
       name: 'Jane Doe',
       email: 'jane@example.com',
     });
+  });
+
+  it('accepts a very short question', async () => {
+    const { insert } = mockSupabaseInsert({ error: null });
+
+    const result = await submitContactInquiry(
+      { status: 'idle' },
+      createFormData({ message: 'Hi' }),
+    );
+
+    expect(result.status).toBe('success');
+    expect(insert).toHaveBeenCalledWith(expect.objectContaining({ message: 'Hi' }));
   });
 
   it('waits for the emails before responding', async () => {

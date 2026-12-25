@@ -76,8 +76,8 @@ const sections = [
             <span className="font-bold text-white">Stripe &amp; PayPal</span> — payment processing.
           </li>
           <li>
-            <span className="font-bold text-white">hCaptcha</span> — spam and bot prevention on our
-            forms.
+            <span className="font-bold text-white">Vercel BotID</span> — invisible spam and bot
+            prevention on our forms.
           </li>
           <li>
             <span className="font-bold text-white">Resend</span> — delivers our confirmation and

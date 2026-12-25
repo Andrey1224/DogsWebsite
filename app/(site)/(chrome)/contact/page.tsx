@@ -96,12 +96,12 @@ export default async function ContactPage({
       </div>
 
       {/* Inquiry Form Section */}
-      <div className="relative mx-auto max-w-5xl px-6 md:px-12">
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 md:px-12">
         {/* Decorative Elements */}
         <div className="pointer-events-none absolute -left-4 top-20 h-24 w-24 rounded-full bg-blue-500 opacity-20 blur-3xl" />
         <div className="pointer-events-none absolute -right-4 bottom-20 h-32 w-32 rounded-full bg-orange-500 opacity-20 blur-3xl" />
 
-        <div className="rounded-[2.5rem] border border-slate-700 bg-[#1E293B]/80 p-8 shadow-2xl backdrop-blur-2xl md:p-16">
+        <div className="rounded-3xl border border-slate-700 bg-[#1E293B]/80 p-5 sm:rounded-[2.5rem] sm:p-8 shadow-2xl backdrop-blur-2xl md:p-16">
           <ContactForm
             variant="dark"
             context={
