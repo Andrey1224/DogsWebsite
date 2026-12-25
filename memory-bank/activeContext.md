@@ -31,7 +31,17 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## In `dev`, not released: inquiry source and menu contrast (Dec 25, 2026)
+## In `dev`, not released: analytics hardening, contact copy, meta descriptions (Dec 25, 2026, `EBL-T-016g`, part of `EBL-T-016d`)
+
+- **Analytics:** both items of `docs/planning/ANALYTICS_BACKLOG.md` are done. The Meta route re-sanitizes `sourceUrl` and forces it onto the site origin; the PII filter matches key fragments and drops unknown nested values. See `systemPatterns.md` before adding an event param.
+- **`/contact`:** the "Priority Waitlist" promise is replaced with "Talk Directly With the Breeder". The response-time lines are unchanged.
+- **`/puppies/[slug]`:** the meta description is cut to 160 characters (`truncateMetaDescription()`); Open Graph, Twitter, JSON-LD, and visible text keep the full description. All 18 puppy pages checked on a local build: 102–159 characters.
+- **Speed of `/reviews` and `/contact`:** no code change needed. Lighthouse mobile on a local production build, two runs each: `/reviews` 95, `/contact` 97. First Load JS is 126 and 131 kB, of which 117 kB is shared. Review photos use `next/image`, `sizes`, and lazy loading; Supabase photos are served as is, 128 KB at most. PageSpeed on production was not measured.
+
+**Checks run:** `check:links`, `lint`, `typecheck`, `test` (893 passed, 12 skipped), `build`, visual check of `/contact` and `/reviews` at 1440 and 390 px, safe Playwright subset (35 passed, 1 skipped, 1 failed: the mocked deposit test; it then passed 4 of 4 repeats). In the failed run the click on the puppy card did not navigate within 15 s while the cold dev server was compiling routes. The test was not changed.
+**Not run (no staging DB):** contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
+
+## Live (PR #35): inquiry source and menu contrast (Dec 25, 2026)
 
 - The contact form saves how the visitor arrived to `inquiries.utm`; the owner email shows it as "Came from". Privacy text updated. No schema change. A full page reload in the middle of a visit resets the source.
 - Header and mobile menu links stay light in the light theme (`!` over the global `a { color: inherit }`).
@@ -39,7 +49,7 @@
 **Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`, safe Playwright subset (35 passed, 1 skipped, 1 failed: the mocked deposit test on the first dev-server run; it then passed 3 of 3 repeats, cause not confirmed).
 **Not run:** saving a real inquiry with its source and receiving the owner email (writes to the production DB); admin mutation and real Stripe/PayPal E2E.
 
-## In `dev`, not released: puppy card weight and PayPal mentions (Dec 25, 2026)
+## Live (PR #35): puppy card weight and PayPal mentions (Dec 25, 2026)
 
 - The puppy page printed a hardcoded "Est. Adult: 50 lbs" for every puppy with a weight. It now shows only the current weight in pounds; the adult estimate stays in the description.
 - The disabled PayPal block is gone from the deposit card, and public copy (home, FAQ, policies) names Stripe only. PayPal routes, webhooks, `components/paypal-button.tsx`, and the privacy page text are unchanged.
@@ -47,7 +57,7 @@
 **Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`.
 **Not run:** Playwright and a visual check of the page.
 
-## In `dev`, not released: small Huntsville page update (Dec 25, 2026, `EBL-T-011` part 1)
+## Live (PR #35): small Huntsville page update (Dec 25, 2026, `EBL-T-011` part 1)
 
 - `/locations/huntsville-al`: new meta description and opening paragraph, `driveTimeMinutes: 45`, and "about 40 miles" instead of "driving time varies". URL, title, H1, FAQ questions, and layout are unchanged.
 - After release, leave the page alone for 28 full days, then compare with the Dec 21 GSC baseline (28 days: 1 click, 169 impressions, position 11.87).
@@ -78,7 +88,7 @@ Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no 
 - **Testing trap:** if you start `next start` yourself, pass `PLAYWRIGHT_MOCK_RESERVATION=true` to the server too. Playwright reuses a running server, and without the flag the reservation test opened one live Stripe Checkout session (unpaid, no DB write, expires in 24 h).
 - **Live check, Dec 25:** a real submission from a phone succeeded and the customer confirmation arrived. Owner email delivery is still to be confirmed. After that the `*HCAPTCHA*` variables in Vercel and GitHub secrets can be removed (keep them until then for rollback).
 
-## E2E Isolated from Live Analytics, Dec 25, 2026 — in `dev`, not deployed
+## E2E Isolated from Live Analytics, Dec 25, 2026 — live (PR #35)
 
 - Local Playwright runs were counted in the production GA4 property. Specs now import `test` from `tests/e2e/fixtures.ts`, which answers GA4/Meta delivery requests locally; the Playwright-started server also gets a fake GA ID and empty analytics secrets. No application code changed.
 - **Open question (`EBL-V-05`):** for first-time visitors `session_start` is sent before consent and not repeated after Accept. Campaigns were missing in GA4 Realtime; check the standard report before changing code.

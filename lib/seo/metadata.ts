@@ -44,6 +44,28 @@ const DEFAULT_DESCRIPTION =
   'Health-first French & English bulldog breeding in Alabama with transparent pedigrees, concierge ownership support, and secure deposit flows.';
 const DEFAULT_IMAGE = '/images/home/hero/litter-grass-trio.webp';
 
+const META_DESCRIPTION_MAX_LENGTH = 160;
+const META_DESCRIPTION_MIN_SENTENCE_LENGTH = 100;
+
+/**
+ * Shortens free-form text for `<meta name="description">`. Prefers to stop after a full sentence;
+ * otherwise cuts between words and adds an ellipsis. The result never exceeds 160 characters.
+ */
+export function truncateMetaDescription(text: string): string {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= META_DESCRIPTION_MAX_LENGTH) return normalized;
+
+  // One extra character shows whether the limit falls exactly on a word or sentence end.
+  const window = normalized.slice(0, META_DESCRIPTION_MAX_LENGTH + 1);
+  const sentence = window.match(/^.*[.!?](?= )/)?.[0];
+  if (sentence && sentence.length >= META_DESCRIPTION_MIN_SENTENCE_LENGTH) return sentence;
+
+  const room = normalized.slice(0, META_DESCRIPTION_MAX_LENGTH);
+  const lastSpace = room.lastIndexOf(' ');
+  const words = lastSpace > 0 ? room.slice(0, lastSpace) : room.slice(0, -1);
+  return `${words.replace(/[\s,;:.!?–—-]+$/, '')}…`;
+}
+
 function resolveImage(image?: ImageInput) {
   if (!image) {
     return {

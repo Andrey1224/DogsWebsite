@@ -10,7 +10,7 @@ import { StatsGrid } from '@/components/puppy-detail/stats-grid';
 import { ParentCard } from '@/components/puppy-detail/parent-card';
 import { HealthBadge } from '@/components/puppy-detail/health-badge';
 import { getPuppiesWithRelations, getPuppyBySlug } from '@/lib/supabase/queries';
-import { buildMetadata } from '@/lib/seo/metadata';
+import { buildMetadata, truncateMetaDescription } from '@/lib/seo/metadata';
 import { getProductSchema } from '@/lib/seo/structured-data';
 import { ReserveButton } from './reserve-button';
 import { getPuppyReservationState } from '@/lib/reservations/state';
@@ -52,12 +52,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     } puppies in Alabama.`;
   const heroImage = puppy.photo_urls?.[0];
 
-  return buildMetadata({
-    title,
-    description,
-    path: `/puppies/${puppy.slug ?? slug}`,
-    image: heroImage,
-  });
+  return {
+    ...buildMetadata({
+      title,
+      description,
+      path: `/puppies/${puppy.slug ?? slug}`,
+      image: heroImage,
+    }),
+    // Search snippet only: Open Graph and Twitter keep the full description.
+    description: truncateMetaDescription(description),
+  };
 }
 
 export default async function PuppyDetailPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -107,11 +107,11 @@ describe('Contact Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders Priority Waitlist feature in form context', async () => {
+  it('offers direct contact with the breeder and no waitlist', async () => {
     await renderContactPage();
 
-    expect(screen.getByText(/Priority Waitlist/i)).toBeInTheDocument();
-    expect(screen.getByText(/Get notified before public listing/i)).toBeInTheDocument();
+    expect(screen.getByText('Talk Directly With the Breeder')).toBeInTheDocument();
+    expect(screen.queryByText(/waitlist|before public listing/i)).not.toBeInTheDocument();
   });
 
   it('renders Facetime Meet & Greet feature in form context', async () => {
