@@ -14,7 +14,7 @@ Sprint workspace for Exotic Bulldog Legacy. Sprint 1 delivered the Supabase-driv
 - **[Project History](docs/history/README.md)**: Changelogs, sprints, and deep dives.
 - **[Agent Guidelines](AGENTS.md)**: Rules, conventions, and Memory Bank workflows.
 - **[Active Context](memory-bank/activeContext.md)**: Current focus and status.
-- **[Public Index](public/llms.txt)**: Published version of the documentation map.
+- **[Public llms.txt](public/llms.txt)**: Kennel summary for AI crawlers, served at `/llms.txt`. Separate from the internal docs index.
 
 ---
 

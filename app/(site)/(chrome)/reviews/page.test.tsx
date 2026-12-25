@@ -165,22 +165,10 @@ describe('Reviews Page', () => {
     expect(mainContainer).toBeInTheDocument();
   });
 
-  it('renders JSON-LD structured data', async () => {
+  it('does not publish a self-serving aggregate rating that can drift from Google', async () => {
     const { container } = await renderReviewsPage();
 
-    const jsonLdScripts = container.querySelectorAll('script[type="application/ld+json"]');
-    expect(jsonLdScripts.length).toBeGreaterThan(0);
-
-    // Find the aggregate rating schema
-    const schemas = Array.from(jsonLdScripts).map((script) =>
-      JSON.parse(script.textContent || '{}'),
-    );
-    const aggregateSchema = schemas.find(
-      (schema) => schema['@type'] === 'Organization' && schema.aggregateRating,
-    );
-
-    expect(aggregateSchema).toBeTruthy();
-    expect(aggregateSchema?.aggregateRating['@type']).toBe('AggregateRating');
+    expect(container.innerHTML).not.toContain('aggregateRating');
   });
 
   it('passes accessibility checks', async () => {

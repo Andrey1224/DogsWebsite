@@ -2,12 +2,14 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+> **Business Priorities & Scope:** When `../Exotic-Bulldog-Legacy/` exists in the workspace, read `../Exotic-Bulldog-Legacy/AGENTS.md` and `../Exotic-Bulldog-Legacy/Текущий статус (Handoff).md` for business goals, strategy, tasks (`EBL-T-*`), and decisions (`EBL-D-*`). This repo (`AGENTS.md`, `memory-bank/`, `docs/llms.txt`) governs engineering rules, architecture, and testing only. If `PuppyWebsite` is opened standalone without Obsidian, do not invent business priorities—confirm scope with the user.
+
 ## Read First (Required Order)
 
-1. **[memory-bank/activeContext.md](memory-bank/activeContext.md)** — Current goal, status, and next steps
-2. **[memory-bank/systemPatterns.md](memory-bank/systemPatterns.md)** — Architecture patterns and conventions
-3. **[docs/llms.txt](docs/llms.txt)** — Documentation map (source of truth for all docs)
-4. **[AGENTS.md](AGENTS.md)** — Repository guidelines and workflows
+1. **[AGENTS.md](AGENTS.md)** — Repository guidelines, two-way Obsidian boundary, and safe verification rules (`EBL-D-011`)
+2. **[memory-bank/activeContext.md](memory-bank/activeContext.md)** — Compact current engineering state and known technical risks
+3. **[memory-bank/systemPatterns.md](memory-bank/systemPatterns.md)** — Architecture patterns and conventions
+4. **[docs/llms.txt](docs/llms.txt)** — Documentation map (source of truth for engineering docs)
 
 For deep dives, see:
 
@@ -31,7 +33,7 @@ Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase
 ```bash
 # Development
 npm run dev          # Start dev server at localhost:3000
-npm run build        # Production build (auto-runs image optimization)
+npm run build        # Production build (run optimize-images yourself after adding images)
 
 # Quality Checks (run before committing)
 npm run verify       # Run all: lint + typecheck + test + e2e
@@ -108,8 +110,8 @@ the user rather than treating it as routine cleanup.
 
 Before opening a PR or finishing a task:
 
-1. Run `npm run verify` — all checks must pass
-2. Update `memory-bank/activeContext.md` (what changed + next steps)
+1. Follow the **Safe Local Verification Order** in **[AGENTS.md](AGENTS.md)** (`check:links`, `lint`, `typecheck`, `test`, `build`, and read-only/mocked Playwright E2E — do **not** run unfiltered `npm run verify`/`npm run e2e` locally against the shared production Supabase DB, and explicitly note staging-only checks that were skipped)
+2. Update `memory-bank/activeContext.md` (engineering state + checks run/skipped)
 3. Update `memory-bank/progress.md` if a milestone moved
-4. Update `memory-bank/systemPatterns.md` if a new rule/decision emerged
-5. If documentation changed, run `npm run check:links` to verify links
+4. Update `memory-bank/systemPatterns.md` if a new engineering rule/decision emerged
+5. If `../Exotic-Bulldog-Legacy/` exists, run `END OF SESSION` in `../Exotic-Bulldog-Legacy/AGENTS.md`

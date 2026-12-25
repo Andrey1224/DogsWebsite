@@ -94,7 +94,6 @@
 
 ## Known Debt
 
-- **Manual Docs Sync**: `public/llms.txt` relies on `npm run docs:sync-llms`.
 - **Automated E2E Coverage**: Browser checkout remains mocked in CI; the signed Stripe CLI sandbox
   flow is currently a documented manual verification rather than an automated CI job.
 - **Analytics follow-ups**: see `docs/planning/ANALYTICS_BACKLOG.md` — re-sanitizing Meta CAPI

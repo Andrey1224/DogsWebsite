@@ -1,34 +1,34 @@
-# Project Documentation Index
+# Exotic Bulldog Legacy
 
-> This index serves as a map for AI agents to locate relevant context, architecture decisions, and historical changes.
+> A family-run, home-based bulldog breeder in Falkville, Alabama. Visits and pickup are by appointment only.
 
-## Core Documentation
-- README.md: Project overview, setup steps, and tech stack (Next.js 15, Supabase, Stripe).
-- AGENTS.md: Operating manual for agents (conventions, workflows, file structure).
-- CLAUDE.md: Context specifically for Claude Code (commands, architecture summary).
-- GEMINI.md: Context specifically for Gemini agents (project overview, conventions).
-- memory-bank/activeContext.md: Current project state, goals, and active workstreams.
-- memory-bank/progress.md: Tracking of milestones, wins, and known debt.
-- memory-bank/systemPatterns.md: Architectural patterns, conventions, and anti-patterns.
-- docs/llms.txt: Source-of-truth documentation index for agents (this file).
-- public/llms.txt: Published copy served at `/llms.txt` (keep in sync with docs/llms.txt).
+The kennel is a private family home, so the street address is not published.
 
-## Project History & Context
-- docs/history/README.md: Entry point for project history and navigation.
-- docs/history/CHANGELOG.md: Unified timeline of features, optimizations, and fixes.
-- docs/history/sprints/: Detailed reports for Sprints 0-5.
-- docs/history/archive/: Deep dive technical reports and legacy logs (e.g., LCP optimization, optimization-changelog).
+## Puppies
 
-## Planning & Requirements
-- docs/planning/PRD.md: Product Requirements Document.
-- docs/planning/SPRINT_PLAN.md: Master execution roadmap.
-- docs/planning/SEO_PLAN.md: Current SEO baseline, ownership, monitoring dates, decision
-  thresholds, and prioritized actions.
+- [Puppies](https://exoticbulldoglegacy.com/puppies): Current puppies and their status. Check this page for availability instead of relying on older copies.
+- [Contact](https://exoticbulldoglegacy.com/contact): Ask about a puppy, or arrange a video call or visit.
 
-## Architecture & Features
-- docs/database/migration-guide.md: Database schema management and migration workflows.
-- docs/payments/payments-architecture.md: Details on Stripe/PayPal integration and webhook logic.
-- REPORT_STRIPE_WEBHOOKS.md: Deep dive into Stripe webhook deduplication and status logic.
+## About the breeder
 
-## Infrastructure & Deployment
-- docs/deployment/soft-delete-feature.md: Guide for the soft-delete functionality.
+- [Our story](https://exoticbulldoglegacy.com/about): The family behind the program.
+- [Reviews](https://exoticbulldoglegacy.com/reviews): Reviews from families.
+- [FAQ](https://exoticbulldoglegacy.com/faq): Common questions about the process.
+- [Terms](https://exoticbulldoglegacy.com/terms): Current reservation, pickup and delivery terms.
+
+## Areas served in Alabama
+
+- [Huntsville](https://exoticbulldoglegacy.com/locations/huntsville-al)
+- [Birmingham](https://exoticbulldoglegacy.com/locations/birmingham-al)
+- [Cullman](https://exoticbulldoglegacy.com/locations/cullman-al)
+- [Decatur](https://exoticbulldoglegacy.com/locations/decatur-al)
+
+## Guides
+
+- [Blog](https://exoticbulldoglegacy.com/blog): Bulldog care, feeding and training articles.
+
+## Profiles
+
+- [Instagram](https://www.instagram.com/exoticbulldoglegacy/)
+- [Facebook](https://www.facebook.com/p/Exotic-Bulldog-Legacy-61584084320128/)
+- [Google Maps](https://maps.google.com/?cid=10462491276544604653)

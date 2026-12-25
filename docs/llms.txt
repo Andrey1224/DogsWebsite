@@ -4,20 +4,22 @@
 
 ## Core Documentation
 - README.md: Project overview, setup steps, and tech stack (Next.js 15, Supabase, Stripe).
-- AGENTS.md: Operating manual for agents (conventions, workflows, file structure).
-- CLAUDE.md: Context specifically for Claude Code (commands, architecture summary).
-- GEMINI.md: Context specifically for Gemini agents (project overview, conventions).
-- memory-bank/activeContext.md: Current project state, goals, and active workstreams.
+- AGENTS.md: Operating manual for agents (two-way Obsidian boundary, safe verification rules, conventions, workflows).
+- CLAUDE.md: Context specifically for Claude Code (commands, architecture summary, safe verification).
+- GEMINI.md: Context specifically for Gemini agents (project overview, conventions, safe verification).
+- memory-bank/activeContext.md: Compact current engineering state, constraints, and known technical risks.
 - memory-bank/progress.md: Tracking of milestones, wins, and known debt.
 - memory-bank/systemPatterns.md: Architectural patterns, conventions, and anti-patterns.
-- docs/llms.txt: Source-of-truth documentation index for agents (this file).
-- public/llms.txt: Published copy served at `/llms.txt` (keep in sync with docs/llms.txt).
+- docs/llms.txt: Source-of-truth engineering documentation index for agents (this file).
+- public/llms.txt: Public kennel summary for AI crawlers, served at `/llms.txt`. Separate from this
+  index; never copy this file over it.
+- ../Exotic-Bulldog-Legacy/AGENTS.md (when workspace sibling exists): Single source of truth for business strategy, tasks (`EBL-T-*`), decisions (`EBL-D-*`), priorities, and metrics.
 
 ## Project History & Context
 - docs/history/README.md: Entry point for project history and navigation.
 - docs/history/CHANGELOG.md: Unified timeline of features, optimizations, and fixes.
 - docs/history/sprints/: Detailed reports for Sprints 0-5.
-- docs/history/archive/: Deep dive technical reports and legacy logs (e.g., LCP optimization, optimization-changelog).
+- docs/history/archive/: Deep dive technical reports and legacy logs (including `active-context-2026-01-to-2026-10.md`, LCP optimization, optimization-changelog).
 
 ## Planning & Requirements
 - docs/planning/PRD.md: Product Requirements Document.

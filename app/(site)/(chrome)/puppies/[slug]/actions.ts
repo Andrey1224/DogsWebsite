@@ -176,7 +176,7 @@ export async function createCheckoutSession(
       payment_intent_data: {
         // Statement descriptor appears on customer's bank statement
         // Max 22 characters for clarity
-        statement_descriptor: 'EXOTIC BULLDOG LEVEL',
+        statement_descriptor: 'EXOTIC BULLDOG LEGACY',
       },
       success_url: params.successUrl,
       cancel_url: params.cancelUrl,

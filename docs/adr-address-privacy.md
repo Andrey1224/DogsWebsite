@@ -1,31 +1,30 @@
 # ADR: Address Privacy for Public Display
 
-**Date**: 2025-11-16
+**Date**: 2025-11-16 (revised 2026-12-24, `EBL-T-016a`)
 
-**Status**: Accepted
+**Status**: Accepted (the revision replaces the original "dual address" decision)
 
 ## Context
 
-The business owner of Exotic Bulldog Legacy has expressed a desire for privacy and does not want the full physical address of the kennel to be publicly displayed on the website. However, completely removing the address would negatively impact Local SEO, as search engines rely on a precise Name, Address, and Phone Number (NAP) for local search rankings.
+The kennel is a private family home operating as a Service Area Business (SAB). Its street address
+is hidden in Google Business Profile and is shared with families only after a deposit.
+
+The original decision hid the address visually but still published it in JSON-LD, and the footer map
+and directions link used exact home coordinates. All of that is readable in the page source.
 
 ## Decision
 
-We will implement a solution that balances privacy with SEO requirements.
-
-1.  **Dual Address Representation**: The business address will be represented in two forms within the application's configuration (`lib/config/business.ts`):
-    - A **full, precise address** (street, city, state, postal code) will be stored for use in machine-readable formats like JSON-LD schema markup. This provides search engines with the accurate data needed for local SEO.
-    - A **publicly visible display address**, consisting of only the city and state (e.g., "Falkville, AL"), will be used for rendering on the user-facing website, such as in the site footer.
-
-2.  **Implementation**:
-    - The `parseAddress` function in `lib/config/business.ts` was modified to return both a `formatted` property (full address) and a `display` property (city, state).
-    - The `SiteFooter` component (`components/site-footer.tsx`) was updated to use the `display` property, ensuring only the general location is shown to visitors.
+1. The public location is the town only: **Falkville, AL 35622**. It is a constant in
+   `lib/config/business.ts` and cannot be overridden through environment variables.
+2. `LocalBusiness` JSON-LD emits locality, region, postal code, and country. It never emits
+   `streetAddress` or `geo`.
+3. The map embed and directions link target the town, not coordinates.
+4. `NEXT_PUBLIC_CONTACT_ADDRESS`, `NEXT_PUBLIC_CONTACT_LATITUDE`, and
+   `NEXT_PUBLIC_CONTACT_LONGITUDE` are retired. Remove them from every environment.
+5. Never write the street address or home coordinates in this repository, including docs and tests.
 
 ## Consequences
 
-- **Positive**:
-  - The business owner's privacy is protected as the full street address is no longer visible on the website.
-  - Local SEO should not be negatively impacted, as the full address is still provided to search engines via structured data.
-- **Negative**:
-  - Users who wish to visit the kennel will not see the full address immediately and will need to use the "Get directions" link or contact the business directly, which is the intended workflow as visits are by appointment only.
-- **Neutral**:
-  - This introduces a small amount of complexity to the address handling in the codebase, but it is well-encapsulated within the business configuration.
+- The home location is no longer exposed by the website, regardless of environment settings.
+- The site matches the SAB setup in Google Business Profile.
+- The directions link leads to the town. Exact pickup details are sent to families privately.

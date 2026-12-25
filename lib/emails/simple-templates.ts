@@ -12,7 +12,7 @@ interface InquiryData {
 /**
  * Escape HTML special characters to prevent XSS attacks
  */
-function escapeHtml(text: string): string {
+export function escapeHtml(text: string): string {
   const map: Record<string, string> = {
     '&': '&amp;',
     '<': '&lt;',

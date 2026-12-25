@@ -16,6 +16,7 @@ function formatBirthDate(birthDate: string | null): string {
       month: 'short',
       day: '2-digit',
       year: 'numeric',
+      timeZone: 'UTC',
     }).format(date);
   } catch {
     return birthDate;

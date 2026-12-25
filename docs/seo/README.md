@@ -1,6 +1,6 @@
 # SEO Documentation Index
 
-Last updated: 2026-10-04
+Last updated: 2026-11-09
 
 This directory keeps the active breeder checklist, supporting research, and historical SEO notes
 in one place. It prevents old research or campaign notes from being mistaken for the current plan.
@@ -14,9 +14,8 @@ in one place. It prevents old research or campaign notes from being mistaken for
 3. [Landing-page improvement plan — October 4, 2026](landing-page-improvement-plan-2026-10-04.md)
    — evidence-based implementation brief for Puppies, location pages, the nutrition cluster, and
    the next content-research phase.
-4. [Latest GSC report — September 19, 2026](../../SEO-GSC-report-2026-09-19.md) — the latest
-   saved full search-performance and technical-health snapshot; the October 4 landing-page plan
-   includes a newer targeted three-month page/query baseline.
+4. [Latest GSC report — November 9, 2026](../../SEO-GSC-report-2026-11-09.md) — 56 vs 19
+   organic clicks; current indexing and same-window GA4 observations, with measurement limits.
 5. [Birmingham location page — Batch 2B implementation brief](tasks/birmingham-location-page-batch-2b-2026-10-05.md)
    — SEO copy, query targets, internal links, tests, and documentation requirements for
    `/locations/birmingham-al`, deployed and production-verified October 5, 2026, plus the

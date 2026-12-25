@@ -1,8 +1,3 @@
-type Coordinates = {
-  latitude: number;
-  longitude: number;
-};
-
 type HoursEntry = {
   day: string;
   opens: string;
@@ -18,60 +13,20 @@ const DEFAULT_HOURS: HoursEntry[] = [
   { day: 'Saturday', opens: '09:00', closes: '17:00' },
 ];
 
-const DEFAULT_ADDRESS = {
-  streetAddress: 'Private kennel (appointment only)',
+// Service Area Business: the kennel is a private home. Only the town is ever public, so the
+// address is a constant and is deliberately NOT configurable through NEXT_PUBLIC_* env vars.
+// See docs/adr-address-privacy.md before adding a street address or coordinates here.
+const PUBLIC_ADDRESS = {
   addressLocality: 'Falkville',
   addressRegion: 'AL',
   postalCode: '35622',
   addressCountry: 'US',
+  display: 'Falkville, AL',
 };
 
-function readEnvNumber(name: string, fallback: number): number {
-  const raw = process.env[name];
-  if (!raw) return fallback;
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : fallback;
-}
-
-function parseAddress(raw?: string) {
-  if (!raw) {
-    return {
-      ...DEFAULT_ADDRESS,
-      formatted: `${DEFAULT_ADDRESS.streetAddress}, ${DEFAULT_ADDRESS.addressLocality}, ${DEFAULT_ADDRESS.addressRegion} ${DEFAULT_ADDRESS.postalCode}`,
-      display: `${DEFAULT_ADDRESS.addressLocality}, ${DEFAULT_ADDRESS.addressRegion}`,
-    };
-  }
-
-  const parts = raw
-    .split(',')
-    .map((part) => part.trim())
-    .filter(Boolean);
-  if (parts.length < 3) {
-    return {
-      ...DEFAULT_ADDRESS,
-      formatted: raw,
-      display: raw,
-    };
-  }
-
-  const [streetAddress, addressLocality, regionPostal, addressCountry = 'US'] = parts;
-  const regionMatch = regionPostal.match(/([A-Za-z]{2})\s+(\d{5})/);
-
-  const addressRegion = regionMatch?.[1] ?? DEFAULT_ADDRESS.addressRegion;
-  const postalCode = regionMatch?.[2] ?? DEFAULT_ADDRESS.postalCode;
-  const normalizedCountry = addressCountry.trim().toUpperCase();
-  const addressCountryIso = normalizedCountry === 'USA' ? 'US' : normalizedCountry;
-
-  return {
-    streetAddress,
-    addressLocality,
-    addressRegion,
-    postalCode,
-    addressCountry: addressCountryIso,
-    formatted: `${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`,
-    display: `${addressLocality}, ${addressRegion}`,
-  };
-}
+const PUBLIC_MAP_QUERY = encodeURIComponent(
+  `${PUBLIC_ADDRESS.addressLocality}, ${PUBLIC_ADDRESS.addressRegion} ${PUBLIC_ADDRESS.postalCode}`,
+);
 
 function readHours(): HoursEntry[] {
   const raw = process.env.NEXT_PUBLIC_CONTACT_HOURS;
@@ -124,13 +79,6 @@ function readHours(): HoursEntry[] {
   return DEFAULT_HOURS;
 }
 
-const BUSINESS_COORDINATES: Coordinates = {
-  latitude: readEnvNumber('NEXT_PUBLIC_CONTACT_LATITUDE', 32.3668),
-  longitude: readEnvNumber('NEXT_PUBLIC_CONTACT_LONGITUDE', -86.3),
-};
-
-const address = parseAddress(process.env.NEXT_PUBLIC_CONTACT_ADDRESS);
-
 export const BUSINESS_PROFILE = {
   name: 'Exotic Bulldog Legacy',
   legalName: 'Exotic Bulldog Legacy Kennels LLC',
@@ -139,17 +87,20 @@ export const BUSINESS_PROFILE = {
   slogan: 'Trusted French & English bulldogs raised with southern warmth.',
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'mosss73@myyahoo.com',
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? '+17724044470',
-  address,
+  address: PUBLIC_ADDRESS,
   areaServed: ['Alabama', 'Georgia', 'Florida', 'Tennessee'],
   priceRange: '$$$',
-  logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://exoticbulldoglegacy.com'}/favicon.ico`,
+  logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://exoticbulldoglegacy.com'}/images/brand/logo.webp`,
+  profileLinks: [
+    'https://www.facebook.com/p/Exotic-Bulldog-Legacy-61584084320128/',
+    'https://maps.google.com/?cid=10462491276544604653',
+  ],
   imageGallery: [
     '/images/reviews/sarah-charlie.webp',
     '/images/reviews/mark-lisa-duke.webp',
     '/images/reviews/cameron-milo.webp',
   ],
-  coordinates: BUSINESS_COORDINATES,
   hours: readHours(),
-  mapEmbedUrl: `https://maps.google.com/maps?q=${BUSINESS_COORDINATES.latitude},${BUSINESS_COORDINATES.longitude}&z=13&output=embed`,
-  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${BUSINESS_COORDINATES.latitude},${BUSINESS_COORDINATES.longitude}`,
+  mapEmbedUrl: `https://maps.google.com/maps?q=${PUBLIC_MAP_QUERY}&z=11&output=embed`,
+  directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${PUBLIC_MAP_QUERY}`,
 };

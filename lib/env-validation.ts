@@ -67,21 +67,9 @@ export function validateEnvironment(): { valid: boolean; errors: string[]; warni
       pattern: /^\d+$/,
       description: 'Meta Pixel ID',
     },
-    NEXT_PUBLIC_CONTACT_LATITUDE: {
-      pattern: /^-?\d+(\.\d+)?$/,
-      description: 'Business latitude in decimal degrees',
-    },
-    NEXT_PUBLIC_CONTACT_LONGITUDE: {
-      pattern: /^-?\d+(\.\d+)?$/,
-      description: 'Business longitude in decimal degrees',
-    },
     NEXT_PUBLIC_CONTACT_HOURS: {
       pattern: undefined,
       description: 'JSON array of business hours',
-    },
-    NEXT_PUBLIC_CONTACT_ADDRESS: {
-      pattern: undefined,
-      description: 'Full mailing address (Street, City, ST ZIP, Country)',
     },
     NEXT_PUBLIC_PERSONAL_PHONE: {
       pattern: /^\+\d{10,15}$/,

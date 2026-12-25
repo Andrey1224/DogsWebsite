@@ -11,27 +11,24 @@ describe('BUSINESS_PROFILE', () => {
     Object.assign(process.env, ORIGINAL_ENV);
   });
 
-  it('normalizes address fields from formatted string', async () => {
+  it('never exposes a street address or coordinates, even when env vars provide them', async () => {
     vi.resetModules();
     process.env.NEXT_PUBLIC_CONTACT_ADDRESS = '123 Maple St, Birmingham, AL 35203, USA';
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://example.com';
     process.env.NEXT_PUBLIC_CONTACT_LATITUDE = '34.1234';
     process.env.NEXT_PUBLIC_CONTACT_LONGITUDE = '-85.9876';
 
     const { BUSINESS_PROFILE } = await import('./business');
 
-    expect(BUSINESS_PROFILE.address).toMatchObject({
-      streetAddress: '123 Maple St',
-      addressLocality: 'Birmingham',
+    expect(BUSINESS_PROFILE.address).toEqual({
+      addressLocality: 'Falkville',
       addressRegion: 'AL',
-      postalCode: '35203',
+      postalCode: '35622',
       addressCountry: 'US',
-      formatted: '123 Maple St, Birmingham, AL 35203',
+      display: 'Falkville, AL',
     });
-    expect(BUSINESS_PROFILE.coordinates).toMatchObject({
-      latitude: 34.1234,
-      longitude: -85.9876,
-    });
+    expect(JSON.stringify(BUSINESS_PROFILE)).not.toMatch(/Maple|34\.1234|85\.9876/);
+    expect(BUSINESS_PROFILE.mapEmbedUrl).toContain('q=Falkville%2C%20AL%2035622');
+    expect(BUSINESS_PROFILE.directionsUrl).toContain('destination=Falkville%2C%20AL%2035622');
   });
 
   it('parses hours from semicolon-delimited string', async () => {

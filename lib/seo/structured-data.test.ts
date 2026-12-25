@@ -31,7 +31,8 @@ vi.mock('@/lib/config/business', () => ({
     slogan: 'Trusted French & English bulldogs raised with southern warmth.',
     description:
       'Responsible French & English bulldog breeding program in Falkville, Alabama with concierge placement support.',
-    logo: 'https://exoticbulldoglegacy.com/favicon.ico',
+    logo: 'https://exoticbulldoglegacy.com/images/brand/logo.webp',
+    profileLinks: ['https://www.facebook.com/example', 'https://maps.google.com/?cid=1'],
     imageGallery: [
       '/images/reviews/sarah-charlie.webp',
       '/images/reviews/mark-lisa-duke.webp',
@@ -40,17 +41,11 @@ vi.mock('@/lib/config/business', () => ({
     priceRange: '$$$',
     areaServed: ['Alabama', 'Georgia', 'Florida', 'Tennessee'],
     address: {
-      streetAddress: 'Private kennel (appointment only)',
       addressLocality: 'Falkville',
       addressRegion: 'AL',
       postalCode: '35622',
       addressCountry: 'US',
-      formatted: 'Private kennel (appointment only), Falkville, AL 35622',
       display: 'Falkville, AL',
-    },
-    coordinates: {
-      latitude: 32.3668,
-      longitude: -86.3,
     },
     hours: [
       { day: 'Monday', opens: '09:00', closes: '19:00' },
@@ -149,27 +144,21 @@ describe('SEO Structured Data', () => {
       expect(schema['@id']).toBe('https://exoticbulldoglegacy.com#localbusiness');
     });
 
-    it('includes complete postal address', () => {
+    it('exposes only the town, never a street address', () => {
       const schema = getLocalBusinessSchema();
 
       expect(schema.address).toMatchObject({
         '@type': 'PostalAddress',
-        streetAddress: 'Private kennel (appointment only)',
         addressLocality: 'Falkville',
         addressRegion: 'AL',
         postalCode: '35622',
         addressCountry: 'US',
       });
+      expect(schema.address).not.toHaveProperty('streetAddress');
     });
 
-    it('includes geo coordinates', () => {
-      const schema = getLocalBusinessSchema();
-
-      expect(schema.geo).toMatchObject({
-        '@type': 'GeoCoordinates',
-        latitude: 32.3668,
-        longitude: -86.3,
-      });
+    it('omits geo coordinates to protect the private home location', () => {
+      expect(getLocalBusinessSchema()).not.toHaveProperty('geo');
     });
 
     it('includes opening hours specification', () => {
@@ -206,10 +195,19 @@ describe('SEO Structured Data', () => {
       const schema = getLocalBusinessSchema();
 
       expect(schema.image).toEqual([
-        '/images/reviews/sarah-charlie.webp',
-        '/images/reviews/mark-lisa-duke.webp',
-        '/images/reviews/cameron-milo.webp',
+        'https://exoticbulldoglegacy.com/images/reviews/sarah-charlie.webp',
+        'https://exoticbulldoglegacy.com/images/reviews/mark-lisa-duke.webp',
+        'https://exoticbulldoglegacy.com/images/reviews/cameron-milo.webp',
       ]);
+    });
+
+    it('links the Facebook and Google Business profiles', () => {
+      expect(getLocalBusinessSchema().sameAs).toEqual(
+        expect.arrayContaining([
+          'https://www.facebook.com/example',
+          'https://maps.google.com/?cid=1',
+        ]),
+      );
     });
   });
 

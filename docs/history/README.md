@@ -6,7 +6,7 @@ Central hub for all project changes, milestones, and architectural decisions.
 
 - **[📜 Changelog](./CHANGELOG.md)**: High-level timeline of features and fixes.
 - **[🏃 Sprints](./sprints/)**: Detailed reports for each sprint (0-5).
-- **[🗄️ Archive](./archive/)**: Deep dive technical reports and legacy specifications.
+- **[🗄️ Archive](./archive/)**: Deep dive technical reports and legacy specifications (including [Active Context Archive Jan–Oct 2026](./archive/active-context-2026-01-to-2026-10.md)).
 
 ## How to add history
 

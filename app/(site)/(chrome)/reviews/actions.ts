@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { headers } from 'next/headers';
 
 import { verifyHCaptcha } from '@/lib/captcha/hcaptcha';
+import { sendReviewNotification } from '@/lib/emails/review-notification';
 import { publicReviewSubmissionSchema } from '@/lib/reviews/schema';
 import { createServiceRoleClient } from '@/lib/supabase/client';
 
@@ -125,6 +126,14 @@ export async function submitReview(
           message: "We couldn't save your review. Please try again shortly.",
         };
       }
+
+      await sendReviewNotification({
+        authorName: submission.authorName,
+        authorLocation: submission.authorLocation,
+        rating: submission.rating,
+        body: submission.body,
+        photoCount: submission.photoUrls.length,
+      });
     } catch (clientError) {
       if (process.env.NODE_ENV === 'production') {
         console.error('Supabase service role client misconfigured.', clientError);
