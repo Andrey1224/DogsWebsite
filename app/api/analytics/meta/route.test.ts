@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
 
 import { POST } from './route';
@@ -164,16 +164,84 @@ describe('POST /api/analytics/meta', () => {
     expect(call.customData).toBeUndefined();
   });
 
-  it('truncates an overly long sourceUrl and never logs/returns raw PII', async () => {
+  it('drops PII-like keys and nested objects from customData', async () => {
     const { sendMetaConversionEvent } = await import('@/lib/analytics/meta-conversions-api');
-    const longUrl = `https://example.com/?${'a'.repeat(3000)}`;
 
     await POST(
-      createRequest({ eventName: 'Contact', eventId: VALID_EVENT_ID, sourceUrl: longUrl }),
+      createRequest({
+        eventName: 'Contact',
+        eventId: VALID_EVENT_ID,
+        customData: {
+          content_name: { email: 'leak@example.com' },
+          content_category: ['leak@example.com'],
+          customer_email: 'leak@example.com',
+          contactPhone: '555-1234',
+          user: { email: 'leak@example.com' },
+          currency: 'USD',
+        },
+      }),
     );
 
     const call = vi.mocked(sendMetaConversionEvent).mock.calls[0][0];
-    expect(call.eventSourceUrl?.length).toBeLessThanOrEqual(512);
+    expect(call.customData).toEqual({ currency: 'USD' });
+  });
+
+  describe('sourceUrl', () => {
+    const SITE = 'https://exoticbulldoglegacy.com';
+
+    beforeEach(() => {
+      vi.stubEnv('NEXT_PUBLIC_SITE_URL', `${SITE}/`);
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    async function forwardedSourceUrl(sourceUrl: unknown) {
+      const { sendMetaConversionEvent } = await import('@/lib/analytics/meta-conversions-api');
+      const response = await POST(
+        createRequest({ eventName: 'Contact', eventId: VALID_EVENT_ID, sourceUrl }),
+      );
+      expect(response.status).toBe(202);
+      return vi.mocked(sendMetaConversionEvent).mock.calls[0][0].eventSourceUrl;
+    }
+
+    it('re-applies the query allowlist on the server', async () => {
+      expect(
+        await forwardedSourceUrl(
+          `${SITE}/contact?email=leak@example.com&session_id=cs_1&utm_source=google#leak`,
+        ),
+      ).toBe(`${SITE}/contact?utm_source=google`);
+    });
+
+    it.each([
+      ['another domain', 'https://evil.example/contact?utm_source=x'],
+      ['a lookalike domain', 'https://exoticbulldoglegacy.com.evil.example/'],
+      ['another protocol', 'http://exoticbulldoglegacy.com/contact'],
+      ['a non-http URL', 'javascript:alert(1)'],
+      ['an unparseable value', 'leak@example.com'],
+    ])('replaces %s with the site origin', async (_label, sourceUrl) => {
+      expect(await forwardedSourceUrl(sourceUrl)).toBe(SITE);
+    });
+
+    it('drops the query, then the path, when the URL is too long', async () => {
+      expect(await forwardedSourceUrl(`${SITE}/contact?utm_source=${'a'.repeat(3000)}`)).toBe(
+        `${SITE}/contact`,
+      );
+      vi.clearAllMocks();
+      expect(await forwardedSourceUrl(`${SITE}/${'a'.repeat(3000)}`)).toBe(SITE);
+    });
+
+    it('stays undefined when missing or not a string', async () => {
+      expect(await forwardedSourceUrl(undefined)).toBeUndefined();
+      vi.clearAllMocks();
+      expect(await forwardedSourceUrl({ email: 'leak@example.com' })).toBeUndefined();
+    });
+
+    it('is dropped without failing the request when the site URL is not configured', async () => {
+      vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
+      expect(await forwardedSourceUrl(`${SITE}/contact`)).toBeUndefined();
+    });
   });
 
   it('never throws on malformed JSON and never breaks the caller', async () => {

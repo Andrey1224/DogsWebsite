@@ -4,6 +4,9 @@ import {
   META_STANDARD_EVENTS,
   sendMetaConversionEvent,
 } from '@/lib/analytics/meta-conversions-api';
+import { getSafeUrlParts } from '@/lib/analytics/safe-url';
+import { stripSensitiveEventParams } from '@/lib/analytics/sensitive-params';
+import { getSiteUrl } from '@/lib/utils/env';
 
 const CONSENT_COOKIE = 'exoticbulldoglegacy_consent';
 
@@ -32,8 +35,9 @@ const ALLOWED_CUSTOM_DATA_KEYS = new Set([
 function sanitizeCustomData(input: unknown): Record<string, unknown> | undefined {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return undefined;
 
+  const params = stripSensitiveEventParams(input as Record<string, unknown>) ?? {};
   const result: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+  for (const [key, value] of Object.entries(params)) {
     if (!ALLOWED_CUSTOM_DATA_KEYS.has(key)) continue;
 
     if (key === 'content_ids') {
@@ -58,6 +62,39 @@ function sanitizeCustomData(input: unknown): Record<string, unknown> | undefined
   }
 
   return Object.keys(result).length > 0 ? result : undefined;
+}
+
+function getSiteOrigin(): string | undefined {
+  try {
+    return new URL(getSiteUrl()).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * The client sanitizes `sourceUrl` too, but a modified client can send anything. Only URLs on the
+ * site's own origin are forwarded, with the query allowlist re-applied; the rest become the origin.
+ */
+function sanitizeSourceUrl(input: unknown): string | undefined {
+  if (typeof input !== 'string') return undefined;
+
+  const siteOrigin = getSiteOrigin();
+  if (!siteOrigin) return undefined;
+
+  let url: URL;
+  try {
+    url = new URL(input);
+  } catch {
+    return siteOrigin;
+  }
+  if (url.origin !== siteOrigin) return siteOrigin;
+
+  const { safeLocation } = getSafeUrlParts(url.href);
+  if (safeLocation.length <= MAX_SOURCE_URL_LENGTH) return safeLocation;
+
+  const withoutQuery = `${siteOrigin}${url.pathname}`;
+  return withoutQuery.length <= MAX_SOURCE_URL_LENGTH ? withoutQuery : siteOrigin;
 }
 
 function isSameOriginRequest(request: NextRequest): boolean {
@@ -125,10 +162,7 @@ export async function POST(request: NextRequest) {
   const accepted = await sendMetaConversionEvent({
     eventName: input.eventName,
     eventId: input.eventId,
-    eventSourceUrl:
-      typeof input.sourceUrl === 'string'
-        ? input.sourceUrl.slice(0, MAX_SOURCE_URL_LENGTH)
-        : undefined,
+    eventSourceUrl: sanitizeSourceUrl(input.sourceUrl),
     customData: sanitizeCustomData(input.customData),
     userData: {
       clientIpAddress: forwarded?.split(',')[0]?.trim(),

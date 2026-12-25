@@ -568,6 +568,12 @@ describe('AnalyticsProvider', () => {
       const queue = (window.fbq as unknown as { queue?: unknown[][] }).queue;
       const queuedViewContent = queue?.some((call) => call[1] === 'ViewContent');
       expect(queuedViewContent).toBe(true);
+      // The PII filter drops unknown nested values but must keep GA4 ecommerce items.
+      expect(gtagMock).toHaveBeenCalledWith('event', 'view_item', {
+        currency: 'USD',
+        value: 3000,
+        items: [{ item_id: 'sunny', item_name: 'Sunny', price: 3000, quantity: 1 }],
+      });
     });
   });
 

@@ -79,7 +79,12 @@
     `stripSensitiveEventParams()` denylist (`email`/`phone`/`name`/`address`/`message`/`token`/
     `session_id`/`customer_id`/`order_id`/etc.) is applied to GA4 `trackEvent` params in
     granted mode and to Meta's `trackCustom` fallback — consent controls **whether** analytics
-    run, not **what** gets sent once it does.
+    run, not **what** gets sent once it does. Fragments match anywhere in the key
+    (`customer_email`, `contactPhone`), and nested values are dropped except GA4 `items` and Meta
+    `content_ids`. A new event param whose key contains a fragment such as `name` or `code` is
+    dropped silently unless added to `SAFE_KEYS`.
+  - **Meta CAPI `sourceUrl`** is sanitized again on the server and must be on the
+    `NEXT_PUBLIC_SITE_URL` origin; anything else is replaced with that origin.
   - **Vercel Analytics `beforeSend`**: must be defined inside a client component
     (`components/vercel-analytics.tsx`) — a function prop can't cross the Server → Client
     Component boundary from `app/layout.tsx`.
