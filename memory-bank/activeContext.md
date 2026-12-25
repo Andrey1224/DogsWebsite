@@ -39,6 +39,14 @@
 **Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`, safe Playwright subset (35 passed, 1 skipped, 1 failed: the mocked deposit test on the first dev-server run; it then passed 3 of 3 repeats, cause not confirmed).
 **Not run:** saving a real inquiry with its source and receiving the owner email (writes to the production DB); admin mutation and real Stripe/PayPal E2E.
 
+## In `dev`, not released: puppy card weight and PayPal mentions (Dec 25, 2026)
+
+- The puppy page printed a hardcoded "Est. Adult: 50 lbs" for every puppy with a weight. It now shows only the current weight in pounds; the adult estimate stays in the description.
+- The disabled PayPal block is gone from the deposit card, and public copy (home, FAQ, policies) names Stripe only. PayPal routes, webhooks, `components/paypal-button.tsx`, and the privacy page text are unchanged.
+
+**Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`.
+**Not run:** Playwright and a visual check of the page.
+
 ## Release Dec 24, 2026 (`EBL-T-016a/b/f/h`)
 
 Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no React #418). CI now installs only Chromium, runs on ubuntu-24.04, and `npm run build` no longer optimizes images. Follow-up: the contact form and the Stripe failed-payment webhook now wait for their emails; the missing parent photo placeholder was added.

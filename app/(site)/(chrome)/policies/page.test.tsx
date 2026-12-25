@@ -73,11 +73,11 @@ describe('Policies Hub Page', () => {
     expect(screen.queryByText(/non-refundable/i)).not.toBeInTheDocument();
   });
 
-  it('mentions secure payments via Stripe and PayPal', () => {
+  it('mentions secure payments via Stripe', () => {
     renderPoliciesPage();
 
     expect(
-      screen.getByText(/Payments are processed securely through Stripe and PayPal/i),
+      screen.getByText(/Payments are processed securely through Stripe\./i),
     ).toBeInTheDocument();
   });
 

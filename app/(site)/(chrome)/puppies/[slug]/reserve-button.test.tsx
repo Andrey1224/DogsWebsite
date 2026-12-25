@@ -49,7 +49,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -69,7 +68,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -90,7 +88,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -108,7 +105,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -136,7 +132,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -186,7 +181,6 @@ describe('ReserveButton', () => {
         reservationBlocked={false}
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -214,7 +208,6 @@ describe('ReserveButton', () => {
         reservationsDisabled
         reservationsDisabledMessage="We're finalizing Stripe customer setup."
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 
@@ -234,7 +227,6 @@ describe('ReserveButton', () => {
         reservationBlocked
         reservationsDisabled={false}
         depositAmount={300}
-        paypalClientId={null}
       />,
     );
 

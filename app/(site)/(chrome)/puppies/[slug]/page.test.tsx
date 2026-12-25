@@ -50,7 +50,7 @@ vi.mock('@/components/analytics/puppy-view-tracker', () => ({
 }));
 
 vi.mock('@/components/puppy-detail/stats-grid', () => ({
-  StatsGrid: () => <div data-testid="stats-grid">StatsGrid</div>,
+  StatsGrid: ({ weight }: { weight: string }) => <div data-testid="stats-grid">{weight}</div>,
 }));
 
 vi.mock('@/components/puppy-detail/parent-card', () => ({
@@ -80,7 +80,7 @@ describe('PuppyDetailPage', () => {
     breed: 'french_bulldog',
     sex: 'Male',
     color: 'Blue',
-    weight_oz: 20,
+    weight_oz: 40,
     litter_id: 'litter-1',
     parents: {
       sire: { name: 'SireDog', photo_urls: ['/sire.jpg'], breed: 'french_bulldog' },
@@ -113,7 +113,7 @@ describe('PuppyDetailPage', () => {
     // Check child components rendered
     expect(screen.getByTestId('puppy-gallery')).toBeInTheDocument();
     expect(screen.getByTestId('puppy-view-tracker')).toBeInTheDocument();
-    expect(screen.getByTestId('stats-grid')).toBeInTheDocument();
+    expect(screen.getByTestId('stats-grid')).toHaveTextContent(/^2\.5 lb$/);
     expect(screen.getByText('Reserve')).toBeInTheDocument();
     expect(screen.getByTestId('reserve-button')).toHaveAttribute('data-puppy-slug', mockPuppy.slug);
     expect(

@@ -76,7 +76,7 @@ const features: FeatureItem[] = [
   {
     title: 'Guided ownership',
     description:
-      'Personal support before and after adoption, plus secure deposits handled via Stripe & PayPal.',
+      'Personal support before and after adoption, plus secure deposits handled via Stripe.',
     icon: ShieldCheck,
   },
 ];
@@ -105,7 +105,7 @@ const faqs = [
   {
     question: 'How do I place a deposit?',
     answer:
-      "Start by sending us an inquiry about a specific puppy. We'll schedule a video call or visit, confirm you as the buyer and confirm the puppy is still available, and send you a contract to sign. Only after your contract is signed do you place a $300 deposit (via Stripe or PayPal, or in person) to reserve the puppy.",
+      "Start by sending us an inquiry about a specific puppy. We'll schedule a video call or visit, confirm you as the buyer and confirm the puppy is still available, and send you a contract to sign. Only after your contract is signed do you place a $300 deposit (via Stripe or in person) to reserve the puppy.",
   },
   {
     question: 'Is the deposit refundable?',
@@ -284,7 +284,7 @@ function LogisticsSection() {
                 <h3 className="text-lg font-semibold text-white">Secure deposit</h3>
                 <p className="text-sm text-slate-400">
                   Once we&apos;ve confirmed your application and you&apos;ve signed the contract, a
-                  $300 deposit via Stripe or PayPal secures your reservation.
+                  $300 deposit via Stripe secures your reservation.
                 </p>
               </div>
             </div>
@@ -333,7 +333,7 @@ function LogisticsSection() {
                 <span className="mt-0.5 text-xs font-bold text-orange-400">2</span>
                 <span>
                   Once we confirm your match and you sign our contract, place your{' '}
-                  <strong>$300 deposit</strong> via Stripe or PayPal.
+                  <strong>$300 deposit</strong> via Stripe.
                 </span>
               </li>
               <li className="flex gap-3">

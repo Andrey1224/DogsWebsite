@@ -22,7 +22,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'How do I place a deposit?',
         answer:
-          "Start by sending us an inquiry through a puppy's detail page or our contact page. We'll schedule a video call or visit, confirm you as the buyer and confirm the puppy is still available, and send you a contract to sign. Only after your contract is signed do you place a $300 deposit (via Stripe or PayPal, or in person) to reserve the puppy.",
+          "Start by sending us an inquiry through a puppy's detail page or our contact page. We'll schedule a video call or visit, confirm you as the buyer and confirm the puppy is still available, and send you a contract to sign. Only after your contract is signed do you place a $300 deposit (via Stripe or in person) to reserve the puppy.",
       },
       {
         question: 'Is the deposit refundable?',
@@ -32,7 +32,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'How do I know the site is legitimate?',
         answer:
-          "We value transparency. All payments are processed by Stripe or PayPal—we never ask for direct wire transfers to unknown accounts. You'll receive automated confirmations, a legal contract, and ongoing video communication from our team for full peace of mind.",
+          "We value transparency. All payments are processed by Stripe—we never ask for direct wire transfers to unknown accounts. You'll receive automated confirmations, a legal contract, and ongoing video communication from our team for full peace of mind.",
       },
       {
         question: 'What is the price range for your puppies?',
