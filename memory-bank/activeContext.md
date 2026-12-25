@@ -54,6 +54,12 @@ Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no 
 - **Testing trap:** if you start `next start` yourself, pass `PLAYWRIGHT_MOCK_RESERVATION=true` to the server too. Playwright reuses a running server, and without the flag the reservation test opened one live Stripe Checkout session (unpaid, no DB write, expires in 24 h).
 - **Live check, Dec 25:** a real submission from a phone succeeded and the customer confirmation arrived. Owner email delivery is still to be confirmed. After that the `*HCAPTCHA*` variables in Vercel and GitHub secrets can be removed (keep them until then for rollback).
 
+## E2E Isolated from Live Analytics, Dec 25, 2026 — in `dev`, not deployed
+
+- Local Playwright runs were counted in the production GA4 property. Specs now import `test` from `tests/e2e/fixtures.ts`, which answers GA4/Meta delivery requests locally; the Playwright-started server also gets a fake GA ID and empty analytics secrets. No application code changed.
+- **Open question (`EBL-V-05`):** for first-time visitors `session_start` is sent before consent and not repeated after Accept. Campaigns were missing in GA4 Realtime; check the standard report before changing code.
+- **Checks run:** `check:links`, `lint`, `typecheck`, `test`, safe Playwright subset. **Not run:** `build` (no app code changed), contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
+
 ## Reviews Moved to Google, Dec 25, 2026
 
 - **Removed:** the public review form, its server actions, upload, owner email, and the sample reviews that were shown whenever the database failed.

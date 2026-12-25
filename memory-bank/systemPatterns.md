@@ -61,6 +61,9 @@
     automatically for any browser signal (including `navigator.webdriver`) — Playwright tests
     that don't test consent must preset it via `tests/e2e/helpers/consent.ts#presetConsent()`
     (or `context.addInitScript`) instead of relying on production auto-accept behavior.
+  - **E2E never reports to live analytics**: Playwright specs import `test` from
+    `tests/e2e/fixtures.ts`, not from `@playwright/test`. The fixture answers GA4/Meta delivery
+    requests locally, because local runs use the production IDs from `.env.local`.
   - **URL sanitization**: every analytics integration (GA4, Meta, Vercel Analytics) must route
     URL-shaped values through `lib/analytics/safe-url.ts` (`getSafeUrlParts()` /
     `sanitizeUrlValue()`) — an allowlist of `utm_*`/`gclid`/`dclid`/`fbclid`/`msclkid` query

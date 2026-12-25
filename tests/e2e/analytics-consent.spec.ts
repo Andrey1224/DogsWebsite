@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { BLOCKED_ANALYTICS_HEADER, expect, isAnalyticsDelivery, test } from './fixtures';
 import './types';
 import { acceptConsent, getConsentButton, getStoredConsent } from './helpers/consent';
 
@@ -125,6 +125,27 @@ test.describe('Analytics consent mode', () => {
     expect(cookies.some((c) => c.name === '_fbp' || c.name === '_fbc')).toBe(false);
     expect(metaRequests).toHaveLength(0);
     expect(metaApiRequests).toHaveLength(0);
+  });
+
+  test('test traffic never reaches the live GA4 or Meta accounts', async ({ page }) => {
+    const deliveries: { url: string; blocked: boolean }[] = [];
+    page.on('response', (response) => {
+      if (!isAnalyticsDelivery(new URL(response.url()))) return;
+      deliveries.push({
+        url: response.url(),
+        blocked: BLOCKED_ANALYTICS_HEADER in response.headers(),
+      });
+    });
+
+    await page.goto('/');
+    await acceptConsent(page);
+
+    await expect
+      .poll(() => deliveries.some(({ url }) => url.includes('/api/analytics/meta')), {
+        timeout: 15_000,
+      })
+      .toBe(true);
+    expect(deliveries.filter(({ blocked }) => !blocked)).toEqual([]);
   });
 
   test('Privacy settings resets stored consent and reopens the banner without a full page reload', async ({

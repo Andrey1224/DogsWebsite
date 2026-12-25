@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { presetConsent } from './helpers/consent';
 
 const SHOULD_MOCK_RESERVATION = process.env.PLAYWRIGHT_MOCK_RESERVATION === 'true';

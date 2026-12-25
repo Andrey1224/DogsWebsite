@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { presetConsent } from './helpers/consent';
 
 test.beforeEach(async ({ page }) => {
