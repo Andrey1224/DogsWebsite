@@ -39,7 +39,7 @@ Run all applicable quality gates in order without weakening standards:
 2. `npm run lint` — ESLint (`--max-warnings=0`)
 3. `npm run typecheck` — TypeScript `strict` (`tsc --noEmit`)
 4. `npm run test` — full Vitest unit, component, and a11y suite (with coverage thresholds)
-5. `npm run build` — image optimization + production Next.js compilation
+5. `npm run build` — production Next.js compilation (run `npm run optimize-images` and commit the result only when adding images to `public/`)
 6. **Safe read-only & mocked Playwright E2E** (no prod DB writes, no live Stripe/PayPal calls):
    ```bash
    PLAYWRIGHT_MOCK_RESERVATION=true npx playwright test \

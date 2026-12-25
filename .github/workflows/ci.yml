@@ -85,7 +85,7 @@ jobs:
         run: npx next build
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+        run: npx playwright install --with-deps chromium
 
       - name: E2E tests
         run: npm run e2e

@@ -33,7 +33,7 @@ Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Supabase
 ```bash
 # Development
 npm run dev          # Start dev server at localhost:3000
-npm run build        # Production build (auto-runs image optimization)
+npm run build        # Production build (run optimize-images yourself after adding images)
 
 # Quality Checks (run before committing)
 npm run verify       # Run all: lint + typecheck + test + e2e

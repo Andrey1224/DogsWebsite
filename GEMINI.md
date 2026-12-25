@@ -56,7 +56,7 @@ The application acts as a digital catalog for available puppies, enabling potent
 ### Development Commands
 
 - `npm run dev`: Start the development server on `http://localhost:3000`.
-- `npm run build`: Build the production application. Automatically runs image optimization.
+- `npm run build`: Build the production application. Does not optimize images; run `npm run optimize-images` after adding images to `public/`.
 - `npm run start`: Start the production server.
 - `npm run lint`: Run ESLint.
 - `npm run format`: Check formatting with Prettier.
