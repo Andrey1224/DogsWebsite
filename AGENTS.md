@@ -56,7 +56,7 @@ Run all applicable quality gates in order without weakening standards:
 
 Always state explicitly in your report/PR that the following checks were **not run** due to the lack of a staging DB / test-mode contour:
 
-- **Contact form DB-persistence E2E** (`tests/e2e/contact.spec.ts` inquiry submission test) — writes to shared production `inquiries`.
+- **Contact form DB-persistence E2E** (`tests/e2e/contact.spec.ts` inquiry submission test) — writes to shared production `inquiries`; skipped everywhere, CI included, unless `E2E_ALLOW_CONTACT_SUBMISSION=true`.
 - **Admin puppy-status mutation E2E** (`tests/e2e/admin.spec.ts` with `E2E_ALLOW_ADMIN_MUTATIONS=true`) — requires a dedicated test Supabase project (`E2E_TEST_SUPABASE_PROJECT_REF`) and fixture puppy (`E2E_TEST_PUPPY_SLUG`).
 - **Live/gateway Stripe & PayPal checkout/webhook E2E** — requires test-mode keys and an isolated staging database (never trigger live charges for verification).
 
