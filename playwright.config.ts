@@ -23,6 +23,10 @@ export default defineConfig({
     env: {
       // Disable Crisp chat in E2E tests to prevent DOM interference
       NEXT_PUBLIC_CRISP_WEBSITE_ID: '',
+      // Never report test events to the live GA4 property or Meta dataset
+      NEXT_PUBLIC_GA_MEASUREMENT_ID: 'G-TEST123456',
+      GA4_API_SECRET: '',
+      META_CONVERSION_API_TOKEN: '',
     },
   },
   projects: [

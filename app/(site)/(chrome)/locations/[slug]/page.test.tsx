@@ -229,7 +229,7 @@ describe('Huntsville location page (Batch 2A)', () => {
 
     expect(metadata.title).toBe('French & English Bulldog Puppies Near Huntsville, AL');
     expect(metadata.description).toBe(
-      'Browse available French and English Bulldog puppies near Huntsville, AL. Review current profiles, health information, Falkville-area pickup, and approved delivery options.',
+      'French and English Bulldog puppies from a small family kennel about 45 minutes from Huntsville, AL. See photos and prices, then plan a visit or video call.',
     );
     expect(new URL(String(metadata.alternates?.canonical)).pathname).toBe(
       '/locations/huntsville-al',
@@ -260,6 +260,7 @@ describe('Huntsville location page (Batch 2A)', () => {
 
     expect(container).toHaveTextContent(/Falkville, Alabama/i);
     expect(container).toHaveTextContent(/Rocket City/i);
+    expect(container).toHaveTextContent(/~45 min drive/i);
 
     // Removed/unverified claims must not appear.
     expect(container).not.toHaveTextContent(/trust/i);

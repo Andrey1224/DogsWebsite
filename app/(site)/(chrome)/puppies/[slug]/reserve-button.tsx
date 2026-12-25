@@ -3,7 +3,7 @@
  *
  * Client component with the primary "Apply" / "Schedule a Video Call" CTAs
  * that start the human-approval process, plus a demoted deposit step
- * (Stripe Checkout / PayPal Smart Buttons) for buyers who have already been
+ * (Stripe Checkout) for buyers who have already been
  * confirmed and signed a contract.
  */
 
@@ -25,7 +25,6 @@ interface ReserveButtonProps {
   reservationsDisabled: boolean;
   reservationsDisabledMessage?: string | null;
   depositAmount: number;
-  paypalClientId: string | null;
 }
 
 export function ReserveButton({
@@ -37,11 +36,9 @@ export function ReserveButton({
   reservationsDisabled,
   reservationsDisabledMessage,
   depositAmount,
-  paypalClientId,
 }: ReserveButtonProps) {
   const { getAnalyticsIdentifiers, trackEvent } = useAnalytics();
   const [isDepositLoading, setIsDepositLoading] = useState(false);
-  const isPayPalProcessing = false;
   const [error, setError] = useState<string | null>(null);
   const depositLabel = depositAmount.toLocaleString('en-US', {
     minimumFractionDigits: depositAmount % 1 === 0 ? 0 : 2,
@@ -49,7 +46,7 @@ export function ReserveButton({
   });
 
   const handleCheckout = async () => {
-    if (isPayPalProcessing || isDepositLoading) return;
+    if (isDepositLoading) return;
 
     setIsDepositLoading(true);
     setError(null);
@@ -120,7 +117,6 @@ export function ReserveButton({
   };
 
   const reserveLabel = puppyName || puppySlug.split('-')[0] || 'Puppy';
-  const paypalConfigured = Boolean(paypalClientId);
   const applyHref = `/contact?puppy=${encodeURIComponent(puppySlug)}`;
 
   const primaryCtas = (
@@ -235,45 +231,15 @@ export function ReserveButton({
         <button
           type="button"
           onClick={handleCheckout}
-          disabled={isDepositLoading || isPayPalProcessing}
+          disabled={isDepositLoading}
           className="mb-2 w-full rounded-2xl border-2 border-[#F97316] bg-transparent py-3 text-base font-bold text-[#F97316] transition-all hover:scale-[1.01] hover:bg-[#F97316]/10 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isDepositLoading ? 'Loading...' : `Pay $${depositLabel} deposit`}
         </button>
-        <div className="mb-4 flex items-center justify-center gap-1 text-[10px] font-medium text-slate-500">
+        <div className="flex items-center justify-center gap-1 text-[10px] font-medium text-slate-500">
           Final step after approval • Powered by
           <Lock size={8} />
           <span className="font-semibold">Stripe</span>
-        </div>
-
-        <div className="mb-3 ml-1 text-[10px] font-bold uppercase tracking-widest text-slate-500">
-          Or pay with
-        </div>
-        {paypalConfigured ? (
-          <div className="space-y-2 rounded-xl border border-slate-700/60 bg-slate-900/40 p-3 text-center text-sm text-slate-400">
-            <div className="font-semibold text-slate-200">PayPal temporarily disabled</div>
-            <div>We&apos;re finalizing PayPal testing. Please use Stripe for now.</div>
-            <button
-              type="button"
-              disabled
-              className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#FFC439]/60 py-3 text-lg font-bold text-[#003087]/70 opacity-70"
-            >
-              <span className="italic font-bold">Pay</span>
-              <span className="italic font-bold text-[#009cde]">Pal</span>
-            </button>
-          </div>
-        ) : (
-          <button
-            type="button"
-            disabled
-            className="flex w-full items-center justify-center gap-1 rounded-xl bg-[#FFC439] py-3 text-lg font-bold text-[#003087] shadow-sm"
-          >
-            <span className="italic font-bold">Pay</span>
-            <span className="italic font-bold text-[#009cde]">Pal</span>
-          </button>
-        )}
-        <div className="mt-2 text-center text-[10px] text-slate-500">
-          The safer, easier way to pay
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 test.describe('Blog SEO & Structure', () => {
   test('Sitemap should not contain duplicate slugs for blog posts', async ({ request }) => {

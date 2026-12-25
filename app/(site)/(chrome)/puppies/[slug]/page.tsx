@@ -102,13 +102,12 @@ export default async function PuppyDetailPage({ params }: { params: Promise<{ sl
   const breedLabel =
     formatBreed(puppy.breed ?? puppy.parents?.sire?.breed ?? puppy.parents?.dam?.breed) ?? '';
   const depositAmount = getStripeDepositAmountDollars();
-  const paypalClientId = process.env.PAYPAL_CLIENT_ID ?? null;
   const reservationsDisabled = process.env.NEXT_PUBLIC_RESERVATIONS_DISABLED === 'true';
   const reservationsDisabledMessage = process.env.NEXT_PUBLIC_RESERVATIONS_DISABLED_MESSAGE ?? null;
 
-  // Prepare weight display
+  // Current weight only; the adult estimate differs per puppy and lives in the description
   const weightDisplay = puppy.weight_oz
-    ? `${puppy.weight_oz} oz (Est. Adult: 50 lbs)`
+    ? `${Number((puppy.weight_oz / 16).toFixed(1))} lb`
     : 'Contact for details';
 
   // Get full URL for sharing
@@ -249,7 +248,6 @@ export default async function PuppyDetailPage({ params }: { params: Promise<{ sl
             reservationsDisabled={reservationsDisabled}
             reservationsDisabledMessage={reservationsDisabledMessage}
             depositAmount={depositAmount}
-            paypalClientId={paypalClientId}
           />
         </div>
       </div>

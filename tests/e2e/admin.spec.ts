@@ -1,4 +1,4 @@
-import { test, expect, type Locator } from '@playwright/test';
+import { test, expect, type Locator } from './fixtures';
 
 const ADMIN_LOGIN = process.env.ADMIN_LOGIN ?? 'owner@example.com';
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? 'supersecure';

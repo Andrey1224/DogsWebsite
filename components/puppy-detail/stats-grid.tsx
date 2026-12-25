@@ -57,10 +57,10 @@ export function StatsGrid({ birthDate, gender, color, weight }: StatsGridProps) 
         <div className="font-medium text-white">{color}</div>
       </div>
 
-      {/* Est. Weight */}
+      {/* Weight */}
       <div className="rounded-2xl border border-slate-700/50 bg-[#1E293B]/50 p-4">
         <div className="mb-1 flex items-center gap-2 text-xs uppercase tracking-wider text-slate-400">
-          <Weight size={14} className="text-green-500" /> Est. Weight
+          <Weight size={14} className="text-green-500" /> Weight
         </div>
         <div className="font-medium text-white">{weight}</div>
       </div>

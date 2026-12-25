@@ -48,6 +48,7 @@ Run all applicable quality gates in order without weakening standards:
      tests/e2e/contact-links.spec.ts \
      tests/e2e/analytics.spec.ts \
      tests/e2e/analytics-consent.spec.ts \
+     tests/e2e/visit-source.spec.ts \
      tests/e2e/reservation.spec.ts
    ```
    _(Keep `E2E_ALLOW_ADMIN_MUTATIONS` unset.)_

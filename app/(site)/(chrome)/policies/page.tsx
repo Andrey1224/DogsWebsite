@@ -88,7 +88,7 @@ export default function PoliciesHubPage() {
 
         <div className="mt-8 flex items-center justify-center gap-3 rounded-xl border border-slate-800 bg-[#1E293B]/30 p-4 text-sm text-slate-400">
           <CreditCard size={18} className="text-slate-300" />
-          Payments are processed securely through Stripe and PayPal.
+          Payments are processed securely through Stripe.
         </div>
       </div>
 

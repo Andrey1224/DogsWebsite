@@ -71,7 +71,7 @@ export function generateOwnerNotificationEmail(inquiry: InquiryData): string {
         <div class="header">
             <h1>🐾 New Inquiry Received</h1>
             <p><strong>Date:</strong> ${timestamp}</p>
-            <p><strong>Source:</strong> ${safeSource}</p>
+            <p><strong>Came from:</strong> ${safeSource}</p>
         </div>
 
         <div class="section">

@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers';
 
+import { describeVisitSource, parseVisitSource } from '@/lib/attribution/visit-source';
 import { CONTACT_DETAILS } from '@/lib/config/contact';
 import { checkInquiryRateLimit } from '@/lib/inquiries/rate-limit';
 import { inquirySubmissionSchema } from '@/lib/inquiries/schema';
@@ -101,6 +102,7 @@ export async function submitContactInquiry(
   const referer = headerList.get('referer') || undefined;
   const userAgent = headerList.get('user-agent') || undefined;
   const host = headerList.get('host') || undefined;
+  const visitSource = parseVisitSource(asString(formData.get('visitSource')));
 
   try {
     const supabase = createServiceRoleClient();
@@ -112,6 +114,7 @@ export async function submitContactInquiry(
       message: submission.message,
       puppy_id: submission.puppyId ?? null,
       utm: {
+        ...visitSource,
         host,
         referer,
         user_agent: userAgent,
@@ -154,7 +157,7 @@ export async function submitContactInquiry(
         puppy_id: submission.puppyId,
         puppy_slug: submission.puppySlug,
         created_at: new Date().toISOString(),
-        source: 'form',
+        source: describeVisitSource(visitSource),
       },
     }),
     sendCustomerConfirmation({

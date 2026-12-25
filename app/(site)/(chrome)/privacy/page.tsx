@@ -22,8 +22,8 @@ const sections = [
       <>
         When you submit our contact form, we collect the{' '}
         <span className="font-bold text-white">name, email, phone (optional), and message</span> you
-        provide, along with your IP address and browser information (standard for any web form
-        submission). When you reserve a puppy, we collect the{' '}
+        provide, along with your IP address, browser information, and how you reached our site (for
+        example, from Google or Facebook). When you reserve a puppy, we collect the{' '}
         <span className="font-bold text-white">
           name, email, and phone Stripe or PayPal shares with us
         </span>{' '}

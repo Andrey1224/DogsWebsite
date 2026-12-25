@@ -110,13 +110,13 @@ export function SiteHeader() {
             </div>
           </Link>
 
-          {/* Desktop Links */}
+          {/* Desktop Links. `!`: the global `a { color: inherit }` rule overrides plain text color utilities */}
           <div className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="group relative text-sm font-medium text-slate-300 transition-colors hover:text-orange-400 hover:text-white"
+                className="group relative text-sm font-medium text-slate-300! transition-colors hover:text-white!"
               >
                 {link.name}
                 {/* Hover Underline Animation */}
@@ -130,7 +130,7 @@ export function SiteHeader() {
             {/* CTA Button */}
             <Link
               href="/puppies"
-              className="flex items-center gap-2 rounded-full border border-slate-700 bg-transparent px-5 py-2.5 text-sm font-bold text-slate-300 transition-all hover:border-orange-500 hover:text-orange-400"
+              className="flex items-center gap-2 rounded-full border border-slate-700 bg-transparent px-5 py-2.5 text-sm font-bold text-slate-300! transition-all hover:border-orange-500 hover:text-orange-400!"
             >
               Find a Puppy <ChevronRight size={16} aria-hidden="true" />
             </Link>
@@ -186,7 +186,7 @@ export function SiteHeader() {
             <Link
               key={link.name}
               href={link.href}
-              className="group flex items-center justify-between text-2xl font-bold text-slate-300 transition-colors hover:text-orange-500"
+              className="group flex items-center justify-between text-2xl font-bold text-slate-300! transition-colors hover:text-orange-500!"
               onClick={() => setMobileMenuOpen(false)}
             >
               {link.name}
@@ -203,7 +203,7 @@ export function SiteHeader() {
         <div className="absolute bottom-0 left-0 w-full border-t border-slate-800 bg-[#0f1629] p-8">
           <Link
             href="/puppies"
-            className="mb-4 block w-full rounded-xl border border-slate-700 bg-transparent py-4 text-center text-lg font-bold text-slate-300 transition-all hover:border-orange-500 hover:text-orange-400"
+            className="mb-4 block w-full rounded-xl border border-slate-700 bg-transparent py-4 text-center text-lg font-bold text-slate-300! transition-all hover:border-orange-500 hover:text-orange-400!"
             onClick={() => setMobileMenuOpen(false)}
           >
             Find Available Puppies
