@@ -147,37 +147,30 @@ export async function submitContactInquiry(
     );
   }
 
-  // Send email notifications (async, don't block the response)
-  try {
-    const emailPromises = [
-      sendOwnerNotification({
-        inquiry: {
-          name: submission.name,
-          email: submission.email,
-          phone: submission.phone,
-          message: submission.message,
-          puppy_id: submission.puppyId,
-          puppy_slug: submission.puppySlug,
-          created_at: new Date().toISOString(),
-          source: 'form',
-        },
-      }),
-      sendCustomerConfirmation({
+  // Wait for delivery: the serverless function can be frozen as soon as it responds,
+  // which would drop emails that are still in flight. Failures never fail the submission.
+  const emailResults = await Promise.allSettled([
+    sendOwnerNotification({
+      inquiry: {
         name: submission.name,
         email: submission.email,
-      }),
-    ];
-
-    // Send emails asynchronously without blocking the response
-    emailPromises.forEach((promise) => {
-      promise.catch((emailError) => {
-        console.error('Email notification failed:', emailError);
-        // Don't fail the form submission if emails fail
-      });
-    });
-  } catch (emailError) {
-    console.error('Failed to send email notifications:', emailError);
-    // Don't fail the form submission if emails fail
+        phone: submission.phone,
+        message: submission.message,
+        puppy_id: submission.puppyId,
+        puppy_slug: submission.puppySlug,
+        created_at: new Date().toISOString(),
+        source: 'form',
+      },
+    }),
+    sendCustomerConfirmation({
+      name: submission.name,
+      email: submission.email,
+    }),
+  ]);
+  for (const result of emailResults) {
+    if (result.status === 'rejected') {
+      console.error('Email notification failed:', result.reason);
+    }
   }
 
   return {
