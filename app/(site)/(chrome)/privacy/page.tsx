@@ -27,8 +27,8 @@ const sections = [
         <span className="font-bold text-white">
           name, email, and phone Stripe or PayPal shares with us
         </span>{' '}
-        after checkout, plus the payment&apos;s transaction reference, amount, and status. Public
-        review submissions store the name and general location you provide.
+        after checkout, plus the payment&apos;s transaction reference, amount, and status. Reviews
+        we publish show the name and general location their authors shared.
       </>
     ),
   },

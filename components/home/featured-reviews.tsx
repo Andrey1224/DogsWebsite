@@ -18,8 +18,7 @@ function formatReviewDate(review: Review): string {
   }
 
   return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: '2-digit',
+    month: 'long',
     year: 'numeric',
     // Date-only values parse as UTC midnight. Formatting in the viewer's zone shifts the day and
     // breaks hydration (React #418) for anyone west of UTC.
@@ -27,12 +26,15 @@ function formatReviewDate(review: Review): string {
   }).format(parsed);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function StarRow({ rating: _rating }: { rating: number }) {
+function StarRow({ rating }: { rating: number }) {
   return (
     <div className="flex gap-1">
       {Array.from({ length: 5 }).map((_, index) => (
-        <Star key={index} size={16} className="fill-orange-400 text-orange-400" />
+        <Star
+          key={index}
+          size={16}
+          className={index < rating ? 'fill-orange-400 text-orange-400' : 'text-slate-600'}
+        />
       ))}
     </div>
   );
@@ -116,7 +118,7 @@ export function FeaturedReviewsCarousel({ reviews }: FeaturedReviewsCarouselProp
                 <h3 className="mb-4 text-2xl font-bold leading-snug text-white">
                   {review.headline ?? 'Happy bulldog family'}
                 </h3>
-                <p className="text-base leading-relaxed text-slate-300 line-clamp-10">
+                <p className="whitespace-pre-line text-base leading-relaxed text-slate-300 line-clamp-10">
                   &ldquo;{review.body}&rdquo;
                 </p>
               </div>

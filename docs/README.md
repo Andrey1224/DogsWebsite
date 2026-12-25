@@ -46,7 +46,7 @@
 
 **Production Features:**
 
-- [`review-photos.md`](features/review-photos.md) - Customer testimonials with photo uploads (Sprint 4)
+- [`review-photos.md`](features/review-photos.md) - Customer reviews: Google links, code and admin entries
 
 ---
 

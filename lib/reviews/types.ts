@@ -1,4 +1,4 @@
-export type ReviewSource = 'manual' | 'facebook_manual' | 'form';
+export type ReviewSource = 'google' | 'facebook_manual' | 'manual' | 'form';
 
 export type Review = {
   id: string;

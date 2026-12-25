@@ -79,6 +79,8 @@ function readHours(): HoursEntry[] {
   return DEFAULT_HOURS;
 }
 
+const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=10462491276544604653';
+
 export const BUSINESS_PROFILE = {
   name: 'Exotic Bulldog Legacy',
   legalName: 'Exotic Bulldog Legacy Kennels LLC',
@@ -93,8 +95,11 @@ export const BUSINESS_PROFILE = {
   logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'https://exoticbulldoglegacy.com'}/images/brand/logo.webp`,
   profileLinks: [
     'https://www.facebook.com/p/Exotic-Bulldog-Legacy-61584084320128/',
-    'https://maps.google.com/?cid=10462491276544604653',
+    GOOGLE_PROFILE_URL,
   ],
+  googleProfileUrl: GOOGLE_PROFILE_URL,
+  /** Opens the "write a review" window of the Google Business Profile. */
+  googleReviewUrl: 'https://g.page/r/Ce15ECRiPDKREAE/review',
   imageGallery: [
     '/images/reviews/sarah-charlie.webp',
     '/images/reviews/mark-lisa-duke.webp',

@@ -1,8 +1,8 @@
 import { Star, CheckCircle2, MapPin } from 'lucide-react';
 
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { GoogleReviewCta } from '@/components/reviews/google-review-cta';
 import { ReviewCard } from '@/components/reviews/review-card';
-import { ReviewForm } from '@/components/reviews/review-form';
 import { getAggregate, getPublishedReviews } from '@/lib/reviews/queries';
 import { buildMetadata } from '@/lib/seo/metadata';
 
@@ -11,6 +11,9 @@ export const metadata = buildMetadata({
   description: 'Read authentic reviews from Exotic Bulldog Legacy families across the Southeast.',
   path: '/reviews',
 });
+
+// Pick up database changes, and recover if the database was down when the page was built.
+export const revalidate = 3600;
 
 type StatCardProps = {
   label: string;
@@ -97,17 +100,18 @@ export default async function ReviewsPage() {
       ) : (
         <div className="mx-auto mb-32 max-w-7xl px-6 md:px-12">
           <div className="rounded-3xl border border-dashed border-slate-700 bg-[#151e32] p-12 text-center">
-            <p className="mb-2 text-xl font-bold text-white">No reviews published yet</p>
+            <p className="mb-2 text-xl font-bold text-white">Read our reviews on Google</p>
             <p className="text-slate-400">
-              Once we approve the first story it will appear here. Share your experience below!
+              Families share their experience on our Google profile. Use the links below to see
+              them.
             </p>
           </div>
         </div>
       )}
 
-      {/* Leave a Review Form Section */}
+      {/* Google review links */}
       <div className="relative mx-auto max-w-4xl px-6 md:px-12">
-        <ReviewForm />
+        <GoogleReviewCta />
       </div>
     </main>
   );

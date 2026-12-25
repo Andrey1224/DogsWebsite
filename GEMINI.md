@@ -117,7 +117,7 @@ The application acts as a digital catalog for available puppies, enabling potent
 
 - **Admin Panel**: Protected by middleware. CRUD for puppies, reviews, and settings.
 - **Payment Processing**: Stripe and PayPal integrations with robust webhook handling and idempotency.
-- **Reviews System**: Public submission with an invisible bot check and photo uploads via signed Supabase URLs.
+- **Reviews System**: Reviews come from `lib/reviews/curated-reviews.ts` and the `reviews` table; new ones are collected on Google, not on the site.
 - **Performance**: LCP optimized (~414ms). Uses `fetchPriority="high"` and lazy loading for third-party scripts.
 - **SEO**: Advanced JSON-LD (LocalBusiness, Product, FAQPage). Dynamic sitemap and robots.txt.
 - **Security**: Vercel BotID on forms, RLS on Supabase, and CSP headers.

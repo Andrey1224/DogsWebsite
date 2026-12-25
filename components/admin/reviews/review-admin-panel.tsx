@@ -4,13 +4,16 @@ import { useMemo, useState, useTransition } from 'react';
 
 import type { Review, ReviewSource } from '@/lib/reviews/types';
 import {
+  createReviewAction,
   updateReviewStatusAction,
   updateReviewFeaturedAction,
   deleteReviewAction,
   updateReviewAction,
+  type ReviewInput,
 } from '@/app/admin/(dashboard)/reviews/actions';
 
 const sourceLabels: Record<ReviewSource, string> = {
+  google: 'Google',
   manual: 'EBL Family',
   facebook_manual: 'Facebook',
   form: 'Form',
@@ -29,10 +32,8 @@ type ReviewEditorForm = {
   authorLocation: string;
   rating: number;
   body: string;
-  headline: string;
   visitDate: string;
   photoUrls: string[];
-  sourceUrl: string;
   source: ReviewSource;
   isPublished: boolean;
   isFeatured: boolean;
@@ -49,10 +50,8 @@ function buildDefaultForm(mode: EditorMode, review?: Review): ReviewEditorForm {
       authorLocation: review.authorLocation ?? '',
       rating: review.rating,
       body: review.body,
-      headline: review.headline ?? '',
       visitDate: review.visitDate ?? '',
       photoUrls: review.photoUrls ?? [],
-      sourceUrl: review.sourceUrl ?? '',
       source: review.source,
       isPublished: review.isPublished,
       isFeatured: review.isFeatured,
@@ -64,11 +63,9 @@ function buildDefaultForm(mode: EditorMode, review?: Review): ReviewEditorForm {
     authorLocation: '',
     rating: 5,
     body: '',
-    headline: '',
     visitDate: '',
     photoUrls: [],
-    sourceUrl: '',
-    source: 'facebook_manual',
+    source: 'google',
     isPublished: true,
     isFeatured: false,
   };
@@ -83,9 +80,11 @@ function ReviewEditor({
   mode: EditorMode;
   review?: Review;
   onClose: () => void;
-  onSave: (payload: ReviewEditorForm) => void;
+  onSave: (payload: ReviewEditorForm) => Promise<string | null>;
 }) {
   const [form, setForm] = useState<ReviewEditorForm>(buildDefaultForm(mode, review));
+  const [error, setError] = useState<string | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const handleChange = (
     key: keyof ReviewEditorForm,
@@ -94,14 +93,21 @@ function ReviewEditor({
     setForm((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
     const normalized = {
       ...form,
       rating: Number(form.rating) || 1,
       isFeatured: form.isPublished ? form.isFeatured : false,
     } as ReviewEditorForm;
-    onSave(normalized);
+    setError(null);
+    setIsSaving(true);
+    const saveError = await onSave(normalized);
+    // On success the panel closes this editor.
+    if (saveError) {
+      setError(saveError);
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -110,10 +116,10 @@ function ReviewEditor({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
-              {mode === 'create' ? 'Add Facebook review' : 'Edit review'}
+              {mode === 'create' ? 'Add review' : 'Edit review'}
             </p>
             <h3 className="text-xl font-semibold">
-              {mode === 'create' ? 'New Facebook import' : review?.headline || review?.authorName}
+              {mode === 'create' ? 'New review' : review?.authorName}
             </h3>
           </div>
           <button
@@ -150,16 +156,7 @@ function ReviewEditor({
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="text-sm font-semibold text-slate-200">Headline (optional)</label>
-              <input
-                value={form.headline}
-                onChange={(e) => handleChange('headline', e.target.value)}
-                className="mt-2 w-full rounded-2xl border border-slate-700 bg-[#0B1120] px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
-                placeholder="Healthiest pup we have owned"
-              />
-            </div>
-            <div>
-              <label className="text-sm font-semibold text-slate-200">Visit date (optional)</label>
+              <label className="text-sm font-semibold text-slate-200">Date (today if empty)</label>
               <input
                 type="date"
                 value={form.visitDate}
@@ -167,9 +164,6 @@ function ReviewEditor({
                 className="mt-2 w-full rounded-2xl border border-slate-700 bg-[#0B1120] px-4 py-2.5 text-sm text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
               />
             </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="text-sm font-semibold text-slate-200">Rating</label>
               <select
@@ -183,15 +177,6 @@ function ReviewEditor({
                   </option>
                 ))}
               </select>
-            </div>
-            <div>
-              <label className="text-sm font-semibold text-slate-200">Source URL (optional)</label>
-              <input
-                value={form.sourceUrl}
-                onChange={(e) => handleChange('sourceUrl', e.target.value)}
-                className="mt-2 w-full rounded-2xl border border-slate-700 bg-[#0B1120] px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
-                placeholder="https://facebook.com/..."
-              />
             </div>
           </div>
 
@@ -231,10 +216,11 @@ function ReviewEditor({
                 value={form.source}
                 onChange={(e) => handleChange('source', e.target.value as ReviewSource)}
                 className="mt-2 w-full rounded-2xl border border-slate-700 bg-[#0B1120] px-4 py-2.5 text-sm text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
-                disabled={mode === 'create'}
               >
-                <option value="manual">Manual</option>
-                <option value="facebook_manual">Facebook manual</option>
+                <option value="google">Google</option>
+                <option value="facebook_manual">Facebook</option>
+                <option value="manual">EBL Family</option>
+                {review?.source === 'form' ? <option value="form">Form</option> : null}
               </select>
             </div>
           </div>
@@ -259,6 +245,12 @@ function ReviewEditor({
             </label>
           </div>
 
+          {error ? (
+            <p role="alert" className="text-sm text-red-300">
+              {error}
+            </p>
+          ) : null}
+
           <div className="flex flex-wrap justify-end gap-3 pt-2">
             <button
               type="button"
@@ -269,9 +261,10 @@ function ReviewEditor({
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-400 hover:to-orange-500"
+              disabled={isSaving}
+              className="disabled:opacity-60 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-400 hover:to-orange-500"
             >
-              {mode === 'create' ? 'Add review' : 'Save changes'}
+              {isSaving ? 'Saving…' : mode === 'create' ? 'Add review' : 'Save changes'}
             </button>
           </div>
         </form>
@@ -389,71 +382,48 @@ export function ReviewAdminPanel({ initialReviews }: ReviewAdminPanelProps) {
     setEditor({ open: true, mode, review });
   };
 
-  const handleSave = async (payload: ReviewEditorForm) => {
-    if (editor.mode === 'edit' && editor.review) {
-      // Optimistic update
-      const updatedReview = {
-        ...editor.review,
-        ...payload,
-        authorLocation: payload.authorLocation || null,
-        headline: payload.headline || null,
-        visitDate: payload.visitDate || null,
-        photoUrls: payload.photoUrls,
-        sourceUrl: payload.sourceUrl || null,
-        isFeatured: payload.isPublished ? payload.isFeatured : false,
-        isPublished: payload.isPublished,
-        updatedAt: new Date().toISOString(),
-      };
+  /** Returns an error message, or null once the review is saved. */
+  const handleSave = async (payload: ReviewEditorForm): Promise<string | null> => {
+    const input: ReviewInput = {
+      authorName: payload.authorName,
+      authorLocation: payload.authorLocation || null,
+      rating: payload.rating,
+      body: payload.body,
+      visitDate: payload.visitDate || null,
+      photoUrls: payload.photoUrls,
+      source: payload.source,
+      status: payload.isPublished ? 'published' : 'pending',
+      featured: payload.isPublished && payload.isFeatured,
+    };
 
-      setReviews((prev) =>
-        prev.map((item) => (item.id === editor.review?.id ? updatedReview : item)),
-      );
+    try {
+      if (editor.mode === 'edit' && editor.review) {
+        const { id } = editor.review;
+        const result = await updateReviewAction(id, input);
+        if (!result.success) return result.error;
 
-      // Save to database
-      const result = await updateReviewAction(editor.review.id, {
-        authorName: payload.authorName,
-        authorLocation: payload.authorLocation || null,
-        rating: payload.rating,
-        body: payload.body,
-        visitDate: payload.visitDate || null,
-        photoUrls: payload.photoUrls,
-        status: payload.isPublished ? 'published' : 'pending',
-        featured: payload.isPublished ? payload.isFeatured : false,
-      });
+        updateReview(id, (review) => ({
+          ...review,
+          ...payload,
+          authorLocation: input.authorLocation ?? null,
+          visitDate: input.visitDate ?? null,
+          isFeatured: input.featured,
+          updatedAt: new Date().toISOString(),
+        }));
+        setMessage('Review updated successfully!');
+      } else {
+        const result = await createReviewAction(input);
+        if (!result.success) return result.error;
 
-      if (!result.success) {
-        // Revert optimistic update on error
-        setReviews((prev) =>
-          prev.map((item) => (item.id === editor.review?.id ? editor.review : item)),
-        );
-        setMessage(`Error: ${result.error}`);
-        return;
+        setReviews((prev) => [result.review, ...prev]);
+        setMessage('Review added.');
       }
-
-      setMessage('Review updated successfully!');
-    } else {
-      const now = new Date().toISOString();
-      const newReview: Review = {
-        id: crypto.randomUUID ? crypto.randomUUID() : `review-${Date.now()}`,
-        source: payload.source,
-        isPublished: payload.isPublished,
-        isFeatured: payload.isPublished ? payload.isFeatured : false,
-        authorName: payload.authorName,
-        authorLocation: payload.authorLocation || null,
-        rating: payload.rating,
-        body: payload.body,
-        headline: payload.headline || null,
-        visitDate: payload.visitDate || null,
-        photoUrls: payload.photoUrls,
-        sourceUrl: payload.sourceUrl || null,
-        createdAt: now,
-        updatedAt: now,
-      };
-      setReviews((prev) => [newReview, ...prev]);
-      setMessage('Facebook review added (mock).');
+    } catch {
+      return 'Could not save the review. Check your connection and sign in again.';
     }
 
     setEditor({ open: false, mode: 'create', review: undefined });
+    return null;
   };
 
   return (
@@ -489,8 +459,9 @@ export function ReviewAdminPanel({ initialReviews }: ReviewAdminPanelProps) {
             className="rounded-xl border border-slate-700 bg-[#0B1120] px-3 py-2 text-sm text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
           >
             <option value="all">All sources</option>
-            <option value="manual">EBL Family</option>
+            <option value="google">Google</option>
             <option value="facebook_manual">Facebook</option>
+            <option value="manual">EBL Family</option>
             <option value="form">Form</option>
           </select>
           <button
@@ -498,7 +469,7 @@ export function ReviewAdminPanel({ initialReviews }: ReviewAdminPanelProps) {
             className="rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition hover:from-orange-400 hover:to-orange-500"
             onClick={() => openEditor('create')}
           >
-            Add Facebook review
+            Add review
           </button>
         </div>
       </div>
@@ -536,9 +507,7 @@ export function ReviewAdminPanel({ initialReviews }: ReviewAdminPanelProps) {
                   <p className="text-xs text-slate-400">
                     {review.authorLocation || 'Location not provided'} • {review.rating}★
                   </p>
-                  <p className="text-xs text-slate-400">
-                    {review.headline ? review.headline : review.body.slice(0, 90)}
-                  </p>
+                  <p className="text-xs text-slate-400">{review.body.slice(0, 90)}</p>
                 </div>
                 <div className="text-sm font-semibold text-white">
                   <span className="rounded-full border border-slate-700 bg-[#0B1120] px-3 py-1 text-[11px] uppercase tracking-wide text-slate-200">
