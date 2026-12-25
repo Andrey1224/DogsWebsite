@@ -102,7 +102,7 @@ Improved SEO, accessibility, and CTA flow for production readiness.
 - `/reviews` — 6 customer testimonials with local optimized photos (WebP ≤400KB)
 - Footer updates:
   - Accurate NAP from `NEXT_PUBLIC_CONTACT_*` env vars
-  - Google Maps embed (95 County Road 1395, Falkville, AL 35622)
+  - Google Maps embed ([street address redacted], Falkville, AL 35622)
   - Business hours display
   - Social media links
 - Header navigation extended with FAQ/Policies/Reviews links
@@ -134,9 +134,9 @@ Improved SEO, accessibility, and CTA flow for production readiness.
 
 - Google Maps embed with `loading="lazy"` in footer
 - Verified production coordinates match physical location:
-  - **Address:** 95 County Road 1395, Falkville, AL 35622
-  - **Latitude:** 34.3698
-  - **Longitude:** -86.9084
+  - **Address:** [street address redacted], Falkville, AL 35622
+  - **Latitude:** [redacted]
+  - **Longitude:** [redacted]
 - NAP consistency validated across:
   - Footer
   - `LocalBusiness` schema
@@ -265,7 +265,7 @@ Validated with `npx structured-data-testing-tool --presets Google`:
 
 ### Production Deployment Notes
 
-- **NAP Validation:** Coordinates validated at 95 County Road 1395, Falkville, AL 35622 (34.3698, -86.9084)
+- **NAP Validation:** Coordinates validated at [street address redacted], Falkville, AL 35622 ([redacted], [redacted])
 - **Environment Sync:** Ensure Vercel production env matches `.env.example` for all `NEXT_PUBLIC_CONTACT_*` variables
 - **GBP Sync:** Confirm Google Business Profile uses identical NAP/hours before launch
 - **Media Pipeline:** All final images must be processed through WebP/AVIF optimization (≤400KB, 1600–1920px)
@@ -476,8 +476,8 @@ Full JSON reports: `lighthouse-home.json`, `lighthouse-reviews.json`
 
 ```bash
 # Business Location (required for LocalBusiness schema)
-NEXT_PUBLIC_CONTACT_LATITUDE=34.3698
-NEXT_PUBLIC_CONTACT_LONGITUDE=-86.9084
+NEXT_PUBLIC_CONTACT_LATITUDE=[redacted]
+NEXT_PUBLIC_CONTACT_LONGITUDE=[redacted]
 
 # Business Hours (OpeningHoursSpecification format)
 NEXT_PUBLIC_CONTACT_HOURS="Mo-Su 09:00-18:00"

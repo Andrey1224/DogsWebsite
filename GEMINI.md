@@ -1,21 +1,26 @@
 # Gemini Project Context
 
 This file serves as the primary instructional context for Gemini agents working on this repository. It consolidates the project overview, architecture, development commands, and coding standards.
-**Refer to [docs/llms.txt](docs/llms.txt) for the complete documentation index and [AGENTS.md](AGENTS.md) for workflows.**
+**Refer to [AGENTS.md](AGENTS.md) for workflows and safe verification rules (`EBL-D-011`), and [docs/llms.txt](docs/llms.txt) for the engineering documentation index.**
+
+> **Business Priorities & Scope:** When `../Exotic-Bulldog-Legacy/` exists in the workspace, business strategy, tasks (`EBL-T-*`), approved/rejected decisions (`EBL-D-*`), and priorities live in `../Exotic-Bulldog-Legacy/AGENTS.md` and `../Exotic-Bulldog-Legacy/Текущий статус (Handoff).md`. This repo governs engineering rules, architecture, implementation, and testing. If opened standalone without Obsidian, keep engineering rules active and confirm business priorities with the user instead of inventing them.
 
 ## Memory Bank workflow (required)
 
 At the start of any coding session:
 
-1. Read `memory-bank/activeContext.md`
-2. Read `memory-bank/systemPatterns.md`
-3. Use `docs/llms.txt` as the doc map
+1. Read `AGENTS.md` (including safe verification rules and Obsidian boundary)
+2. Read `memory-bank/activeContext.md`
+3. Read `memory-bank/systemPatterns.md`
+4. Use `docs/llms.txt` as the engineering doc map
 
 Before opening a PR / finishing a task:
 
-- Update `memory-bank/activeContext.md` (what changed + next steps)
+- Run the safe local verification sequence documented in `AGENTS.md` (do not run unfiltered `npm run verify`/`npm run e2e` against the shared prod DB; explicitly list staging-only checks not run)
+- Update `memory-bank/activeContext.md` (engineering state + checks run/skipped)
 - Update `memory-bank/progress.md` if a milestone moved
-- Update `memory-bank/systemPatterns.md` if a new rule/decision emerged
+- Update `memory-bank/systemPatterns.md` if a new engineering rule/decision emerged
+- If `../Exotic-Bulldog-Legacy/` exists, run `END OF SESSION` in `../Exotic-Bulldog-Legacy/AGENTS.md`
 
 ## Project Overview
 

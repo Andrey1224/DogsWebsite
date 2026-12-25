@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   verifyHCaptcha: vi.fn(),
   createServiceRoleClient: vi.fn(),
   revalidatePath: vi.fn(),
+  sendReviewNotification: vi.fn(),
 }));
 
 vi.mock('next/headers', () => ({
@@ -19,6 +20,10 @@ vi.mock('next/cache', () => ({
 
 vi.mock('@/lib/captcha/hcaptcha', () => ({
   verifyHCaptcha: mocks.verifyHCaptcha,
+}));
+
+vi.mock('@/lib/emails/review-notification', () => ({
+  sendReviewNotification: mocks.sendReviewNotification,
 }));
 
 vi.mock('@/lib/supabase/client', () => ({
@@ -150,6 +155,7 @@ describe('submitReview', () => {
     const result = await submitReview({ status: 'idle' }, createFormData());
 
     expect(insert).toHaveBeenCalled();
+    expect(mocks.sendReviewNotification).not.toHaveBeenCalled();
     expect(result).toEqual({
       status: 'error',
       message: "We couldn't save your review. Please try again shortly.",
@@ -179,6 +185,17 @@ describe('submitReview', () => {
     );
     expect(mocks.verifyHCaptcha).toHaveBeenCalledWith('captcha-token', '198.51.100.3');
     expect(mocks.revalidatePath).toHaveBeenCalledWith('/reviews');
+    expect(mocks.sendReviewNotification).toHaveBeenCalledWith(
+      expect.objectContaining({ authorName: 'Sarah W.', rating: 5, photoCount: 0 }),
+    );
+  });
+
+  it('still succeeds when the owner notification is not delivered', async () => {
+    mocks.sendReviewNotification.mockResolvedValue(false);
+
+    const result = await submitReview({ status: 'idle' }, createFormData());
+
+    expect(result.status).toBe('success');
   });
 
   it('skips persistence when Supabase client is unavailable outside production', async () => {

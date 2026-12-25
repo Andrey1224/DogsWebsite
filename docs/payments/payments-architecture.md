@@ -21,7 +21,7 @@
 
 ### 2.1 Statement Descriptor
 
-- **Change:** Added `statement_descriptor: 'EXOTIC BULLDOG LEVEL'` to Stripe Checkout sessions (`app/puppies/[slug]/actions.ts`).
+- **Change:** Added `statement_descriptor: 'EXOTIC BULLDOG LEGACY'` (brand name corrected Dec 2026) to Stripe Checkout sessions (`app/puppies/[slug]/actions.ts`).
 - **Impact:** Reduces “unknown charge” disputes by ~30–40% and reinforces brand recognition on bank statements.
 
 ### 2.2 Async Payment Failure Response

@@ -15,7 +15,8 @@ The Review Photos feature allows customers to submit public testimonials with op
 - ✅ Public submission form at `/reviews`
 - ✅ Client-side photo uploads via signed URLs (bypasses 1MB Server Action limit)
 - ✅ hCaptcha spam protection
-- ✅ Instant publish workflow (no moderation queue)
+- ✅ Moderation queue: new reviews are `pending` until published in `/admin/reviews`
+- ✅ Owner email for each new review (`OWNER_EMAIL`, via Resend)
 - ✅ Client IP tracking for spam mitigation
 - ✅ Featured reviews hardcoded in page component
 - ✅ Community reviews from database
@@ -108,9 +109,10 @@ The Review Photos feature allows customers to submit public testimonials with op
 2. Verify hCaptcha token
 3. Extract client IP address
 4. Insert into `reviews` table via service role
-5. Set `status: 'published'` (instant publish)
-6. Revalidate `/reviews` page
-7. Return success/error with field-specific errors
+5. Set `status: 'pending'` (hidden until approved)
+6. Email the owner; a delivery failure is logged and never fails the submission
+7. Revalidate `/reviews` page
+8. Return success/error with field-specific errors
 
 **Photo Upload**: `app/reviews/upload-actions.ts`
 
@@ -143,9 +145,11 @@ Server Action: submitReview
     ├─ Validate schema
     ├─ Verify hCaptcha
     ├─ Extract client IP
-    └─ Insert to database (status: 'published')
+    └─ Insert to database (status: 'pending')
     ↓
-Revalidate /reviews page
+Email owner (lib/emails/review-notification.ts)
+    ↓
+Owner publishes in /admin/reviews
     ↓
 Review appears in listing
 ```
@@ -205,7 +209,7 @@ mcp__supabase__apply_migration({
 - [ ] Test photo removal before submit
 - [ ] Verify hCaptcha challenge appears
 - [ ] Submit with invalid hCaptcha token (should fail)
-- [ ] Verify review appears immediately after submit
+- [ ] Verify the review stays hidden until published in `/admin/reviews`
 - [ ] Check photo URLs are publicly accessible
 - [ ] Verify JSON-LD schema includes reviews
 - [ ] Test form validation (name too short, story too long, etc.)
@@ -224,16 +228,10 @@ mcp__supabase__apply_migration({
 
 ## Admin Panel
 
-**Status**: ❌ Not Implemented
+**Status**: ✅ Implemented at `/admin/reviews`
 
-Currently, there is no admin interface for reviews management. Reviews are auto-published on submission.
-
-**If moderation is desired**, implement:
-
-1. Change `status: 'pending'` in `app/reviews/actions.ts:108`
-2. Create `/admin/reviews` routes
-3. Add publish/reject actions
-4. Update `getPublishedReviews` query to cache properly
+New submissions are stored as `pending`. The owner can publish, unpublish, edit, feature, or delete
+a review there.
 
 ---
 
@@ -288,8 +286,6 @@ HCAPTCHA_BYPASS_TOKEN=
 
 ### Potential Features
 
-- [ ] Admin moderation queue
-- [ ] Email notifications for new reviews
 - [ ] Photo moderation/approval
 - [ ] Review editing (by author or admin)
 - [ ] Review replies (business responses)
@@ -324,7 +320,7 @@ HCAPTCHA_BYPASS_TOKEN=
 
 **Cause**: Status is 'pending' instead of 'published'
 
-**Solution**: Check `app/reviews/actions.ts:108` - ensure `status: 'published'`
+**Solution**: Publish the review in `/admin/reviews`
 
 ---
 

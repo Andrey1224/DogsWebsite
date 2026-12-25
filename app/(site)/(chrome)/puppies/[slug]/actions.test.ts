@@ -110,6 +110,7 @@ describe('createCheckoutSession', () => {
           channel: 'site',
           payment_type: 'deposit',
         },
+        payment_intent_data: { statement_descriptor: 'EXOTIC BULLDOG LEGACY' },
         success_url: `https://exoticbulldoglegacy.com/puppies/${mockPuppySlug}/reserved?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `https://exoticbulldoglegacy.com/puppies/${mockPuppySlug}`,
         expires_at: expect.any(Number),

@@ -233,7 +233,7 @@ export function SiteFooter() {
                     rel="noreferrer"
                     className="flex items-center gap-1 hover:underline"
                   >
-                    Get directions to pickup <Navigation size={10} />
+                    Get directions to Falkville <Navigation size={10} />
                   </Link>
                 </div>
               </div>

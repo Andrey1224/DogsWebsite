@@ -64,6 +64,7 @@ export function getOrganizationSchema() {
       CONTACT_DETAILS.whatsapp.link,
       ...(TELEGRAM_CONFIRMED ? [CONTACT_DETAILS.telegram.link] : []),
       CONTACT_DETAILS.instagram.link,
+      ...BUSINESS_PROFILE.profileLinks,
       siteUrl,
     ].filter(Boolean),
   };
@@ -80,7 +81,7 @@ export function getLocalBusinessSchema() {
     additionalType: 'https://schema.org/LocalBusiness',
     '@id': businessId,
     name: BUSINESS_PROFILE.name,
-    image: BUSINESS_PROFILE.imageGallery,
+    image: BUSINESS_PROFILE.imageGallery.map((path) => new URL(path, siteUrl).toString()),
     url: siteUrl,
     telephone: CONTACT_DETAILS.phone.e164,
     email: CONTACT_DETAILS.email.address,
@@ -88,16 +89,10 @@ export function getLocalBusinessSchema() {
     description: BUSINESS_PROFILE.description,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: BUSINESS_PROFILE.address.streetAddress,
       addressLocality: BUSINESS_PROFILE.address.addressLocality,
       addressRegion: BUSINESS_PROFILE.address.addressRegion,
       postalCode: BUSINESS_PROFILE.address.postalCode,
       addressCountry: BUSINESS_PROFILE.address.addressCountry,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: BUSINESS_PROFILE.coordinates.latitude,
-      longitude: BUSINESS_PROFILE.coordinates.longitude,
     },
     areaServed: BUSINESS_PROFILE.areaServed.map((region) => ({
       '@type': 'AdministrativeArea',
@@ -108,6 +103,7 @@ export function getLocalBusinessSchema() {
       CONTACT_DETAILS.whatsapp.link,
       ...(TELEGRAM_CONFIRMED ? [CONTACT_DETAILS.telegram.link] : []),
       CONTACT_DETAILS.instagram.link,
+      ...BUSINESS_PROFILE.profileLinks,
     ].filter(Boolean),
   };
 }

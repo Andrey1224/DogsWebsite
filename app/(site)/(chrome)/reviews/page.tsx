@@ -1,7 +1,6 @@
 import { Star, CheckCircle2, MapPin } from 'lucide-react';
 
 import { Breadcrumbs } from '@/components/breadcrumbs';
-import { JsonLd } from '@/components/json-ld';
 import { ReviewCard } from '@/components/reviews/review-card';
 import { ReviewForm } from '@/components/reviews/review-form';
 import { getAggregate, getPublishedReviews } from '@/lib/reviews/queries';
@@ -35,17 +34,6 @@ export default async function ReviewsPage() {
   const publishedReviews = await getPublishedReviews();
   const aggregate = getAggregate(publishedReviews);
 
-  const aggregateSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'Exotic Bulldog Legacy',
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: aggregate.averageRating || 0,
-      reviewCount: aggregate.reviewCount,
-    },
-  };
-
   return (
     <main id="main-content" className="min-h-screen bg-[#0B1120] pb-20 font-sans text-white">
       {/* SEO - Hidden Breadcrumbs */}
@@ -57,7 +45,6 @@ export default async function ReviewsPage() {
           ]}
         />
       </div>
-      <JsonLd id="reviews-aggregate" data={aggregateSchema} />
 
       {/* Header & Stats */}
       <div className="relative px-6 pb-12 pt-32 md:px-12">

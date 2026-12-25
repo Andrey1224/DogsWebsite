@@ -21,6 +21,9 @@ function formatReviewDate(review: Review): string {
     month: 'short',
     day: '2-digit',
     year: 'numeric',
+    // Date-only values parse as UTC midnight. Formatting in the viewer's zone shifts the day and
+    // breaks hydration (React #418) for anyone west of UTC.
+    timeZone: 'UTC',
   }).format(parsed);
 }
 

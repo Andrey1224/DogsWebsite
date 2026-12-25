@@ -37,7 +37,7 @@
 - **Docs**:
   - History in `docs/history/`.
   - Architecture decisions in `docs/archive/` or specific feature docs.
-  - Context map in `docs/llms.txt`.
+  - Context map in `docs/llms.txt`. `public/llms.txt` is a separate public file.
 - **Puppy Recommendations**: Always filter by `status === 'available'` before applying breed/litter matching.
 - **Sold Puppy Visibility**: `status === 'sold'` remains public and is labeled `Unavailable`.
   Use `is_archived` only for intentional manual hiding; never auto-archive sold puppies.
@@ -122,6 +122,8 @@
 - **Image paths**: All local public images are under `public/images/…`. URL paths must be `/images/…` (e.g., `/images/reviews/sarah-charlie.webp`). There is no `/public/reviews/` directory.
 - **Default OG image**: `lib/seo/metadata.ts` → `DEFAULT_IMAGE = '/images/home/hero/puppy-play.webp'`. Override per-page via the `image` option in `buildMetadata`.
 - **Business profile fallback**: `lib/config/business.ts` `DEFAULT_ADDRESS` uses `postalCode: '35622'` (Falkville, AL). Do not use Montgomery (36117).
+- **Address privacy**: the public location is a constant, never an env var. Do not add a street address, coordinates, `streetAddress`, or `geo` anywhere in the site, docs, or tests (`docs/adr-address-privacy.md`).
+- **Dates in client components**: format date-only values with `timeZone: 'UTC'`. Using the viewer's zone shifts the day and causes hydration error #418.
 
 ## Anti-Patterns
 
