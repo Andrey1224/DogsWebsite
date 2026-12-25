@@ -47,6 +47,14 @@
 **Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`.
 **Not run:** Playwright and a visual check of the page.
 
+## In `dev`, not released: small Huntsville page update (Dec 25, 2026, `EBL-T-011` part 1)
+
+- `/locations/huntsville-al`: new meta description and opening paragraph, `driveTimeMinutes: 45`, and "about 40 miles" instead of "driving time varies". URL, title, H1, FAQ questions, and layout are unchanged.
+- After release, leave the page alone for 28 full days, then compare with the Dec 21 GSC baseline (28 days: 1 click, 169 impressions, position 11.87).
+
+**Checks run:** `check:links`, `lint`, `typecheck`, `test` (872 passed, 12 skipped), `build`, and a visual check at 1440 and 390 px.
+**Not run:** the Playwright suite.
+
 ## Release Dec 24, 2026 (`EBL-T-016a/b/f/h`)
 
 Deployed in PR #31 and verified live (40/40 sitemap pages, no address leaks, no React #418). CI now installs only Chromium, runs on ubuntu-24.04, and `npm run build` no longer optimizes images. Follow-up: the contact form and the Stripe failed-payment webhook now wait for their emails; the missing parent photo placeholder was added.

@@ -116,15 +116,16 @@ export const locations: Location[] = [
     state: 'AL',
     metaTitle: 'French & English Bulldog Puppies Near Huntsville, AL',
     metaDescription:
-      'Browse available French and English Bulldog puppies near Huntsville, AL. Review current profiles, health information, Falkville-area pickup, and approved delivery options.',
+      'French and English Bulldog puppies from a small family kennel about 45 minutes from Huntsville, AL. See photos and prices, then plan a visit or video call.',
     heroTitle: 'French & English Bulldog Puppies Near Huntsville, Alabama',
     heroText:
-      'Exotic Bulldog Legacy is based near Falkville, Alabama. Driving time varies depending on your starting point and traffic — Huntsville and the Rocket City area are both within reach. Browse our current French and English Bulldog puppy profiles below, review the available health information for each one, and schedule a pickup appointment by request or ask about our approved delivery options.',
+      "Looking for a French or English Bulldog puppy near Huntsville? We're a small family kennel near Falkville, Alabama, about 45 minutes from Huntsville and a little closer to Madison. See who's available below, then come meet us by appointment. If the drive has to wait, we can introduce you to a puppy over video.",
+    driveTimeMinutes: 45,
     deliveryOptions: [
       {
         type: 'Pickup by Appointment',
         description:
-          'Our kennel is near Falkville, AL. Driving time varies depending on your starting point and traffic. Contact us to arrange an appointment before traveling to Falkville.',
+          'Our kennel is near Falkville, AL, about 40 miles from Huntsville. Contact us to arrange an appointment before traveling to Falkville.',
       },
       {
         type: 'Flight Nanny Delivery',
@@ -136,7 +137,7 @@ export const locations: Location[] = [
       {
         question: 'How far is the kennel from Huntsville?',
         answer:
-          'Our kennel is near Falkville, AL. Driving time varies depending on your starting point and traffic. We share the full address after a deposit is placed. Most Huntsville families make a relaxed day trip of the visit.',
+          'Our kennel is near Falkville, AL, about 40 miles from Huntsville and 30 miles from Madison. Plan on roughly 45 minutes from Huntsville, depending on traffic and where you start. We share the full address after a deposit is placed. Most Huntsville families make a relaxed day trip of the visit.',
       },
       {
         question: 'Can I arrange delivery instead of driving to Falkville?',
@@ -155,7 +156,7 @@ export const locations: Location[] = [
       },
     ],
     localContext: [
-      'Huntsville and Madison families usually choose pickup by appointment near Falkville or coordinate delivery when schedules make the drive difficult. Confirm the puppy’s availability and pickup window before traveling.',
+      'Huntsville, Madison, and Rocket City families usually choose pickup by appointment near Falkville or coordinate delivery when schedules make the drive difficult. Confirm the puppy’s availability and pickup window before traveling.',
       'Work and travel schedules can change quickly, so contact us before placing a deposit if your timing depends on a specific delivery window.',
     ],
     nearbyAreas: ['Madison', 'Decatur', 'Athens', 'Hartselle', 'Scottsboro', 'Muscle Shoals'],
