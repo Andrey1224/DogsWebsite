@@ -9,7 +9,8 @@ on:
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    # Pinned: the installed Playwright version does not support ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
     # Skip the pull_request-triggered run for same-repo PRs: the push trigger
     # above already ran CI for these commits. Fork PRs still get pull_request CI
     # since they have no push trigger of their own.
