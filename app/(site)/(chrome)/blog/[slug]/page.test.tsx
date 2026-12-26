@@ -236,9 +236,9 @@ describe('ArticlePage', () => {
     expect(faqJsonLd.mainEntity).toHaveLength(4);
     expect(
       screen.getByRole('img', {
-        name: /French Bulldog and English Bulldog lying together on a sofa/i,
+        name: /Side-by-side comparison of a Fluffy French Bulldog and an English Bulldog/i,
       }),
-    ).toHaveAttribute('src', '/images/blog/french-bulldog-vs-english-bulldog.png');
+    ).toHaveAttribute('src', '/images/blog/french-bulldog-vs-english-bulldog.jpg');
   });
 
   it('uses search-focused metadata for the French vs English Bulldog guide', async () => {
