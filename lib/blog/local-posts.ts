@@ -26,9 +26,10 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     imageAlt:
       'French Bulldog and English Bulldog lying together on a sofa for a breed comparison guide.',
     featured: false,
-    seoTitle: 'French Bulldog vs English Bulldog: Which Is Right?',
+    seoTitle: 'French vs. English Bulldog: Weight, Drool, Energy & Quiz',
     seoDescription:
-      'Compare French and English Bulldog personality, size, exercise needs, family fit, and care considerations to choose the right companion for your home.',
+      'Choosing between a French and English Bulldog? Compare adult weight, lifespan, drooling, shedding, and alone time, then take our quick breed quiz.',
+    updatedAt: '2026-12-26T18:00:00.000Z',
     publishedAt: '2026-10-04T17:00:00.000Z',
   },
   {

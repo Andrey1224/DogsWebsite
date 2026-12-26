@@ -31,7 +31,13 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## In `dev`, not released: analytics hardening, contact copy, meta descriptions (Dec 25, 2026, `EBL-T-016g`, part of `EBL-T-016d`)
+## In `dev`, not released: French vs. English Bulldog blog enhancement (Dec 26, 2026)
+
+- **`/blog/french-bulldog-vs-english-bulldog` (`lib/blog/local-posts.ts`, `components/blog/french-bulldog-vs-english-bulldog.tsx`):** updated `seoTitle` (mentions `Weight, Drool, Energy & Quiz`), `seoDescription`, and `updatedAt`; expanded comparison table to 9 concrete rows (weight, lifespan, energy, drooling, snoring/breathing, shedding/wrinkles, alone time, communication, home fit); added "What Owners Who Have Lived With Both Say" (linking to `/locations/huntsville-al`), visible 4-question FAQ, and matching `FAQPage` JSON-LD (`getFaqSchema`). URL, H1, and `<BulldogPersonalityQuiz />` are unchanged.
+- **Checks run:** `check:links`, `lint` (`--max-warnings=0`), `prettier --check`, `typecheck`, `test` (893 passed, 12 skipped), `build` (43/43 pages), visual check on production build at `390x844` and `1440x900` (`overflowX: 0`, 0 React/hydration errors).
+- **Not run (no staging DB / not needed for static blog copy):** Playwright suite, contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
+
+## Live (PR #36): analytics hardening, contact copy, meta descriptions (Dec 25, 2026, `EBL-T-016g`, part of `EBL-T-016d`)
 
 - **Analytics:** both items of `docs/planning/ANALYTICS_BACKLOG.md` are done. The Meta route re-sanitizes `sourceUrl` and forces it onto the site origin; the PII filter matches key fragments and drops unknown nested values. See `systemPatterns.md` before adding an event param.
 - **`/contact`:** the "Priority Waitlist" promise is replaced with "Talk Directly With the Breeder". The response-time lines are unchanged.
