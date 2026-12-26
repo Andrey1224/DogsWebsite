@@ -203,6 +203,20 @@ describe('ArticlePage', () => {
         name: /French Bulldog vs\. English Bulldog: Quick Comparison/i,
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /What Owners Who Have Lived With Both Say/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /Frequently Asked Questions/i,
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/16 to 28 lb/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /North Alabama and the Huntsville area/i }),
+    ).toHaveAttribute('href', '/locations/huntsville-al');
     expect(screen.getByRole('link', { name: /choosing a healthy Bulldog puppy/i })).toHaveAttribute(
       'href',
       '/blog/choose-healthy-bulldog-puppy-health-tests',
@@ -215,6 +229,11 @@ describe('ArticlePage', () => {
       'href',
       '/puppies',
     );
+    const faqScript = document.getElementById('faq-french-bulldog-vs-english-bulldog');
+    expect(faqScript).not.toBeNull();
+    const faqJsonLd = JSON.parse(faqScript?.textContent ?? '{}');
+    expect(faqJsonLd['@type']).toBe('FAQPage');
+    expect(faqJsonLd.mainEntity).toHaveLength(4);
     expect(
       screen.getByRole('img', {
         name: /French Bulldog and English Bulldog lying together on a sofa/i,
@@ -227,8 +246,9 @@ describe('ArticlePage', () => {
       params: Promise.resolve({ slug: 'french-bulldog-vs-english-bulldog' }),
     });
 
-    expect(metadata.title).toBe('French Bulldog vs English Bulldog: Which Is Right?');
-    expect(metadata.description).toMatch(/personality, size, exercise needs/i);
+    expect(metadata.title).toBe('French vs. English Bulldog: Weight, Drool, Energy & Quiz');
+    expect(metadata.description).toMatch(/adult weight, lifespan, drooling/i);
+    expect(metadata.description).toMatch(/quick breed quiz/i);
     expect(new URL(String(metadata.alternates?.canonical)).pathname).toBe(
       '/blog/french-bulldog-vs-english-bulldog',
     );

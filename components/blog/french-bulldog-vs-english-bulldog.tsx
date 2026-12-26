@@ -1,38 +1,102 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MessageCircle, PawPrint, ShieldCheck, Sofa } from 'lucide-react';
+import { JsonLd } from '@/components/json-ld';
+import { getFaqSchema } from '@/lib/seo/structured-data';
 import { BulldogPersonalityQuiz } from './bulldog-personality-quiz';
 
 const comparisonRows = [
   {
-    label: 'Typical style',
-    french: 'Expressive, curious, playful, and eager to join the activity',
-    english: 'Affectionate, steady, easygoing, and happiest close to the family',
+    label: 'Adult weight',
+    french: '16 to 28 lb. Compact enough to lift into the car or carry up stairs.',
+    english: '40 to 55+ lb of solid muscle. Low, wide, and strong on a leash.',
   },
   {
-    label: 'Adult size',
-    french: 'Smaller and easier to carry or fit into compact spaces',
-    english: 'Heavier and more powerful, with a broad, solid build',
+    label: 'Typical lifespan',
+    french: 'About 10 to 12 years with healthy weight and regular vet care.',
+    english: 'About 8 to 10 years with healthy weight and regular vet care.',
   },
   {
-    label: 'Exercise',
-    french: 'Short walks and play sessions, with room for lively bursts',
-    english: 'Short, relaxed walks and gentle play at a comfortable pace',
+    label: 'Energy level',
+    french: 'Playful bursts well into adulthood. Curious, bouncy, and eager to join everything.',
+    english: 'Short bursts of play followed by long, serious naps on the sofa.',
+  },
+  {
+    label: 'Drooling',
+    french: 'Minimal drool for most Frenchies.',
+    english: 'Heavy drool, especially after drinking or around food. Keep a towel handy.',
+  },
+  {
+    label: 'Snoring and breathing',
+    french: 'Flat-faced breed. Snores and needs air conditioning in warm, humid weather.',
+    english: 'Flat-faced breed. Louder snoring and lower tolerance for heat and humidity.',
+  },
+  {
+    label: 'Shedding and wrinkles',
+    french:
+      'Short coat that still sheds year-round. Wipe facial folds and the tail pocket regularly.',
+    english: 'Sheds year-round. Deeper facial wrinkles need regular wiping and drying.',
+  },
+  {
+    label: 'Alone time',
+    french: 'A true velcro dog. Can get anxious if left alone for long workdays.',
+    english: 'More independent. Loyal, yet happy to nap in another room while you work.',
   },
   {
     label: 'Communication',
-    french: 'Famous for expressive faces, vocal reactions, and comic timing',
-    english: 'Often quieter, but communicates volumes through looks and body language',
+    french: 'Bat ears, expressive eyebrows, squeaks, and funny vocal reactions.',
+    english: 'Quieter overall, speaking mostly through stubborn stares and heavy leans.',
   },
   {
     label: 'Home fit',
-    french: 'Often suits families wanting a compact, interactive companion',
-    english: 'Often suits families wanting a calm, substantial companion',
+    french: 'Great for apartments, travel, and families home often who want a lively shadow.',
+    english: 'Great for calm households wanting a gentle, steady sofa companion.',
   },
 ];
+
+const ownerTakeaways = [
+  {
+    title: 'Following you everywhere vs. solo naps',
+    body: 'Frenchies follow you from the couch to the bathroom and hate missing out. If your household is gone nine hours a day, a Frenchie can get lonely fast. English Bulldogs love being close too, yet they are much more content to sleep in the next room while you finish your day.',
+  },
+  {
+    title: 'Hair and water bowls',
+    body: 'Short coats trick first-time buyers into thinking neither breed makes a mess. Both shed moderately all year, and English Bulldogs are famous for dripping water across the kitchen floor after every drink. Keeping a soft towel by the bowl becomes second nature.',
+  },
+  {
+    title: 'Lifting and leash strength',
+    body: 'You can scoop a 22-pound Frenchie onto a vet table or into an SUV with one motion. A 50-pound English Bulldog who decides a walk is over can plant all four feet like an anchor.',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Which drools less: a French Bulldog or an English Bulldog?',
+    answer:
+      'French Bulldogs drool much less. English Bulldogs have heavier jowls and often drip water or drool after drinking, eating, or sniffing dinner.',
+  },
+  {
+    question: 'Do French Bulldogs or English Bulldogs shed?',
+    answer:
+      'Yes. Both breeds shed moderately all year even though their coats are short. Weekly brushing cuts down loose hair on the sofa, and both breeds need their facial wrinkles wiped clean and dry.',
+  },
+  {
+    question: 'Which breed is better for an apartment or smaller home?',
+    answer:
+      'Both do well indoors because neither breed needs long outdoor runs. French Bulldogs are easier in apartments with stairs since they weigh about 16 to 28 pounds, compared to 40 to 55+ pounds for an English Bulldog.',
+  },
+  {
+    question: 'Are French Bulldogs more energetic than English Bulldogs?',
+    answer:
+      'Usually, yes. French Bulldogs keep a playful, bouncy streak well into adulthood, while most English Bulldogs prefer short bursts of play and long naps.',
+  },
+];
+
+const faqSchema = getFaqSchema(faqItems);
 
 export function FrenchBulldogVsEnglishBulldog() {
   return (
     <article className="prose prose-invert max-w-none font-sans text-slate-300">
+      <JsonLd id="faq-french-bulldog-vs-english-bulldog" data={faqSchema} />
       <div className="space-y-6">
         <p className="text-xl font-medium leading-relaxed text-slate-200">
           So, you decided you need a bulldog. Excellent choice. The only real question is which
@@ -182,6 +246,38 @@ export function FrenchBulldogVsEnglishBulldog() {
 
       <section className="mt-14 space-y-6">
         <h2 className="border-b border-slate-800 pb-3 text-2xl font-bold text-white md:text-3xl">
+          What Owners Who Have Lived With Both Say
+        </h2>
+        <p className="leading-relaxed">
+          Talk to families who have owned both breeds, and three everyday differences come up right
+          away:
+        </p>
+        <div className="not-prose space-y-4">
+          {ownerTakeaways.map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-slate-800 bg-[#151c2b]/60 p-5"
+            >
+              <h3 className="mb-2 text-base font-bold text-white">{item.title}</h3>
+              <p className="m-0 text-sm leading-relaxed text-slate-300">{item.body}</p>
+            </div>
+          ))}
+        </div>
+        <p className="leading-relaxed">
+          We raise both breeds indoors near Falkville, Alabama. Because both are flat-faced,
+          families across{' '}
+          <Link
+            href="/locations/huntsville-al"
+            className="font-medium text-white underline transition-colors hover:text-[#ff6b00]"
+          >
+            North Alabama and the Huntsville area
+          </Link>{' '}
+          need steady air conditioning and short potty breaks during humid summer afternoons.
+        </p>
+      </section>
+
+      <section className="mt-14 space-y-6">
+        <h2 className="border-b border-slate-800 pb-3 text-2xl font-bold text-white md:text-3xl">
           The Responsible Part Before You Choose
         </h2>
         <p className="leading-relaxed">
@@ -253,6 +349,23 @@ export function FrenchBulldogVsEnglishBulldog() {
           And if both descriptions sound perfect, your biggest question may eventually be where to
           put the bigger sofa.
         </p>
+      </section>
+
+      <section className="mt-14 space-y-6">
+        <h2 className="border-b border-slate-800 pb-3 text-2xl font-bold text-white md:text-3xl">
+          Frequently Asked Questions
+        </h2>
+        <div className="not-prose space-y-4">
+          {faqItems.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-2xl border border-slate-800 bg-[#151c2b]/60 p-6"
+            >
+              <h3 className="mb-2 text-lg font-bold text-white">{item.question}</h3>
+              <p className="m-0 text-sm leading-relaxed text-slate-300">{item.answer}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className="not-prose my-12 overflow-hidden rounded-3xl border border-[#ff6b00]/25 bg-gradient-to-r from-[#1b2435] to-[#151c2b] p-7 md:p-9">
