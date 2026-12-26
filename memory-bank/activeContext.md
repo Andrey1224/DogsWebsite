@@ -31,9 +31,10 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## In `dev`, not released: French vs. English Bulldog blog enhancement (Dec 26, 2026)
+## Live (PR #37 & PR #38): French vs. English Bulldog blog enhancement + real photo cover (Dec 26, 2026)
 
 - **`/blog/french-bulldog-vs-english-bulldog` (`lib/blog/local-posts.ts`, `components/blog/french-bulldog-vs-english-bulldog.tsx`):** updated `seoTitle` (mentions `Weight, Drool, Energy & Quiz`), `seoDescription`, and `updatedAt`; expanded comparison table to 9 concrete rows (weight, lifespan, energy, drooling, snoring/breathing, shedding/wrinkles, alone time, communication, home fit); added "What Owners Who Have Lived With Both Say" (linking to `/locations/huntsville-al`), visible 4-question FAQ, and matching `FAQPage` JSON-LD (`getFaqSchema`). URL, H1, and `<BulldogPersonalityQuiz />` are unchanged.
+- **Cover image (PR #38):** replaced the 2.4 MB AI-generated PNG cover (`french-bulldog-vs-english-bulldog.png`) with an authentic `1200x800` side-by-side collage of real kennel dogs (`french-bulldog-vs-english-bulldog.jpg` `126 KB` + `.webp` `85 KB` + `.avif` `90 KB`) and updated `imageAlt`.
 - **Checks run:** `check:links`, `lint` (`--max-warnings=0`), `prettier --check`, `typecheck`, `test` (893 passed, 12 skipped), `build` (43/43 pages), visual check on production build at `390x844` and `1440x900` (`overflowX: 0`, 0 React/hydration errors).
 - **Not run (no staging DB / not needed for static blog copy):** Playwright suite, contact DB-persistence E2E, admin mutation E2E, real Stripe/PayPal E2E.
 

@@ -22,9 +22,9 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     categoryLabel: 'Bulldog Breed Guide',
     readTime: '8 min',
     date: 'October 4, 2026',
-    image: '/images/blog/french-bulldog-vs-english-bulldog.png',
+    image: '/images/blog/french-bulldog-vs-english-bulldog.jpg',
     imageAlt:
-      'French Bulldog and English Bulldog lying together on a sofa for a breed comparison guide.',
+      'Side-by-side comparison of a Fluffy French Bulldog and an English Bulldog from Exotic Bulldog Legacy.',
     featured: false,
     seoTitle: 'French vs. English Bulldog: Weight, Drool, Energy & Quiz',
     seoDescription:
