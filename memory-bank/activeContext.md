@@ -31,14 +31,14 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## Local in `dev`, not pushed: raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
+## Released in PR #39: raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/dry-food-vs-raw-diet-bulldogs`** has a new "How to Handle Raw Food Safely" section (CDC, FDA). The rest is the owner's text and stays as is.
 - **`/blog/high-carb-commercial-dog-food-risks`** is also the owner's text. A rewrite in `b02d714` was undone on Andrii's word, so don't rewrite it again.
 - **`components/blog/article-parts.tsx`** holds the shared section and link components for the scam and color guides.
-- **At release:** set the raw feeding article's `updatedAt` to the release day.
+- **Dates:** the articles are dated Dec 29, 2026, the release day.
 
-## Local in `dev`, not pushed: French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
+## Released in PR #39: French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/french-bulldog-colors-genetics-buyers-guide`**, linked from the health test guide. It's last in `LOCAL_POSTS` for the same reason as the scam guide.
 - **Sources read on Dec 29, 2026:** FBDCA standard, AKC (two pages), Animal Genetics (merle, dilute, cocoa, long hair), Merck, the cocoa study, and the abstract of the merle deafness study. UC Davis blocks automated reading, so it isn't cited.
@@ -46,7 +46,7 @@
 - **Checks:** types, lint, links, 914 unit tests, build, and 39 safe Playwright tests passed. Form submission, live Stripe, and admin mutations weren't run.
 - **At release:** set `date` and `publishedAt` to the release day.
 
-## Local in `dev`, not pushed: typical prices (Dec 29, 2026)
+## Released in PR #39: typical prices (Dec 29, 2026)
 
 - `lib/config/prices.ts` is the only source for the ranges on `/puppies#prices` and `/faq`. The Full AKC range already includes the $700 breeding rights fee, so don't add it again.
 - **`/locations/cullman-al`** now covers visits, prices, and the waitlist. The URL, title, and H1 are unchanged.
