@@ -68,11 +68,16 @@ const sections = [
     iconColor: 'text-green-400',
     content: (
       <>
-        Every puppy receives a comprehensive vet exam, age-appropriate vaccinations, and a
-        microchip. We guarantee against life-threatening congenital conditions for{' '}
-        <span className="font-bold text-white">12 months</span> and require notification within 48
-        hours of detection. Health records are provided when applicable to your puppy; ask us for
-        available parent health-testing documentation. Learn more in our{' '}
+        Every puppy receives a comprehensive vet exam, age-appropriate vaccinations, and a microchip
+        before going home. Our contract covers life-threatening congenital and hereditary defects
+        for{' '}
+        <span className="font-bold text-white">one year from your puppy&apos;s date of birth</span>.
+        For the guarantee to apply, a licensed veterinarian must examine your puppy within 48 hours
+        after you receive them. To make a claim, send us a written statement from your veterinarian.
+        If a covered defect causes your puppy&apos;s death within that year, we provide a
+        replacement puppy from the next available litter. We&apos;ll need the full veterinary
+        records, including a necropsy report. Ask us for the parents&apos; health-testing records,
+        and learn what the tests mean in our{' '}
         <Link
           href="/blog/choose-healthy-bulldog-puppy-health-tests"
           className="text-orange-400 hover:underline"
@@ -90,10 +95,13 @@ const sections = [
     iconColor: 'text-blue-400',
     content: (
       <>
-        Pickup takes place in Falkville, AL by appointment.{' '}
-        <span className="font-bold text-white">Flight nanny transport</span> is available across the
-        Southeast; travel fees are quoted at cost and must be paid prior to departure. A signed
-        contract is required before pickup or delivery is scheduled.
+        Pickup takes place in Falkville, AL by appointment. We also{' '}
+        <span className="font-bold text-white">deliver puppies ourselves</span>, driving up to about
+        eight hours from Falkville. Meeting you halfway is usually free. Delivery to your door has a
+        fee we agree on in advance. If you live farther away, the breeder can fly with your puppy to
+        an airport we agree on, and you arrange the breeder&apos;s travel. You can also fly to the
+        airport nearest us, and we&apos;ll bring your puppy to you there. A signed contract is
+        required before pickup or delivery is scheduled.
       </>
     ),
   },
@@ -104,10 +112,9 @@ const sections = [
     iconColor: 'text-purple-400',
     content: (
       <>
-        Once reserved, refunds are not provided unless a licensed veterinarian documents a health
-        concern prior to pickup. In that case, we offer a{' '}
-        <span className="font-bold text-white">replacement puppy</span> from the next available
-        litter or a full deposit return, at our discretion in discussion with you.
+        Deposits are non-refundable. If a licensed veterinarian documents a health concern before
+        pickup, contact us right away. Your{' '}
+        <span className="font-bold text-white">signed contract</span> sets out what happens next.
       </>
     ),
   },
@@ -118,9 +125,10 @@ const sections = [
     iconColor: 'text-yellow-400',
     content: (
       <>
-        Adoption contracts, medical records, and AKC paperwork (when applicable to your puppy) are
-        compiled in a <span className="font-bold text-white">secure client portal</span> before
-        go-home day. Co-ownership requests are reviewed on a case-by-case basis.
+        Your puppy goes home with a signed contract, veterinary records, and{' '}
+        <span className="font-bold text-white">AKC registration</span>. Pet homes receive Limited
+        registration. Homes with breeding rights receive Full registration. Co-ownership requests
+        are reviewed on a case-by-case basis.
       </>
     ),
   },

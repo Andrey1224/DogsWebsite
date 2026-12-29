@@ -43,7 +43,7 @@ const puppiesFaqs = [
   {
     question: 'What pickup or delivery options are available?',
     answer:
-      'Pickup takes place by appointment near Falkville, Alabama. Delivery options, including flight-nanny transport, may also be available depending on your location and timing — contact us for details, or see our Terms page for the full delivery policy.',
+      'Pickup takes place by appointment near Falkville, Alabama. We also deliver puppies ourselves, by car or by flying with your puppy. Contact us to plan it, or see our Terms page for the full delivery policy.',
   },
 ];
 

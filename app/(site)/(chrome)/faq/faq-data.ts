@@ -32,7 +32,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'How do I know the site is legitimate?',
         answer:
-          "We value transparency. All payments are processed by Stripe—we never ask for direct wire transfers to unknown accounts. You'll receive automated confirmations, a legal contract, and ongoing video communication from our team for full peace of mind.",
+          "Meet us and your puppy on a video call or in person before you pay anything. You'll get a written contract to sign first, and we only take a deposit after that. Card deposits go through Stripe. Once you reserve, we send regular videos and updates until your puppy goes home.",
       },
       {
         question: 'What is the price range for your puppies?',
@@ -59,7 +59,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'What are the pickup and delivery options?',
         answer:
-          "You have options! You can pick up in person in Falkville, AL by appointment. Alternatively, we partner with trusted ground transport and 'flight nannies' who fly with the puppy in-cabin to your nearest airport. Travel fees are quoted at cost.",
+          "You can pick up in person in Falkville, AL by appointment. We also drive puppies to families ourselves, up to about eight hours away. If you live farther, the breeder can fly with your puppy to an airport we agree on, or you can fly to the airport nearest us and we'll meet you there.",
       },
       {
         question: 'Can we visit before reserving?',
@@ -69,12 +69,12 @@ export const faqData: FaqCategory[] = [
       {
         question: 'Do you offer delivery, and how much does it cost?',
         answer:
-          'Yes. We offer local pickup in the Falkville, Alabama area and delivery options such as flight nanny transport. Delivery pricing depends on destination, timing, and carrier availability—contact us for a quote.',
+          "Yes, we deliver puppies ourselves. Meeting you halfway is usually free. Delivery to your door has a fee that depends on the distance, and we agree on it with you in advance. If the breeder flies with your puppy, you arrange the breeder's travel.",
       },
       {
-        question: 'How long does flight nanny delivery take?',
+        question: 'How long does delivery take?',
         answer:
-          "Timing depends on flight schedules and destination. We'll confirm the estimated delivery timeline once travel arrangements are selected and booked.",
+          "We make most deliveries by car, within about eight hours of Falkville. Flights depend on the route and schedule. We'll set the day and meeting place with you before the trip.",
       },
       {
         question: 'What age are puppies when they go home?',
@@ -91,7 +91,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'What documents come with the puppy?',
         answer:
-          'Every puppy goes home with vet health and vaccination records, a deworming record, microchip registration details, and our custom starter guide for nutrition and training.',
+          'Every puppy goes home with veterinary and vaccination records, a deworming record, microchip details, AKC registration, and a signed contract. We also send you home with our starter guide for nutrition and training.',
       },
       {
         question: 'What vaccinations does the puppy receive before going home?',
@@ -101,21 +101,21 @@ export const faqData: FaqCategory[] = [
       {
         question: 'Do you do genetic testing on the parents?',
         answer:
-          "Our breeding program prioritizes health and quality. Some parents may have health and/or genetic screening depending on the pairing. If you want details for a specific litter, we can share what's available for that pairing.",
+          "Yes. Our parent dogs have genetic tests, mostly through Animal Genetics, and regular vet exams. Ask us for the results for your puppy's parents, and we'll show you which conditions were tested.",
         link: {
           text: 'Learn what Bulldog health testing means \u2192',
           href: '/blog/choose-healthy-bulldog-puppy-health-tests',
         },
       },
       {
-        question: 'What does the 12-month health guarantee cover?',
+        question: 'What does the health guarantee cover?',
         answer:
-          'We provide a 12-month health guarantee as outlined in our written policy/contract. Coverage and requirements (such as veterinary exam timing) are defined in the agreement.',
+          "Our contract covers life-threatening congenital and hereditary defects for one year from your puppy's date of birth. For the guarantee to apply, a licensed veterinarian must examine your puppy within 48 hours after you receive them. If a covered defect causes your puppy's death within that year, we provide a replacement puppy from the next available litter.",
       },
       {
         question: 'What is NOT covered by the health guarantee?',
         answer:
-          'Exclusions and limitations are listed in the written policy/contract. In general, coverage is subject to proper care, timely veterinary follow-ups, and the terms stated in the agreement.',
+          'The guarantee is limited to life-threatening congenital and hereditary defects. It is void if your puppy does not see a licensed veterinarian within 48 hours after you receive them. Claims need a written statement from your veterinarian. Read the full terms in your contract before you sign.',
       },
     ],
   },
@@ -149,12 +149,12 @@ export const faqData: FaqCategory[] = [
       {
         question: 'Are all puppies AKC registered?',
         answer:
-          "AKC paperwork and registration details (if applicable) are explained during the purchase process and included in your client documents. Please contact us about the specific puppy you're interested in.",
+          'Yes, all of our puppies are AKC registered. Pet homes receive Limited registration, and homes with breeding rights receive Full registration.',
       },
       {
         question: 'Is registration included in the price?',
         answer:
-          'This depends on the puppy and the agreement terms. We will confirm what is included before reservation.',
+          'Yes. Limited AKC registration comes with every pet-home puppy. Breeding rights with Full registration cost extra.',
       },
       {
         question: 'Do you offer breeding rights?',

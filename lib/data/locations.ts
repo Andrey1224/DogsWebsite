@@ -38,7 +38,7 @@ export const locations: Location[] = [
     state: 'AL',
     metaTitle: 'French & English Bulldog Puppies Near Birmingham, AL',
     metaDescription:
-      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup, ground transport, or approved delivery.',
+      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup or delivery by the breeder.',
     heroTitle: 'French & English Bulldog Puppies Near Birmingham, Alabama',
     heroText:
       'Looking for a French or English Bulldog puppy near Birmingham? Exotic Bulldog Legacy is based near Falkville, Alabama, roughly an hour from much of the Birmingham metro depending on your starting point and traffic. Browse current puppy profiles, pricing, temperament notes, and available health information, then contact us to arrange pickup by appointment or discuss delivery options.',
@@ -53,14 +53,14 @@ export const locations: Location[] = [
           'Our pickup area is near Falkville, approximately an hour from much of the Birmingham metro depending on the starting point, route, and traffic. Contact us to arrange an appointment before traveling. The private pickup address is shared according to our reservation and safety process.',
       },
       {
-        type: 'Ground Transport',
+        type: 'Delivery by Car',
         description:
-          'Ground transport or an agreed meet-up may be available for Birmingham-area families depending on timing, distance, and puppy readiness. Confirm the arrangement and cost before placing a deposit.',
+          'We can drive your puppy to the Birmingham area ourselves. Meeting halfway is usually free, and delivery to your door has a fee we agree on in advance. Settle the plan with us before placing a deposit.',
       },
       {
-        type: 'Flight Nanny Delivery',
+        type: 'Delivery by Air',
         description:
-          'Professional in-cabin flight nanny delivery may be arranged when available. Birmingham-Shuttlesworth International Airport or another agreed airport can be discussed before scheduling. Puppies do not travel in cargo, and delivery cost and timing must be confirmed in advance.',
+          'Buying from outside Alabama? The breeder can fly with your puppy to an airport we agree on, and you arrange the breeder’s travel. You can also fly in and meet us at an airport near Falkville.',
       },
     ],
     faq: [
@@ -77,7 +77,7 @@ export const locations: Location[] = [
       {
         question: 'Can a puppy be delivered to Birmingham?',
         answer:
-          'Pickup near Falkville is available by appointment. Depending on timing, distance, and puppy readiness, we may also arrange ground transport, an agreed meet-up, or professional in-cabin flight nanny delivery. Confirm availability, timing, and cost before placing a deposit.',
+          'Pickup near Falkville is available by appointment. We can also meet you halfway, usually for free, or drive your puppy to your door for a fee we agree on in advance. Settle the plan with us before placing a deposit.',
       },
       {
         question: 'What deposit is required to reserve a puppy?',
@@ -105,7 +105,7 @@ export const locations: Location[] = [
       ],
     },
     localContext: [
-      'Birmingham families can plan an appointment near Falkville or ask about ground and flight-nanny delivery. Availability, transport timing, and the puppy’s go-home date should be confirmed before making travel plans.',
+      'Birmingham families can plan an appointment near Falkville or ask us to deliver. Availability, delivery timing, and the puppy’s go-home date should be confirmed before making travel plans.',
       'For a comfortable ride home, bring a secured travel crate or restraint, water, cooling supplies during warm weather, and the veterinarian contact you plan to use after pickup.',
     ],
     nearbyAreas: ['Hoover', 'Homewood', 'Vestavia Hills', 'Mountain Brook', 'Pelham', 'Trussville'],
@@ -128,9 +128,9 @@ export const locations: Location[] = [
           'Our kennel is near Falkville, AL, about 40 miles from Huntsville. Contact us to arrange an appointment before traveling to Falkville.',
       },
       {
-        type: 'Flight Nanny Delivery',
+        type: 'Delivery by the Breeder',
         description:
-          'A professional flight nanny can fly in-cabin with your puppy to your nearest airport — never cargo. Ground transport meet-ups are also available. Delivery fees are quoted at cost, and a signed contract is required before pickup or delivery is scheduled.',
+          'We drive puppies to families ourselves. Meeting halfway is usually free, and delivery to your door has a fee we agree on in advance. You sign a contract before we schedule pickup or delivery.',
       },
     ],
     faq: [
@@ -142,7 +142,7 @@ export const locations: Location[] = [
       {
         question: 'Can I arrange delivery instead of driving to Falkville?',
         answer:
-          'Yes. In addition to pickup by appointment, we offer ground transport and flight nanny delivery — your puppy travels in-cabin, never in cargo. Delivery fees are quoted at cost, and a signed contract is required before pickup or delivery is scheduled.',
+          'Yes. We can meet you halfway, usually for free, or drive your puppy to your door for a fee we agree on in advance. You sign a contract before we schedule pickup or delivery.',
       },
       {
         question: 'What is currently available for Huntsville families?',
@@ -152,7 +152,7 @@ export const locations: Location[] = [
       {
         question: 'What health information comes with a Huntsville puppy?',
         answer:
-          'Ask us for available parent health-testing documentation. Puppies receive age-appropriate vaccinations, deworming, a full veterinary exam, and a health certificate before going home. Guarantee terms are outlined in the signed contract.',
+          'Ask us for available parent health-testing documentation. Puppies receive age-appropriate vaccinations, deworming, a microchip, and a full veterinary exam before going home. Guarantee terms are outlined in the signed contract.',
       },
     ],
     localContext: [
@@ -191,14 +191,14 @@ export const locations: Location[] = [
           'Cullman families are close enough for a straightforward pickup near Falkville. We confirm the appointment and share the private pickup details after a puppy is reserved.',
       },
       {
-        type: 'Ground Meetup Coordination',
+        type: 'Meetup or Home Delivery',
         description:
-          'When timing and puppy readiness allow, we can discuss a mutually convenient ground meetup. Contact us before reserving if a meetup is important to your plans.',
+          'If the drive to Falkville does not work for you, we can meet you partway or bring your puppy to your door for a fee we agree on in advance. Tell us before you reserve.',
       },
       {
-        type: 'Nationwide Delivery',
+        type: 'Longer Distances',
         description:
-          'If the puppy is going to a family member outside North Alabama, ask about professional ground transport or in-cabin flight nanny delivery.',
+          'Is the puppy going to family outside North Alabama? We drive up to about eight hours from Falkville. For longer trips, the breeder can fly with your puppy to an airport we agree on, and you arrange the breeder’s travel.',
       },
     ],
     faq: [
@@ -215,7 +215,7 @@ export const locations: Location[] = [
       {
         question: 'What comes with a puppy picked up near Cullman?',
         answer:
-          'Each puppy goes home with age-appropriate vaccination and deworming records, a veterinary health certificate, and microchipping. The puppy profile and policies explain the available records and guarantee terms in more detail.',
+          'Each puppy goes home with a full veterinary exam, vaccination and deworming records, a microchip, and AKC registration. The puppy profile and policies explain the available records and guarantee terms in more detail.',
       },
       {
         question: 'How do I reserve a Bulldog puppy near Cullman?',
@@ -247,14 +247,14 @@ export const locations: Location[] = [
           'Falkville is roughly 20 miles south of Decatur. Once a puppy is reserved, we coordinate a private pickup window that works for the puppy’s go-home schedule.',
       },
       {
-        type: 'Ground Meetup Coordination',
+        type: 'Meetup or Home Delivery',
         description:
-          'A ground meetup may be possible depending on timing, distance, and puppy readiness. Ask before placing a deposit if you cannot travel to the pickup area.',
+          'If you cannot travel to Falkville, we can meet you partway, usually for free, or drive your puppy to your door for a fee we agree on in advance. Ask us before placing a deposit.',
       },
       {
-        type: 'Flight Nanny Delivery',
+        type: 'Delivery by Air',
         description:
-          'For families connecting through Huntsville International Airport or traveling from farther away, professional in-cabin flight nanny delivery may be available.',
+          'Coming from farther away? You can fly to the airport nearest us, and we will meet you there with your puppy. The breeder can also fly with your puppy to an airport we agree on, and you arrange the breeder’s travel.',
       },
     ],
     faq: [
@@ -276,7 +276,7 @@ export const locations: Location[] = [
       {
         question: 'What health protection is included for Decatur buyers?',
         answer:
-          'The same health standards apply to every buyer: age-appropriate vaccinations and deworming, a veterinary health certificate, and microchipping. Review the written policies for guarantee terms before reserving.',
+          'The same health standards apply to every buyer: a full veterinary exam, age-appropriate vaccinations and deworming, and a microchip. Review the written policies for guarantee terms before reserving.',
       },
     ],
     localContext: [

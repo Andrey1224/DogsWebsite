@@ -58,8 +58,7 @@ export default function PoliciesHubPage() {
             </h2>
             <p className="mb-6 flex-1 text-sm leading-relaxed text-slate-400">
               What information we collect from inquiries and reservations, which services (Meta,
-              Google, Stripe, PayPal, and more) may process it, and how to request access or
-              deletion.
+              Google, Stripe, and more) may process it, and how to request access or deletion.
             </p>
             <span className="flex items-center gap-1 text-sm font-semibold text-orange-400">
               Read Privacy Policy <ArrowRight size={16} />

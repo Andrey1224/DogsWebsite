@@ -82,7 +82,7 @@ describe('Contact Page', () => {
   it('renders business hours in hero', async () => {
     await renderContactPage();
 
-    expect(screen.getByText(/9am – 7pm CT \(Mon-Sat\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/10 AM – 9 PM CT, every day/i)).toBeInTheDocument();
   });
 
   it('renders breadcrumbs with correct links (sr-only)', async () => {
@@ -134,7 +134,7 @@ describe('Contact Page', () => {
 
     // Check for all contact cards. Telegram is intentionally omitted (see
     // lib/config/contact.ts TELEGRAM_CONFIRMED) until a confirmed @handle is available.
-    expect(screen.getByText(/Business phone/i)).toBeInTheDocument();
+    expect(screen.getByText(/Call or text/i)).toBeInTheDocument();
     expect(screen.getAllByText(/WhatsApp/i).length).toBeGreaterThan(0);
     expect(screen.queryAllByText(/Telegram/i).length).toBe(0);
     expect(screen.getAllByText(/Email/i).length).toBeGreaterThan(0);

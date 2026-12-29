@@ -26,7 +26,7 @@ describe('Locations Page', () => {
       }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/honest drive-time estimates, local logistics, delivery options/i),
+      screen.getByText(/pages for drive times, delivery options, and local FAQs/i),
     ).toBeInTheDocument();
   });
 
@@ -62,9 +62,7 @@ describe('Locations Page', () => {
     expect(
       screen.getByText(/Pickup is arranged by appointment near Falkville, Alabama/i),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/ground transportation, airport coordination, or flight nanny delivery/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/We deliver puppies ourselves/i)).toBeInTheDocument();
   });
 
   it.each([

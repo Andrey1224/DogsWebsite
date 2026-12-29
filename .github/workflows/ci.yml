@@ -40,9 +40,8 @@ jobs:
       ADMIN_PASSWORD: supersecure
       ADMIN_SESSION_SECRET: ci-admin-session-secret
       # Contact Information (required for env validation)
-      NEXT_PUBLIC_CONTACT_PHONE: ${{ secrets.NEXT_PUBLIC_CONTACT_PHONE }}
+      NEXT_PUBLIC_CONTACT_PHONE: '+17727779757'
       NEXT_PUBLIC_CONTACT_EMAIL: ${{ secrets.NEXT_PUBLIC_CONTACT_EMAIL }}
-      NEXT_PUBLIC_WHATSAPP: ${{ secrets.NEXT_PUBLIC_WHATSAPP }}
       NEXT_PUBLIC_TELEGRAM_USERNAME: ${{ secrets.NEXT_PUBLIC_TELEGRAM_USERNAME }}
       # Email Notifications (Resend)
       RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}

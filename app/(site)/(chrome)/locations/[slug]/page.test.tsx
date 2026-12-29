@@ -373,7 +373,7 @@ describe('Birmingham location page (Batch 2B)', () => {
 
     expect(metadata.title).toBe('French & English Bulldog Puppies Near Birmingham, AL');
     expect(metadata.description).toBe(
-      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup, ground transport, or approved delivery.',
+      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup or delivery by the breeder.',
     );
     expect(new URL(String(metadata.alternates?.canonical)).pathname).toBe(
       '/locations/birmingham-al',
@@ -424,8 +424,9 @@ describe('Birmingham location page (Batch 2B)', () => {
 
     expect(container).not.toHaveTextContent(/we ship nationwide/i);
     expect(container).not.toHaveTextContent(/directly to birmingham-shuttlesworth/i);
-    expect(container).toHaveTextContent(/may be arranged/i);
-    expect(container).toHaveTextContent(/can be discussed/i);
+    expect(container).not.toHaveTextContent(/nanny/i);
+    expect(container).toHaveTextContent(/drive your puppy to the Birmingham area ourselves/i);
+    expect(container).toHaveTextContent(/to an airport we agree on/i);
   });
 
   it('shows the required "Available Bulldog Puppies for Birmingham Families" section heading and copy', async () => {

@@ -66,14 +66,14 @@ describe('Terms of Service Page', () => {
     ).toBeInTheDocument();
   });
 
-  it('carries over the existing health guarantee clause unchanged', () => {
+  it('states the guarantee the way the contract does', () => {
     renderTermsPage();
 
     expect(screen.getByText(/Every puppy receives a comprehensive vet exam/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/We guarantee against life-threatening congenital conditions for/i),
+      screen.getByText(/life-threatening congenital and hereditary defects/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/12 months/i)).toBeInTheDocument();
+    expect(screen.getByText(/one year from your puppy's date of birth/i)).toBeInTheDocument();
   });
 
   it('renders a real #delivery anchor on the Delivery & Pickup section', () => {
@@ -81,7 +81,8 @@ describe('Terms of Service Page', () => {
 
     const deliverySection = container.querySelector('#delivery');
     expect(deliverySection).toBeInTheDocument();
-    expect(deliverySection).toHaveTextContent(/Flight nanny transport/i);
+    expect(deliverySection).toHaveTextContent(/deliver puppies ourselves/i);
+    expect(deliverySection).not.toHaveTextContent(/nanny/i);
   });
 
   it('has only one element with id="delivery"', () => {
@@ -94,20 +95,15 @@ describe('Terms of Service Page', () => {
     renderTermsPage();
 
     expect(
-      screen.getByText(
-        /Once reserved, refunds are not provided unless a licensed veterinarian documents a health concern/i,
-      ),
+      screen.getByText(/If a licensed veterinarian documents a health concern before pickup/i),
     ).toBeInTheDocument();
-    expect(screen.getByText(/replacement puppy/i)).toBeInTheDocument();
   });
 
   it('renders documents and contracts content correctly', () => {
     renderTermsPage();
 
-    expect(
-      screen.getByText(/Adoption contracts, medical records, and AKC paperwork/i),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText(/when applicable to your puppy/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Pet homes receive Limited registration/i)).toBeInTheDocument();
+    expect(screen.queryByText(/client portal/i)).not.toBeInTheDocument();
   });
 
   it('links to the Privacy Policy page', () => {
