@@ -296,9 +296,12 @@ function LogisticsSection() {
               <div>
                 <h3 className="text-lg font-semibold text-white">Pickup or delivery</h3>
                 <p className="text-sm text-slate-400">
-                  Meet us by appointment near Falkville, just outside Cullman, Alabama, or ask us to
-                  deliver. We drive or fly with your puppy ourselves and agree on any cost with you
-                  in advance.
+                  Meet us by appointment near Falkville, just outside{' '}
+                  <Link href="/locations/cullman-al" className="text-orange-400! hover:underline">
+                    Cullman, Alabama
+                  </Link>
+                  , or ask us to deliver. We drive or fly with your puppy ourselves and agree on any
+                  cost with you in advance.
                 </p>
               </div>
             </div>

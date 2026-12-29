@@ -294,10 +294,16 @@ export default async function PuppiesPage({
             Pickup &amp; Delivery Options for Alabama Buyers
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
-            Found a puppy you love? Families from Birmingham, Huntsville, and surrounding Alabama
-            communities can review pickup and delivery options before reaching out.
+            Found a puppy you love? Families from Cullman, Huntsville, Birmingham, and nearby
+            Alabama communities can review pickup and delivery options before reaching out.
           </p>
           <div className="mt-6 flex flex-col gap-3 text-sm font-medium sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <Link
+              href="/locations/cullman-al"
+              className="text-orange-400 transition-colors hover:text-orange-300"
+            >
+              Cullman pickup details
+            </Link>
             <Link
               href="/locations/birmingham-al"
               className="text-orange-400 transition-colors hover:text-orange-300"

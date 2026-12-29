@@ -1,3 +1,5 @@
+import { formatPriceRange, PRICE_RANGES } from '@/lib/config/prices';
+
 export type DeliveryOption = { type: string; description: string };
 export type Testimonial = { name: string; city: string; text: string };
 export type FaqItem = { question: string; answer: string };
@@ -182,8 +184,11 @@ export const locations: Location[] = [
       'Browse French and English Bulldog puppies near Cullman, Alabama. Exotic Bulldog Legacy is based near Falkville with pickup by appointment, health records, and vet-checked puppies.',
     heroTitle: 'French & English Bulldog Puppies Near Cullman, Alabama',
     heroText:
-      'Exotic Bulldog Legacy is based near Falkville, roughly 20 minutes north of Cullman. Local families can browse current puppy profiles online, review health and deposit policies, and arrange pickup by appointment after choosing the right French or English Bulldog for their home.',
+      'Exotic Bulldog Legacy raises French and English Bulldogs at home near Falkville, about 20 minutes north of Cullman. Browse our current puppies online, then meet them on a video call or visit us by appointment before you decide.',
     driveTimeMinutes: 20,
+    availableHeading: 'Available Bulldog Puppies for Cullman Families',
+    availableIntro:
+      'Open a profile for photos, the price, temperament notes, and available health information.',
     deliveryOptions: [
       {
         type: 'Local Pickup by Appointment',
@@ -208,9 +213,18 @@ export const locations: Location[] = [
           'We are based near Falkville, approximately 16 miles or about 20 minutes north of Cullman in normal driving conditions. Travel time varies by your starting point, traffic, and weather. We will send you the full address when you schedule a visit.',
       },
       {
-        question: 'Do you have a public storefront in Cullman?',
+        question: 'Can I meet a puppy before I pay a deposit?',
         answer:
-          'No. We are a breeder operating by appointment near Falkville, not a walk-in pet store or public Cullman storefront. Contact us first to confirm puppy availability and the appropriate next step.',
+          'Yes. Contact us to set a time for a visit or a video call. We are a family home, not a pet store, so please don’t stop by without an appointment. You pay a deposit only after you choose a puppy and sign a contract.',
+      },
+      {
+        question: 'How much do your Bulldog puppies cost?',
+        answer: `For a pet home, French Bulldogs are typically ${formatPriceRange(PRICE_RANGES.french.pet, ' to ')}, Fluffy French Bulldogs are ${formatPriceRange(PRICE_RANGES.fluffyFrench.pet, ' to ')}, and English Bulldogs are ${formatPriceRange(PRICE_RANGES.english.pet, ' to ')}. Breeding rights cost more. Individual puppy prices may vary.`,
+      },
+      {
+        question: 'What if you don’t have the right puppy now?',
+        answer:
+          'Join our free waitlist for French or English Bulldogs, and we’ll contact you when we have news about a litter. The waitlist doesn’t reserve a puppy.',
       },
       {
         question: 'What comes with a puppy picked up near Cullman?',
@@ -223,6 +237,19 @@ export const locations: Location[] = [
           'Start with the current puppy profiles, contact us with questions, and review the health and deposit policies. A $300 non-refundable deposit reserves an available puppy and is applied to the final purchase price.',
       },
     ],
+    familyNote: {
+      heading: 'Before You Choose a Puppy',
+      text: 'Compare prices, learn how to check a breeder, and read what other families say about us. If you don’t see the right puppy today, join the waitlist.',
+      links: [
+        { label: 'See typical prices', href: '/puppies#prices' },
+        { label: 'Join the waitlist', href: '/waitlist' },
+        {
+          label: 'Learn how to avoid a puppy scam',
+          href: '/blog/how-to-avoid-bulldog-puppy-scams-alabama',
+        },
+        { label: 'Read family reviews', href: '/reviews' },
+      ],
+    },
     localContext: [
       'Cullman County is centrally positioned along Interstate 65 between Huntsville and Birmingham, while our pickup area near Falkville is a short drive north of Cullman. That makes an appointment practical for many North Alabama families without claiming a separate Cullman storefront.',
       'Before leaving home, confirm the puppy’s status and pickup time. Bring a secured crate or canine restraint, water, cleanup supplies, and a plan for a veterinary visit after the puppy settles in.',

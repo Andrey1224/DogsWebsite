@@ -34,6 +34,7 @@
 ## Local in `dev`, not pushed: typical prices (Dec 29, 2026)
 
 - `lib/config/prices.ts` is the only source for the ranges on `/puppies#prices` and `/faq`. The Full AKC range already includes the $700 breeding rights fee, so don't add it again.
+- **`/locations/cullman-al`** now covers visits, prices, and the waitlist. The URL, title, and H1 are unchanged.
 - **Not in PR #39.** Pushing `dev` adds it to that PR.
 - No `Offer` markup: these are ranges, not a price for a specific puppy.
 
