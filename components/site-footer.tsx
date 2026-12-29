@@ -229,7 +229,7 @@ export function SiteFooter() {
                   </Link>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Street address shared after deposit for safety. Pickup in {cityState}.
+                  We share our street address when you schedule a visit. Pickup in {cityState}.
                 </p>
                 <p className="mt-2 text-[11px] text-slate-400">
                   <span className="font-semibold text-slate-300">Delivery available:</span>{' '}

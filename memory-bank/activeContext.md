@@ -34,6 +34,7 @@
 ## Local in `dev`, not deployed: puppy scam guide (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/how-to-avoid-bulldog-puppy-scams-alabama`**, linked from `/puppies` and `/faq`. Claims were checked against BBB, FTC, Alaska Cargo, and Delta on Dec 29, 2026; recheck airline rules before reusing them.
+- **Address wording:** the footer and `/locations/huntsville-al` now say the street address is shared when a visit is scheduled, not after a deposit (owner rule, Dec 29, 2026).
 - **Order matters:** it's last in `LOCAL_POSTS`, so related links on the French vs English guide (observation window until Jan 23) don't change. A unit test covers this.
 - **At release:** set `date` and `publishedAt` in `lib/blog/local-posts.ts` to the release day.
 

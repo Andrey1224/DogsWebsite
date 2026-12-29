@@ -7,7 +7,7 @@
 ## Context
 
 The kennel is a private family home operating as a Service Area Business (SAB). Its street address
-is hidden in Google Business Profile and is shared with families only after a deposit.
+is hidden in Google Business Profile and is shared with families only when they schedule a visit (owner rule, Dec 29, 2026).
 
 The original decision hid the address visually but still published it in JSON-LD, and the footer map
 and directions link used exact home coordinates. All of that is readable in the page source.

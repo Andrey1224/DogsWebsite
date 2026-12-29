@@ -137,7 +137,7 @@ export const locations: Location[] = [
       {
         question: 'How far is the kennel from Huntsville?',
         answer:
-          'Our kennel is near Falkville, AL, about 40 miles from Huntsville and 30 miles from Madison. Plan on roughly 45 minutes from Huntsville, depending on traffic and where you start. We share the full address after a deposit is placed. Most Huntsville families make a relaxed day trip of the visit.',
+          'Our kennel is near Falkville, AL, about 40 miles from Huntsville and 30 miles from Madison. Plan on roughly 45 minutes from Huntsville, depending on traffic and where you start. After we talk and set a time for your visit, we will send you the full address. Most Huntsville families make a relaxed day trip of the visit.',
       },
       {
         question: 'Can I arrange delivery instead of driving to Falkville?',
