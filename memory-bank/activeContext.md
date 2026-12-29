@@ -31,14 +31,12 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## Local in `dev`, not pushed: carb article corrected (Dec 29, 2026, `EBL-T-012`)
+## Local in `dev`, not pushed: raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
 
-- **`/blog/high-carb-commercial-dog-food-risks`** rewritten, URL unchanged. The live version cites a 2011 study of cats as dog research and gives the wrong title and journal for Bosch 2015. New sources: Merck, FDA, VCA, and two 2013 dog studies.
-- The cover is now a kennel photo, because the old AI image showed kibble making a dog sick.
-- **`components/blog/article-parts.tsx`** holds the shared section and link components for the three new-style articles.
-- **`dry-food-vs-raw-diet-bulldogs` is unchanged** and still makes stronger claims. Its tone is the owner's decision.
-- **Checks:** types, lint, links, unit tests, build, and 39 safe Playwright tests passed. Form submission, live Stripe, and admin mutations weren't run.
-- **At release:** set `updatedAt` to the release day.
+- **`/blog/dry-food-vs-raw-diet-bulldogs`** has a new "How to Handle Raw Food Safely" section (CDC, FDA). The rest is the owner's text and stays as is.
+- **`/blog/high-carb-commercial-dog-food-risks`** is also the owner's text. A rewrite in `b02d714` was undone on Andrii's word, so don't rewrite it again.
+- **`components/blog/article-parts.tsx`** holds the shared section and link components for the scam and color guides.
+- **At release:** set the raw feeding article's `updatedAt` to the release day.
 
 ## Local in `dev`, not pushed: French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
 

@@ -1,232 +1,242 @@
-import { ExternalLink, InternalLink, Section, SubHeading } from '@/components/blog/article-parts';
-import { JsonLd } from '@/components/json-ld';
-import { getFaqSchema } from '@/lib/seo/structured-data';
-
-const labelExample = [
-  { nutrient: 'Protein', dry: '26%', canned: '9%' },
-  { nutrient: 'Fat', dry: '14%', canned: '6%' },
-  { nutrient: 'Fiber', dry: '4%', canned: '1%' },
-  { nutrient: 'Moisture', dry: '10%', canned: '78%' },
-  { nutrient: 'Ash (minerals)', dry: '7%', canned: '2%' },
-  { nutrient: 'Carbs (what’s left)', dry: '39%', canned: '4%' },
-  { nutrient: 'Carbs without the water', dry: '43%', canned: '18%' },
-];
-
-const faqItems = [
-  {
-    question: 'Are carbohydrates bad for every dog?',
-    answer:
-      'No. Healthy dogs digest cooked starch well. Healthy adult dogs don’t strictly need carbs, but a complete and balanced food can include them. If your dog has a health condition, ask your vet how much is right.',
-  },
-  {
-    question: 'What are common carbohydrate sources in dog food?',
-    answer:
-      'Rice, corn, wheat, barley, oats, potatoes, sweet potatoes, peas, and lentils. Grain-free food usually has carbs too, often from potatoes, peas, or lentils.',
-  },
-  {
-    question: 'Is grain-free dog food low in carbs?',
-    answer:
-      'Not always. Many grain-free foods replace grains with potatoes, peas, or lentils. Estimate the carbs from the label before you compare two foods.',
-  },
-  {
-    question: 'Can carbs cause itching in bulldogs?',
-    answer:
-      'A dog can be allergic to almost any ingredient, including wheat or soy. The most common food allergens are proteins such as beef, dairy, and chicken. Itching has many causes, so see your vet before you change the food.',
-  },
-];
+import Link from 'next/link';
+import { ArrowRight, AlertTriangle, Beaker, Activity, Beef } from 'lucide-react';
 
 export function HighCarbCommercialDogFoodRisks() {
   return (
-    <article className="max-w-none font-sans leading-relaxed text-slate-300">
-      <JsonLd id="faq-high-carb-commercial-dog-food-risks" data={getFaqSchema(faqItems)} />
-
+    <article className="prose prose-invert max-w-none font-sans text-slate-300">
+      {/* Intro section */}
       <div className="space-y-6">
-        <p className="text-xl leading-relaxed text-slate-200">
-          Carbs aren&apos;t bad for most healthy dogs. Dogs digest cooked starch well, and a
-          complete and balanced food can include it. A high-carb food can still be a poor choice if
-          your dog eats too many calories, is allergic to an ingredient, or has a condition that
-          needs a special diet.
+        <p className="text-xl font-medium leading-relaxed text-slate-200">
+          With the rise of the commercial pet food industry, many dog owners are noticing increasing
+          health issues such as allergies, skin problems, and digestive disorders. One possible
+          reason is the nutritional composition of many commercial dog foods, particularly the
+          balance between protein, fat, and carbohydrates.
         </p>
-        <p>
-          We raise our bulldog puppies on a natural diet. That&apos;s our choice, and many healthy
-          dogs eat kibble. This guide will help you read the label on any food.
+        <p className="leading-relaxed">
+          Understanding how dogs evolved to eat and how their digestive system works can help owners
+          make better decisions about their pet’s diet.
         </p>
       </div>
 
-      <Section title="Do Dogs Need Carbs?">
-        <p>
-          Healthy adult dogs that aren&apos;t pregnant or nursing don&apos;t strictly need carbs,
-          says the{' '}
-          <ExternalLink href="https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals">
-            Merck Veterinary Manual
-          </ExternalLink>
-          . Carbs can become important when a dog needs more energy, such as during growth,
-          pregnancy, or nursing. The manual also says dogs digest more than 90% of properly cooked
-          starch.
-        </p>
-        <p>
-          Dogs differ from wolves here. A{' '}
-          <ExternalLink href="https://pubmed.ncbi.nlm.nih.gov/23354050/">
-            2013 genetic study
-          </ExternalLink>{' '}
-          found that dogs digest starch better, a change linked to living with people.
-        </p>
-        <p>
-          When dogs can choose, they pick fewer carbs than most kibble has. In{' '}
-          <ExternalLink href="https://pubmed.ncbi.nlm.nih.gov/23243377/">
-            another 2013 study
-          </ExternalLink>
-          , adult dogs of five breeds got about 30% of their calories from protein, 63% from fat,
-          and 7% from carbs. That shows what dogs like to eat. It doesn&apos;t show which diet keeps
-          them healthy longest.
-        </p>
-      </Section>
-
-      <Section title="When a High-Carb Food Can Be a Problem">
-        <SubHeading>Your Dog Is Gaining Weight</SubHeading>
-        <p>
-          Dogs gain weight when they eat more calories than they use, and those calories can come
-          from carbs, fat, or protein. Extra weight makes it harder for a bulldog to breathe, move,
-          and stay cool. Measure each meal, count the treats, and ask your vet what your dog should
-          weigh.
+      <div className="mt-12 space-y-6">
+        <h2 className="mb-6 mt-12 border-b border-slate-800 pb-2 text-2xl font-bold text-white md:text-3xl">
+          Dog Biology and Digestive Physiology
+        </h2>
+        <p className="leading-relaxed">
+          Dogs are considered facultative carnivores. This means they are capable of digesting some
+          plant-based foods, but their digestive system is primarily adapted to process animal
+          proteins and fats.
         </p>
 
-        <SubHeading>Your Dog Has a Food Allergy</SubHeading>
-        <p>
-          Itchy skin, paws, or ears can be a sign of a food allergy. So can vomiting or diarrhea.{' '}
-          <ExternalLink href="https://vcahospitals.com/know-your-pet/food-allergies-in-dogs">
-            VCA Animal Hospitals
-          </ExternalLink>{' '}
-          says the most common allergens are proteins, especially dairy, beef, and chicken. Soy and
-          wheat gluten can cause allergies too.
-        </p>
-        <p>
-          To find the cause, your vet may suggest a special diet for 8 to 12 weeks. During that
-          time, your dog can&apos;t have any other food or treats. Switching brands on your own
-          rarely gives you a clear answer.
-        </p>
-
-        <SubHeading>Your Dog Has a Medical Condition</SubHeading>
-        <p>
-          Dogs with diabetes, pancreatitis, or kidney disease may need a specific diet. A low-carb
-          food is often higher in fat or protein, which can be wrong for some of these dogs. Talk to
-          your vet before you switch.
-        </p>
-      </Section>
-
-      <Section title="How to Estimate Carbs From the Label">
-        <p>
-          Dog food labels usually don&apos;t list carbs, but you can estimate them. Start with 100
-          and subtract the protein, fat, fiber, moisture, and ash. If the label doesn&apos;t list
-          ash, ask the company or use about 7% for dry food and 2% for canned.
-        </p>
-        <p>
-          Canned food is mostly water, so its carbs look lower than they are. To compare it with
-          kibble, divide the carbs by everything except the water. For the dry food below,
-          that&apos;s 39 ÷ 90, or about 43%.
-        </p>
-        <div
-          className="overflow-x-auto rounded-2xl border border-slate-800"
-          role="region"
-          aria-label="Example of estimating carbs from a label"
-          tabIndex={0}
-        >
-          <table className="w-full text-left text-sm">
-            <caption className="p-4 text-left text-slate-400">
-              Example numbers, not a real brand
-            </caption>
-            <thead className="bg-[#151c2b] text-white">
-              <tr>
-                <th scope="col" className="p-4">
-                  On the label
-                </th>
-                <th scope="col" className="p-4">
-                  Dry food
-                </th>
-                <th scope="col" className="p-4">
-                  Canned food
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {labelExample.map((row) => (
-                <tr key={row.nutrient} className="border-t border-slate-800">
-                  <th scope="row" className="p-4 font-semibold text-white">
-                    {row.nutrient}
-                  </th>
-                  <td className="p-4">{row.dry}</td>
-                  <td className="p-4">{row.canned}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="my-8 rounded-2xl border border-slate-800 bg-[#151c2b] p-6 md:p-8">
+          <h4 className="mb-4 text-lg font-bold text-white">
+            Key features of canine digestion include:
+          </h4>
+          <ul className="space-y-3">
+            <li className="flex items-start gap-3">
+              <Beaker className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6b00]" />
+              <span>
+                Highly acidic stomach (pH around 1–2) that efficiently breaks down proteins and
+                kills harmful bacteria
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Activity className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6b00]" />
+              <span>Relatively short digestive tract compared to herbivores</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Beef className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6b00]" />
+              <span>Strong digestive enzymes for protein and fat metabolism</span>
+            </li>
+          </ul>
         </div>
-        <p>
-          Labels show the minimum protein and fat and the maximum fiber and moisture, so your result
-          is a rough estimate. The company can give you the typical amounts.
-        </p>
-      </Section>
 
-      <Section title="What to Check Before You Buy">
-        <ul className="list-disc space-y-3 pl-6 marker:text-[#ff6b00]">
+        <p className="leading-relaxed">
+          While dogs can digest some starch, their metabolism still functions best when the majority
+          of calories come from animal-based nutrients.
+        </p>
+      </div>
+
+      <div className="mt-12 space-y-6">
+        <h2 className="mb-6 mt-12 border-b border-slate-800 pb-2 text-2xl font-bold text-white md:text-3xl">
+          Natural Diet vs Commercial Dog Food
+        </h2>
+        <p className="leading-relaxed">
+          In a natural prey-based diet, such as what wild canids consume, the approximate energy
+          distribution looks like this:
+        </p>
+        <ul className="list-disc pl-6 space-y-2">
           <li>
-            Look for the words{' '}
-            <ExternalLink href="https://www.fda.gov/animal-veterinary/animal-health-literacy/complete-and-balanced-pet-food">
-              &ldquo;complete and balanced&rdquo;
-            </ExternalLink>
-            . They mean the food is made to be your dog&apos;s whole diet.
+            <strong>Protein:</strong> around 50–55% of calories
           </li>
           <li>
-            Check the life stage. A puppy needs food made for growth, and a food for adult
-            maintenance isn&apos;t enough.
+            <strong>Fat:</strong> around 40–45% of calories
           </li>
-          <li>Compare calories per cup, because two foods can differ a lot.</li>
           <li>
-            Don&apos;t choose grain-free just to cut carbs. The FDA has received reports of a heart
-            disease called DCM in dogs on both grain-free and grain-containing foods. Many of those
-            foods had peas, lentils, or other legumes high on the ingredient list. The{' '}
-            <ExternalLink href="https://www.fda.gov/animal-veterinary/animal-health-literacy/questions-answers-fdas-work-potential-causes-non-hereditary-dcm-dogs">
-              FDA doesn&apos;t know the exact connection yet
-            </ExternalLink>
-            .
+            <strong>Carbohydrates:</strong> typically less than 10%
           </li>
         </ul>
-        <p>
-          If you decide to change foods, mix the new food in over a week or so and watch your
-          dog&apos;s stool, skin, and energy. You can also{' '}
-          <InternalLink href="/blog/dry-food-vs-raw-diet-bulldogs">
-            compare raw food and kibble for bulldogs
-          </InternalLink>
+        <p className="leading-relaxed">
+          This composition supports muscle development, stable energy levels, and healthy metabolic
+          function.
+        </p>
+
+        <p className="leading-relaxed mt-6">In contrast, many commercial dog foods contain:</p>
+        <ul className="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Protein:</strong> 20–30%
+          </li>
+          <li>
+            <strong>Fat:</strong> 10–25%
+          </li>
+          <li>
+            <strong>Carbohydrates:</strong> often 35–50%
+          </li>
+        </ul>
+        <p className="leading-relaxed">
+          High levels of carbohydrates are often included because they are cheaper and easier to
+          process during manufacturing. To understand how to feed a balanced diet instead, see our{' '}
+          <Link
+            href="/blog/dry-food-vs-raw-diet-bulldogs"
+            className="text-[#ff6b00] hover:underline"
+          >
+            Raw Diet vs Kibble guide
+          </Link>
           .
         </p>
-      </Section>
+      </div>
 
-      <Section title="When to Call Your Vet">
-        <p>
-          Call if your dog keeps scratching, vomits, has loose stools for more than a day or two, or
-          gains or loses weight without a reason. Bring a photo of the food label and a list of
-          treats. Call sooner if a puppy won&apos;t eat, because puppies can get sick quickly.
+      <div className="mt-12 space-y-6">
+        <h2 className="mb-6 mt-12 border-b border-slate-800 pb-2 text-2xl font-bold text-white md:text-3xl">
+          Potential Effects of High-Carbohydrate Diets
+        </h2>
+        <p className="leading-relaxed">
+          When dogs consume diets that are significantly higher in carbohydrates than their natural
+          intake, several issues may develop over time.
         </p>
-        <p>
-          If you bring home <InternalLink href="/puppies">one of our puppies</InternalLink>,
-          we&apos;ll tell you what they&apos;ve been eating and how to change it slowly. Our{' '}
-          <InternalLink href="/faq">FAQ</InternalLink> covers other questions about care.
-        </p>
-      </Section>
 
-      <Section title="Frequently Asked Questions">
-        <div className="space-y-4">
-          {faqItems.map((item) => (
-            <div
-              key={item.question}
-              className="rounded-2xl border border-slate-800 bg-[#151c2b]/60 p-6"
-            >
-              <h3 className="mb-2 text-lg font-bold text-white">{item.question}</h3>
-              <p className="text-sm">{item.answer}</p>
-            </div>
-          ))}
+        <h3 className="mt-8 text-xl font-bold text-white">Digestive changes</h3>
+        <p className="leading-relaxed">
+          Excess carbohydrates can alter the gut microbiome, encouraging bacteria that ferment
+          carbohydrates instead of those that specialize in protein digestion.
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold text-white">Energy fluctuations</h3>
+        <p className="leading-relaxed">
+          High carbohydrate intake may cause spikes and drops in blood sugar, leading to unstable
+          energy levels.
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold text-white">Skin and allergy issues</h3>
+        <p className="leading-relaxed">
+          Some studies suggest that certain carbohydrate sources, especially grains, may contribute
+          to dermatological issues in susceptible dogs.
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold text-white">Weight gain</h3>
+        <p className="leading-relaxed">
+          Excess carbohydrates can increase calorie intake and contribute to obesity when not
+          balanced with sufficient activity.
+        </p>
+      </div>
+
+      <div className="my-10 overflow-hidden rounded-2xl border-l-4 border-yellow-500 bg-yellow-500/10 p-6 md:p-8">
+        <div className="flex gap-4">
+          <AlertTriangle className="h-6 w-6 shrink-0 text-yellow-500" />
+          <div>
+            <h4 className="mb-2 text-base font-bold uppercase tracking-wider text-white">Advice</h4>
+            <p className="text-sm italic leading-relaxed text-slate-300">
+              If your dog shows symptoms such as chronic itching, digestive problems, low energy, or
+              poor coat quality, consult a veterinarian. In many cases, dietary adjustments or
+              limited-ingredient diets can significantly improve your dog’s condition.
+            </p>
+          </div>
         </div>
-      </Section>
+      </div>
+
+      <div className="mt-12 space-y-6">
+        <h2 className="mb-6 mt-12 border-b border-slate-800 pb-2 text-2xl font-bold text-white md:text-3xl">
+          Scientific Research
+        </h2>
+        <p className="leading-relaxed">
+          Several veterinary studies have investigated the relationship between diet composition and
+          canine health.
+        </p>
+        <ul className="space-y-4 list-disc pl-6">
+          <li>
+            <strong>Hewson-Hughes et al., 2011:</strong> Geometric analysis of macronutrient
+            selection in dogs (Journal of Experimental Biology)
+          </li>
+          <li>
+            <strong>Bosch et al., 2015:</strong> The nutrition of carnivorous animals: dogs and
+            wolves (Animal Frontiers)
+          </li>
+          <li>
+            <strong>BMC Veterinary Research, 2021:</strong> Limited-ingredient diets improving
+            symptoms in dogs with food sensitivities.
+          </li>
+        </ul>
+        <p className="leading-relaxed">
+          These studies suggest that dogs naturally regulate their intake toward higher protein and
+          fat ratios when given the option.
+        </p>
+      </div>
+
+      <div className="mt-12 space-y-6">
+        <h2 className="mb-6 mt-12 border-b border-slate-800 pb-2 text-2xl font-bold text-white md:text-3xl">
+          Practical Recommendations
+        </h2>
+        <p className="leading-relaxed">To support your dog’s health:</p>
+        <ul className="space-y-3 list-disc pl-6">
+          <li>Choose foods with higher protein content from quality animal sources</li>
+          <li>Avoid excessive fillers such as corn, wheat, and soy</li>
+          <li>Include fresh whole foods when possible, such as meat, eggs, or organs</li>
+          <li>Monitor your dog’s skin condition, stool quality, and energy levels</li>
+        </ul>
+        <p className="leading-relaxed">
+          Every dog is different, so dietary changes should be introduced gradually and adjusted
+          based on the dog’s health and activity level. For more specifics, check out our{' '}
+          <Link href="/faq" className="text-[#ff6b00] hover:underline">
+            FAQ
+          </Link>{' '}
+          section.
+        </p>
+      </div>
+
+      <div className="mt-16 border-t border-slate-800 pt-8">
+        <h4 className="mb-4 text-lg font-bold text-white">Conclusion</h4>
+        <p className="leading-relaxed">
+          Commercial dog food is convenient, but not all formulas match the natural nutritional
+          needs of dogs. Diets excessively high in carbohydrates may affect digestion, metabolism,
+          and skin health.
+        </p>
+        <p className="leading-relaxed">
+          Choosing foods that emphasize protein and healthy fats while limiting unnecessary
+          carbohydrates can help support long-term health and vitality. See this philosophy in
+          action by viewing our{' '}
+          <Link href="/puppies" className="text-[#ff6b00] hover:underline">
+            available puppies
+          </Link>
+          .
+        </p>
+
+        <div className="mt-8 grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <Link
+            href="/puppies"
+            className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#151c2b] p-4 text-sm font-medium text-slate-200 transition-all hover:border-[#ff6b00] hover:text-[#ff6b00]"
+          >
+            <span>View Available Puppies</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/faq"
+            className="flex items-center justify-between rounded-xl border border-slate-800 bg-[#151c2b] p-4 text-sm font-medium text-slate-200 transition-all hover:border-[#ff6b00] hover:text-[#ff6b00]"
+          >
+            <span>FAQ on Diet</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </div>
     </article>
   );
 }

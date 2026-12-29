@@ -50,6 +50,7 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     seoTitle: 'Raw vs Kibble for Bulldogs | Gut Health & Microbiome',
     seoDescription:
       'Why industrial dry food contributes to itching, red paws, yeast, gas, and gut imbalance in French and English Bulldogs — and why raw feeding matters.',
+    updatedAt: '2026-12-29T20:00:00.000Z',
     publishedAt: '2026-07-01T21:45:00.000Z',
   },
   {
@@ -132,20 +133,20 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
   {
     id: 'local-post-high-carb-commercial-dog-food-risks',
     slug: 'high-carb-commercial-dog-food-risks',
-    title: 'Are Carbs Bad for Dogs? High-Carb Dog Food Risks',
+    title: 'Why High-Carbohydrate Commercial Dog Food Can Harm Your Dog’s Health',
     excerpt:
-      'Most healthy dogs digest carbs well. Learn when a high-carb food can be a problem and how to estimate the carbs from a dog food label.',
+      'Commercial dog food often contains far more carbohydrates than dogs naturally need. This article explains how high-carb diets affect digestion, skin health, and metabolism, and how to choose food that better supports your dog’s natural nutritional needs.',
     category: 'Nutrition',
     categoryLabel: 'Bulldog Nutrition',
     readTime: '5 min',
     date: 'March 11, 2026',
-    image: '/images/blog/high-carb-commercial-dog-food-risks.jpg',
-    imageAlt: 'Cream French Bulldog sitting on the grass and looking up.',
+    image:
+      'https://cdn.sanity.io/images/pmvtmbpa/production/e421d5e9f7b0cf49c80557301f54d8d0a3e7d2f2-1024x1024.jpg',
+    imageAlt: 'Dog eating food from a bowl illustrating healthy vs high carbohydrate dog diet',
     featured: true,
-    seoTitle: 'Are Carbs Bad for Dogs? High-Carb Dog Food Risks',
+    seoTitle: 'High-Carb Dog Food: Why Commercial Diets May Harm Your Dog',
     seoDescription:
-      'Are carbs bad for dogs? Learn when high-carb dog food can be a problem, how to estimate carbs from the label, and when to talk to your vet.',
-    updatedAt: '2026-12-29T19:00:00.000Z',
+      'Learn how high-carbohydrate commercial dog food affects digestion, skin health, and metabolism. Discover how to choose a healthier diet for your dog.',
     publishedAt: '2026-03-11T21:03:37.502Z',
   },
   {

@@ -131,6 +131,14 @@ describe('ArticlePage', () => {
       '/images/tatiana-author.webp',
     );
 
+    expect(
+      screen.getByRole('heading', { name: /how to handle raw food safely/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'CDC' })).toHaveAttribute(
+      'href',
+      'https://www.cdc.gov/healthy-pets/about/pet-food-safety.html',
+    );
+
     const articleSchema = document.querySelector('#blog-posting-dry-food-vs-raw-diet-bulldogs');
     const breadcrumbSchema = document.querySelector(
       'nav[aria-label="Breadcrumb"] script[type="application/ld+json"]',
@@ -316,33 +324,6 @@ describe('ArticlePage', () => {
       'href',
       '/blog/french-bulldog-colors-genetics-buyers-guide',
     );
-  });
-
-  it('answers the carb question without citing the cat study as dog research', async () => {
-    const { sanityFetch } = await import('@/sanity/lib/client');
-    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
-
-    render(
-      await ArticlePage({
-        params: Promise.resolve({ slug: 'high-carb-commercial-dog-food-risks' }),
-      }),
-    );
-
-    expect(
-      screen.getByRole('heading', {
-        level: 1,
-        name: 'Are Carbs Bad for Dogs? High-Carb Dog Food Risks',
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'another 2013 study' })).toHaveAttribute(
-      'href',
-      'https://pubmed.ncbi.nlm.nih.gov/23243377/',
-    );
-    expect(screen.queryByText(/Hewson-Hughes et al., 2011/)).not.toBeInTheDocument();
-    const schema = JSON.parse(
-      document.getElementById('faq-high-carb-commercial-dog-food-risks')?.textContent ?? '{}',
-    );
-    expect(schema.mainEntity).toHaveLength(4);
   });
 
   it('keeps the related links of the French vs English guide stable', async () => {

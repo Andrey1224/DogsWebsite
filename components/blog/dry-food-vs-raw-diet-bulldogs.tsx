@@ -508,6 +508,35 @@ export function DryFoodVsRawDietBulldogs() {
         </p>
       </div>
 
+      {/* Raw food safety */}
+      <div className="mt-12 space-y-6">
+        <h3 className="text-xl font-bold text-white md:text-2xl mt-10">
+          How to Handle Raw Food Safely
+        </h3>
+        <p className="leading-relaxed">
+          Raw meat can carry germs such as Salmonella and Listeria. They can make dogs and people
+          sick, and freezing doesn&apos;t kill all of them. The{' '}
+          <a
+            href="https://www.cdc.gov/healthy-pets/about/pet-food-safety.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#ff6b00] hover:underline"
+          >
+            CDC
+          </a>{' '}
+          doesn&apos;t recommend raw food for dogs. The risk is higher for puppies, children under
+          5, adults 65 and older, pregnant women, and anyone with a weak immune system.
+        </p>
+        <p className="leading-relaxed">If you choose to feed raw:</p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>Talk to your vet first, especially if you have a puppy.</li>
+          <li>Keep raw food frozen, and thaw it in the refrigerator.</li>
+          <li>Wash your hands, the bowl, and every surface the food touched.</li>
+          <li>Throw away leftovers that have been sitting out.</li>
+          <li>Don&apos;t let your dog lick your face right after eating.</li>
+        </ul>
+      </div>
+
       {/* Final Thoughts */}
       <div className="mt-12 space-y-6">
         <h3 className="text-xl font-bold text-white md:text-2xl mt-10">
