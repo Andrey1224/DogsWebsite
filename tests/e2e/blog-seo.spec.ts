@@ -54,7 +54,10 @@ test.describe('Blog SEO & Structure', () => {
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(ogImage).toBeTruthy();
     if (ogImage) {
-      const imgRes = await request.get(ogImage);
+      // og:image uses the public site URL, so read our own images from the server under test
+      const { hostname, pathname } = new URL(ogImage);
+      const imgRes = await request.get(hostname === 'cdn.sanity.io' ? ogImage : pathname);
+      expect(imgRes.headers()['content-type']).toContain('image/');
       expect(imgRes.status()).toBe(200);
     }
 
