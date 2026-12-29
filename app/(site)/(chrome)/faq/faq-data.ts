@@ -132,7 +132,7 @@ export const faqData: FaqCategory[] = [
       {
         question: 'Can I reserve a puppy from a future litter?',
         answer:
-          'Yes—future litter reservations may be possible with an approved application and deposit, depending on availability and the specific pairing.',
+          "You can join our free waitlist for French or English Bulldogs, and we'll contact you when we have news about a litter. The waitlist doesn't reserve a puppy. You pay a deposit only after you choose a puppy and sign a contract.",
       },
       {
         question: 'What breeds do you offer?',

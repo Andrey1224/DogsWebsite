@@ -484,6 +484,12 @@ function CallToAction() {
             Schedule a visit
           </ActionLink>
         </div>
+        <p className="relative z-10 mt-6 text-sm text-slate-400">
+          Don&apos;t see the right puppy?{' '}
+          <Link href="/waitlist" className="font-semibold text-orange-400! hover:underline">
+            Join our waitlist
+          </Link>
+        </p>
       </div>
     </section>
   );

@@ -45,6 +45,7 @@ const footerLinks = [
     title: 'Support',
     items: [
       { label: 'FAQ', href: '/faq' },
+      { label: 'Puppy Waitlist', href: '/waitlist' },
       { label: 'Contact Us', href: '/contact' },
       { label: 'Deposit Terms', href: '/terms' },
       { label: 'Pickup & Delivery', href: '/terms#delivery' },

@@ -132,7 +132,7 @@ export default async function PuppiesPage({
           <p className="max-w-xl text-lg text-slate-400">
             {hasGlobalAvailable
               ? 'Meet our currently available French and English Bulldog puppies near Falkville, Alabama. Open a profile for photos, pricing, temperament notes, and available health information.'
-              : 'No puppies are available to reserve today. Browse previously placed puppies below or contact us about upcoming litters.'}
+              : 'No puppies are available to reserve today. Browse previously placed puppies below or join our free waitlist to hear about upcoming litters.'}
           </p>
           <div className="mt-6">
             {hasGlobalAvailable ? (
@@ -147,10 +147,10 @@ export default async function PuppiesPage({
               </Link>
             ) : (
               <Link
-                href="/contact"
+                href="/waitlist"
                 className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-orange-600"
               >
-                Ask About Upcoming Litters
+                Join the Waitlist
               </Link>
             )}
           </div>
@@ -167,8 +167,11 @@ export default async function PuppiesPage({
         <div id="available-now">
           {puppies.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-700 bg-[#151e32]/50 p-10 text-center text-sm text-slate-400">
-              No puppies match the selected filters right now. Adjust your search or reach out via
-              the contact bar for upcoming litters.
+              No puppies match the selected filters right now. Adjust your search or{' '}
+              <Link href="/waitlist" className="text-orange-400! hover:underline">
+                join our waitlist
+              </Link>{' '}
+              to hear about upcoming litters.
             </div>
           ) : (
             <>
@@ -187,8 +190,8 @@ export default async function PuppiesPage({
                 <div className={available.length > 0 ? 'mt-16' : ''}>
                   <h2 className="text-2xl font-bold text-white md:text-3xl">Upcoming Litters</h2>
                   <p className="mt-2 max-w-2xl text-sm text-slate-400">
-                    These litters aren&apos;t available to reserve yet — contact us to ask about
-                    timing.
+                    You can&apos;t reserve these puppies yet. Join our waitlist, and we&apos;ll
+                    contact you with news.
                   </p>
                   <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {upcoming.map((puppy, index) => (
@@ -218,6 +221,30 @@ export default async function PuppiesPage({
               )}
             </>
           )}
+        </div>
+
+        {/* Waitlist */}
+        <div className="mt-16 rounded-3xl border border-slate-800 bg-[#0f1629] p-8">
+          <h2 className="text-2xl font-bold text-white md:text-3xl">
+            Waiting for the Right Puppy?
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
+            Join our free waitlist, and we&apos;ll contact you when we have news about a litter.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/waitlist?breed=french"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:border-orange-500"
+            >
+              Join Our French Bulldog Waitlist
+            </Link>
+            <Link
+              href="/waitlist?breed=english"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:border-orange-500"
+            >
+              Join Our English Bulldog Waitlist
+            </Link>
+          </div>
         </div>
 
         {/* How the Process Works */}

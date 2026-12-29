@@ -31,13 +31,22 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
+## Local in `dev`, not deployed: waitlist page (Dec 29, 2026, `EBL-T-011`)
+
+- **`/waitlist`** (`?breed=french|english` preselects): free request, no dates, no reserved place, no deposit. `joinWaitlist` composes a message ("Waitlist request: French Bulldog") and calls `submitContactInquiry`, so storage, rate limit, bot check, and both emails are the contact form's. No migration. In the DB, `utm.context_path` is `/waitlist`.
+- **BotID:** `/waitlist` is in `FORM_PATHS` (`instrumentation-client.ts`). Without it real visitors are treated as bots.
+- **Analytics:** `generate_lead` with `location: waitlist_page`, `method: waitlist_form`, `breed`.
+- **Header:** the "Find a Puppy" button shows from `xl`; the mobile menu now scrolls (its last link was covered on short screens).
+- **`PromoModal`** is still a stub that saves nothing. Keep it disabled.
+- **Not verified:** a real submission (no staging DB). BotID can only be checked on Vercel: under local `next start` its script returns 404 and both forms show the generic error; `next dev` works.
+
 ## Local in `dev`, not deployed: owner facts across the site (Dec 29, 2026, `EBL-T-016d`, `EBL-T-016e`)
 
 - **Contacts:** main number `+17727779757` (calls, SMS, WhatsApp); `+17724044470` is `secondaryPhone` (texts only). The WhatsApp link always follows the main number. `NEXT_PUBLIC_PERSONAL_PHONE` and `NEXT_PUBLIC_WHATSAPP` are no longer read.
 - **Hours:** 10 AM – 9 PM CT daily, labelled as calls and messages; visits by appointment. The `/contact` hours line is static text, so change it together with `DEFAULT_HOURS`.
 - **Copy:** guarantee per contract, delivery by the breeder (no flight nanny), AKC for every puppy, no client portal, no PayPal, no `2019` on `/about`. `/locations/huntsville-al` delivery copy changed too.
 - **Before release:** set `NEXT_PUBLIC_CONTACT_PHONE=+17727779757` in Vercel (the env value overrides the code) and check `NEXT_PUBLIC_CONTACT_HOURS`. CI now has the phone inline. Local `.env.local` still has old values.
-- **Open:** `/terms` section 5 no longer promises a replacement or deposit return before pickup; it points to the signed contract. Needs Andrii's confirmation.
+- **Open:** `/terms` section 5 no longer promises a replacement or deposit return before pickup; it points to the signed contract. Waiting for the owner's answer.
 - **Checks run:** links, lint, typecheck, unit (893 passed, 12 skipped), build, 15 pages at 390 and 1280 px (no overflow, no old facts), safe Playwright set (36 passed, 1 skipped, 2 workers). With default workers, `reservation.spec.ts` deposit test failed twice: the click on the puppy card did not navigate. Old code with 2 workers also passes; cause of the flake not established.
 - **Playwright trap:** `reuseExistingServer` reuses anything on port 3000, including another project's dev server. Check the port first.
 - **Not run (no staging DB):** contact DB-persistence E2E, admin mutation E2E, real Stripe E2E.

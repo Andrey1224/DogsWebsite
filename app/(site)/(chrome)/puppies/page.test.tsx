@@ -122,9 +122,17 @@ describe('Puppies Page', () => {
 
     expect(screen.getByText(/No puppies are available to reserve today/i)).toBeInTheDocument();
     expect(screen.getByText('Current Availability')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /ask about upcoming litters/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Join the Waitlist' })).toHaveAttribute(
       'href',
-      '/contact',
+      '/waitlist',
+    );
+    expect(screen.getByRole('link', { name: /french bulldog waitlist/i })).toHaveAttribute(
+      'href',
+      '/waitlist?breed=french',
+    );
+    expect(screen.getByRole('link', { name: /english bulldog waitlist/i })).toHaveAttribute(
+      'href',
+      '/waitlist?breed=english',
     );
   });
 
