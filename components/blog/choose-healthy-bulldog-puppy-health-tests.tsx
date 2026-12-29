@@ -280,6 +280,16 @@ export function ChooseHealthyBulldogPuppy() {
           imaging, respiratory assessment, orthopedic evaluation, or other forms of health testing.
         </p>
         <p className="leading-relaxed">
+          Color tests are separate from health tests. Our{' '}
+          <Link
+            href="/blog/french-bulldog-colors-genetics-buyers-guide"
+            className="text-[#ff6b00] hover:underline"
+          >
+            guide to French Bulldog colors
+          </Link>{' '}
+          explains what color names mean and which ones carry health risks.
+        </p>
+        <p className="leading-relaxed">
           The OFA/CHIC system specifically distinguishes DNA-based testing from phenotype-based
           health evaluations and recommends breed-specific screening protocols. For brachycephalic
           breeds such as Bulldogs and French Bulldogs, respiratory function is also an important

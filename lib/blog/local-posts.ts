@@ -149,7 +149,7 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     publishedAt: '2026-03-11T21:03:37.502Z',
   },
   {
-    // Kept last: "You might also like" takes the first posts of this list.
+    // Keep new posts at the end: "You might also like" takes the first posts of this list.
     id: 'local-post-how-to-avoid-bulldog-puppy-scams-alabama',
     slug: 'how-to-avoid-bulldog-puppy-scams-alabama',
     title: 'How to Avoid a Bulldog Puppy Scam in Alabama',
@@ -166,6 +166,24 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     seoDescription:
       'Scammers copied our page and used our puppy photos. Learn how bulldog puppy scams work and how to check a breeder in Alabama before you send money.',
     publishedAt: '2026-12-29T18:00:00.000Z',
+  },
+  {
+    id: 'local-post-french-bulldog-colors-genetics-buyers-guide',
+    slug: 'french-bulldog-colors-genetics-buyers-guide',
+    title: 'French Bulldog Colors & Genetics: What Buyers Should Know',
+    excerpt:
+      'What do blue, lilac, cocoa, merle, and fluffy mean? Learn which colors carry health risks and which test results to ask a breeder for.',
+    category: 'Health',
+    categoryLabel: 'French Bulldog Colors',
+    readTime: '5 min',
+    date: 'December 29, 2026',
+    image: '/images/blog/french-bulldog-colors-genetics-buyers-guide.jpg',
+    imageAlt: 'Two merle bulldog puppies from Exotic Bulldog Legacy on a white blanket.',
+    featured: false,
+    seoTitle: 'French Bulldog Colors & Genetics: Buyer’s Guide',
+    seoDescription:
+      'Learn what blue, lilac, cocoa, merle, and fluffy mean in French Bulldogs, which colors carry health risks, and which test results to ask a breeder for.',
+    publishedAt: '2026-12-29T19:00:00.000Z',
   },
 ];
 

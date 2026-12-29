@@ -31,6 +31,14 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
+## Local in `dev`, not pushed: French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
+
+- **`/blog/french-bulldog-colors-genetics-buyers-guide`**, linked from the health test guide. It's last in `LOCAL_POSTS` for the same reason as the scam guide.
+- **Sources read on Dec 29, 2026:** FBDCA standard, AKC (two pages), Animal Genetics (merle, dilute, cocoa, long hair), Merck, the cocoa study, and the abstract of the merle deafness study. UC Davis blocks automated reading, so it isn't cited.
+- **Don't add without the owner's confirmation:** how the kennel pairs merle dogs, its test results, or OFA results.
+- **Checks:** types, lint, links, 914 unit tests, build, and 39 safe Playwright tests passed. Form submission, live Stripe, and admin mutations weren't run.
+- **At release:** set `date` and `publishedAt` to the release day.
+
 ## Local in `dev`, not pushed: typical prices (Dec 29, 2026)
 
 - `lib/config/prices.ts` is the only source for the ranges on `/puppies#prices` and `/faq`. The Full AKC range already includes the $700 breeding rights fee, so don't add it again.
