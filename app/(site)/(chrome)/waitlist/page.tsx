@@ -83,6 +83,10 @@ export default async function WaitlistPage({
             <Link href="/puppies" className="text-orange-400! hover:underline">
               see our current puppies
             </Link>
+            . You can also check our{' '}
+            <Link href="/puppies#prices" className="text-orange-400! hover:underline">
+              typical prices
+            </Link>
             .
           </p>
         </div>

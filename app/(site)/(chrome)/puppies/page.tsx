@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { FaqAccordion } from '@/components/home/faq-accordion';
 import { JsonLd } from '@/components/json-ld';
+import { PriceRanges } from '@/components/price-ranges';
 import { PuppyCard } from '@/components/puppy-card';
 import { PuppyFilters } from '@/components/puppy-filters';
 import { bucketPuppiesByStatus, getFilteredPuppies } from '@/lib/supabase/queries';
@@ -222,6 +223,8 @@ export default async function PuppiesPage({
             </>
           )}
         </div>
+
+        <PriceRanges />
 
         {/* Waitlist */}
         <div className="mt-16 rounded-3xl border border-slate-800 bg-[#0f1629] p-8">

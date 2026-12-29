@@ -2,6 +2,15 @@
 import type { LucideIcon } from 'lucide-react';
 import { CreditCard, Truck, Stethoscope, Heart, Award, MessageCircle } from 'lucide-react';
 
+import {
+  BREEDING_RIGHTS_FEE,
+  formatPrice,
+  formatPriceRange,
+  PRICE_RANGES,
+} from '@/lib/config/prices';
+
+const { french, fluffyFrench, english } = PRICE_RANGES;
+
 export type FaqCategory = {
   category: string;
   icon: LucideIcon;
@@ -40,18 +49,17 @@ export const faqData: FaqCategory[] = [
       },
       {
         question: 'What is the price range for your puppies?',
-        answer:
-          "Pricing varies based on the individual puppy and current availability. For the most accurate pricing, please contact us or check the puppy's listing. Final price is confirmed at the time of reservation.",
+        answer: `For a pet home, our French Bulldogs are typically ${formatPriceRange(french.pet, ' to ')}, Fluffy French Bulldogs are ${formatPriceRange(fluffyFrench.pet, ' to ')}, and English Bulldogs are ${formatPriceRange(english.pet, ' to ')}. Breeding rights with Full AKC registration add ${formatPrice(BREEDING_RIGHTS_FEE)}. These are typical ranges, and individual puppy prices may vary.`,
+        link: { text: 'See the price table →', href: '/puppies#prices' },
       },
       {
         question: 'Is there a price difference between French Bulldogs and English Bulldogs?',
-        answer:
-          "Yes, pricing can differ by breed and by each puppy's individual qualities. We'll always confirm the exact price before reservation.",
+        answer: `Yes. English Bulldogs typically start at ${formatPrice(english.pet[0])} for a pet home, and French Bulldogs start at ${formatPrice(french.pet[0])}. Fluffy French Bulldogs start at ${formatPrice(fluffyFrench.pet[0])}. We'll confirm the exact price before you sign a contract.`,
       },
       {
         question: 'What factors influence the price?',
         answer:
-          'Price is based on the individual puppy and may include factors such as breed, pedigree, structure, rarity of color/markings, and overall quality. Availability and demand can also affect pricing.',
+          'The price depends on the breed, coat type, pedigree, structure, and color. It also depends on whether you choose a pet home or breeding rights.',
       },
     ],
   },
