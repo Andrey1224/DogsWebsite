@@ -71,10 +71,6 @@ export function validateEnvironment(): { valid: boolean; errors: string[]; warni
       pattern: undefined,
       description: 'JSON array of business hours',
     },
-    NEXT_PUBLIC_PERSONAL_PHONE: {
-      pattern: /^\+\d{10,15}$/,
-      description: 'Personal phone for WhatsApp/Telegram display in E.164 format (+12055551234)',
-    },
     // Payment processing (Stripe)
     STRIPE_SECRET_KEY: {
       pattern: /^sk_(test|live)_[a-zA-Z0-9]+$/,
@@ -162,22 +158,10 @@ export function validateContactLinks() {
     errors.push('Invalid business phone format. Use E.164 format: +12055551234');
   }
 
-  // Personal phone validation
-  const personalPhone = process.env.NEXT_PUBLIC_PERSONAL_PHONE;
-  if (personalPhone && !/^\+\d{10,15}$/.test(personalPhone)) {
-    errors.push('Invalid personal phone format. Use E.164 format: +12055551234');
-  }
-
   // Email validation
   const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.push('Invalid email format');
-  }
-
-  // WhatsApp validation (uses the personal phone by default)
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP;
-  if (whatsapp && !/^\d{10,15}$/.test(whatsapp)) {
-    errors.push('Invalid WhatsApp number format (use digits only)');
   }
 
   // Telegram validation

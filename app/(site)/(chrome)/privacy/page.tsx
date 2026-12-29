@@ -20,13 +20,11 @@ const sections = [
     iconColor: 'text-rose-400',
     content: (
       <>
-        When you submit our contact form, we collect the{' '}
+        When you submit our contact or waitlist form, we collect the{' '}
         <span className="font-bold text-white">name, email, phone (optional), and message</span> you
         provide, along with your IP address, browser information, and how you reached our site (for
         example, from Google or Facebook). When you reserve a puppy, we collect the{' '}
-        <span className="font-bold text-white">
-          name, email, and phone Stripe or PayPal shares with us
-        </span>{' '}
+        <span className="font-bold text-white">name, email, and phone Stripe shares with us</span>{' '}
         after checkout, plus the payment&apos;s transaction reference, amount, and status. Reviews
         we publish show the name and general location their authors shared.
       </>
@@ -39,13 +37,12 @@ const sections = [
     iconColor: 'text-orange-400',
     content: (
       <>
-        We process payments exclusively through{' '}
-        <span className="font-bold text-white">Stripe and PayPal</span>—no wire transfers. We do not
-        process or store your full card number or security code; card entry happens directly on
-        Stripe&apos;s or PayPal&apos;s own secure checkout, never on our servers. We do store the
-        transaction reference (a payment/order ID), the amount, currency, and payment status, and
-        the billing contact details (name, email, phone) that Stripe or PayPal share with us after a
-        successful payment — this is how we confirm your reservation and keep accurate records.
+        Card payments on this site go through <span className="font-bold text-white">Stripe</span>.
+        We do not process or store your full card number or security code. You enter card details on
+        Stripe&apos;s own secure checkout, never on our servers. We do store the transaction
+        reference (a payment/order ID), the amount, currency, and payment status, and the billing
+        contact details (name, email, phone) that Stripe shares with us after a successful payment —
+        this is how we confirm your reservation and keep accurate records.
       </>
     ),
   },
@@ -73,7 +70,7 @@ const sections = [
             aggregated, cookieless traffic statistics, and the infrastructure that serves this site.
           </li>
           <li>
-            <span className="font-bold text-white">Stripe &amp; PayPal</span> — payment processing.
+            <span className="font-bold text-white">Stripe</span> — payment processing.
           </li>
           <li>
             <span className="font-bold text-white">Vercel BotID</span> — invisible spam and bot

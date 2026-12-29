@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { PRICE_DISCLAIMER } from '@/lib/config/prices';
 import PuppiesPage, { metadata } from './page';
 import type { PuppyWithRelations } from '@/lib/supabase/types';
 
@@ -122,10 +123,40 @@ describe('Puppies Page', () => {
 
     expect(screen.getByText(/No puppies are available to reserve today/i)).toBeInTheDocument();
     expect(screen.getByText('Current Availability')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /ask about upcoming litters/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Join the Waitlist' })).toHaveAttribute(
       'href',
-      '/contact',
+      '/waitlist',
     );
+    expect(screen.getByRole('link', { name: /french bulldog waitlist/i })).toHaveAttribute(
+      'href',
+      '/waitlist?breed=french',
+    );
+    expect(screen.getByRole('link', { name: /english bulldog waitlist/i })).toHaveAttribute(
+      'href',
+      '/waitlist?breed=english',
+    );
+  });
+
+  it('shows typical price ranges with the owner disclaimer', async () => {
+    const { getFilteredPuppies } = await import('@/lib/supabase/queries');
+    vi.mocked(getFilteredPuppies).mockResolvedValue([]);
+
+    render(await PuppiesPage({ searchParams: Promise.resolve({}) }));
+
+    const section = screen.getByRole('region', { name: /how much do our puppies cost/i });
+    expect(section).toHaveAttribute('id', 'prices');
+    expect(
+      within(section).getByRole('row', { name: 'French Bulldog $2,800–$3,800 $3,500–$4,500' }),
+    ).toBeInTheDocument();
+    expect(
+      within(section).getByRole('row', {
+        name: 'Fluffy French Bulldog $3,500–$4,500 $4,200–$5,200',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(section).getByRole('row', { name: 'English Bulldog $3,800–$4,500 $4,500–$5,200' }),
+    ).toBeInTheDocument();
+    expect(within(section).getByText(PRICE_DISCLAIMER)).toBeInTheDocument();
   });
 
   it('renders contextual planning links', async () => {

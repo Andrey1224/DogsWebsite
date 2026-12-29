@@ -373,7 +373,7 @@ describe('Birmingham location page (Batch 2B)', () => {
 
     expect(metadata.title).toBe('French & English Bulldog Puppies Near Birmingham, AL');
     expect(metadata.description).toBe(
-      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup, ground transport, or approved delivery.',
+      'Browse French and English Bulldog puppies available near Birmingham, Alabama. View current profiles and plan Falkville-area pickup or delivery by the breeder.',
     );
     expect(new URL(String(metadata.alternates?.canonical)).pathname).toBe(
       '/locations/birmingham-al',
@@ -424,8 +424,9 @@ describe('Birmingham location page (Batch 2B)', () => {
 
     expect(container).not.toHaveTextContent(/we ship nationwide/i);
     expect(container).not.toHaveTextContent(/directly to birmingham-shuttlesworth/i);
-    expect(container).toHaveTextContent(/may be arranged/i);
-    expect(container).toHaveTextContent(/can be discussed/i);
+    expect(container).not.toHaveTextContent(/nanny/i);
+    expect(container).toHaveTextContent(/drive your puppy to the Birmingham area ourselves/i);
+    expect(container).toHaveTextContent(/to an airport we agree on/i);
   });
 
   it('shows the required "Available Bulldog Puppies for Birmingham Families" section heading and copy', async () => {
@@ -541,7 +542,31 @@ describe('Birmingham location page (Batch 2B)', () => {
     expect(breadcrumbData.itemListElement.at(-1).item.name).toBe('Birmingham, AL');
   });
 
-  it('does not change Huntsville, Cullman, or Decatur location data', async () => {
+  it('answers Cullman questions about visits, prices, and the waitlist', async () => {
+    render(await LocationPage({ params: Promise.resolve({ slug: 'cullman-al' }) }));
+
+    expect(screen.getByText('Can I meet a puppy before I pay a deposit?')).toBeInTheDocument();
+    expect(
+      screen.getByText(/French Bulldogs are typically \$2,800 to \$3,800/),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /see typical prices/i })).toHaveAttribute(
+      'href',
+      '/puppies#prices',
+    );
+    expect(screen.getByRole('link', { name: /join the waitlist/i })).toHaveAttribute(
+      'href',
+      '/waitlist',
+    );
+  });
+
+  it('never ties the address to a deposit or reservation', async () => {
+    const { locations } = await import('@/lib/data/locations');
+    expect(JSON.stringify(locations)).not.toMatch(
+      /(address|location|pickup details)[^.]*(after|once)[^.]*(deposit|reserv)/i,
+    );
+  });
+
+  it('keeps Huntsville, Cullman, and Decatur headings and FAQ counts', async () => {
     const { locations } = await import('@/lib/data/locations');
     const huntsville = locations.find((loc) => loc.slug === 'huntsville-al');
     const cullman = locations.find((loc) => loc.slug === 'cullman-al');
@@ -550,7 +575,7 @@ describe('Birmingham location page (Batch 2B)', () => {
     expect(huntsville?.heroTitle).toBe('French & English Bulldog Puppies Near Huntsville, Alabama');
     expect(huntsville?.faq).toHaveLength(4);
     expect(cullman?.heroTitle).toBe('French & English Bulldog Puppies Near Cullman, Alabama');
-    expect(cullman?.faq).toHaveLength(4);
+    expect(cullman?.faq).toHaveLength(6);
     expect(decatur?.heroTitle).toBe('French & English Bulldog Puppies Near Decatur, Alabama');
     expect(decatur?.faq).toHaveLength(4);
   });

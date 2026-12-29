@@ -30,11 +30,11 @@ describe('Home', () => {
   it('uses Falkville and Cullman pickup wording on the homepage', () => {
     render(<Home />);
 
-    expect(
-      screen.getByText(
-        /Meet us by appointment near Falkville, just outside Cullman, Alabama, or request vetted courier\/flight nanny delivery\. We share transport quotes upfront\./i,
-      ),
-    ).toBeInTheDocument();
+    const cullmanLink = screen.getByRole('link', { name: 'Cullman, Alabama' });
+    expect(cullmanLink).toHaveAttribute('href', '/locations/cullman-al');
+    expect(cullmanLink.closest('p')).toHaveTextContent(
+      /Meet us by appointment near Falkville, just outside Cullman, Alabama, or ask us to deliver\./i,
+    );
     expect(screen.queryByText(/Meet us by appointment in Montgomery/i)).not.toBeInTheDocument();
   });
 
@@ -56,7 +56,7 @@ describe('Home', () => {
     ).toHaveAttribute('href', '/locations/birmingham-al');
     expect(
       screen.getByRole('link', {
-        name: /huntsville families pickup and flight nanny details for huntsville/i,
+        name: /huntsville families pickup and delivery details for huntsville/i,
       }),
     ).toHaveAttribute('href', '/locations/huntsville-al');
   });

@@ -50,6 +50,7 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     seoTitle: 'Raw vs Kibble for Bulldogs | Gut Health & Microbiome',
     seoDescription:
       'Why industrial dry food contributes to itching, red paws, yeast, gas, and gut imbalance in French and English Bulldogs — and why raw feeding matters.',
+    updatedAt: '2026-12-29T20:00:00.000Z',
     publishedAt: '2026-07-01T21:45:00.000Z',
   },
   {
@@ -147,6 +148,43 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
     seoDescription:
       'Learn how high-carbohydrate commercial dog food affects digestion, skin health, and metabolism. Discover how to choose a healthier diet for your dog.',
     publishedAt: '2026-03-11T21:03:37.502Z',
+  },
+  {
+    // Keep new posts at the end: "You might also like" takes the first posts of this list.
+    id: 'local-post-how-to-avoid-bulldog-puppy-scams-alabama',
+    slug: 'how-to-avoid-bulldog-puppy-scams-alabama',
+    title: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+    excerpt:
+      'Scammers have used our puppies’ photos and copied our page. Learn how common bulldog scams work and how to check a breeder before you send money.',
+    category: 'Care',
+    categoryLabel: 'Puppy Buyer Safety',
+    readTime: '6 min',
+    date: 'December 29, 2026',
+    image: '/images/blog/how-to-avoid-bulldog-puppy-scams-alabama.jpg',
+    imageAlt: 'French Bulldog puppy raised by Exotic Bulldog Legacy sitting in the grass.',
+    featured: false,
+    seoTitle: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+    seoDescription:
+      'Scammers copied our page and used our puppy photos. Learn how bulldog puppy scams work and how to check a breeder in Alabama before you send money.',
+    publishedAt: '2026-12-29T18:00:00.000Z',
+  },
+  {
+    id: 'local-post-french-bulldog-colors-genetics-buyers-guide',
+    slug: 'french-bulldog-colors-genetics-buyers-guide',
+    title: 'French Bulldog Colors & Genetics: What Buyers Should Know',
+    excerpt:
+      'What do blue, lilac, cocoa, merle, and fluffy mean? Learn which colors carry health risks and which test results to ask a breeder for.',
+    category: 'Health',
+    categoryLabel: 'French Bulldog Colors',
+    readTime: '5 min',
+    date: 'December 29, 2026',
+    image: '/images/blog/french-bulldog-colors-genetics-buyers-guide.jpg',
+    imageAlt: 'Two merle bulldog puppies from Exotic Bulldog Legacy on a white blanket.',
+    featured: false,
+    seoTitle: 'French Bulldog Colors & Genetics: Buyer’s Guide',
+    seoDescription:
+      'Learn what blue, lilac, cocoa, merle, and fluffy mean in French Bulldogs, which colors carry health risks, and which test results to ask a breeder for.',
+    publishedAt: '2026-12-29T19:00:00.000Z',
   },
 ];
 

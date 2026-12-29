@@ -12,7 +12,7 @@ const cityState = `${BUSINESS_PROFILE.address.addressLocality}, ${BUSINESS_PROFI
 const publicCityState = `${cityState} (by appointment)`;
 const phoneDisplay = CONTACT_DETAILS.phone.display;
 const phoneHref = `tel:${CONTACT_DETAILS.phone.e164}`;
-const personalPhoneDisplay = CONTACT_DETAILS.personalPhone.display;
+const secondaryPhone = CONTACT_DETAILS.secondaryPhone;
 
 function formatTimeTo12Hour(value: string) {
   const [hours, minutes] = value.split(':').map(Number);
@@ -22,7 +22,8 @@ function formatTimeTo12Hour(value: string) {
 
   const suffix = hours >= 12 ? 'PM' : 'AM';
   const normalizedHours = hours % 12 || 12;
-  return `${normalizedHours}:${minutes.toString().padStart(2, '0')} ${suffix}`;
+  const minutePart = minutes === 0 ? '' : `:${minutes.toString().padStart(2, '0')}`;
+  return `${normalizedHours}${minutePart} ${suffix}`;
 }
 
 const footerLinks = [
@@ -44,18 +45,24 @@ const footerLinks = [
     title: 'Support',
     items: [
       { label: 'FAQ', href: '/faq' },
+      { label: 'Puppy Waitlist', href: '/waitlist' },
       { label: 'Contact Us', href: '/contact' },
       { label: 'Deposit Terms', href: '/terms' },
-      { label: 'Flight Nanny Info', href: '/terms#delivery' },
+      { label: 'Pickup & Delivery', href: '/terms#delivery' },
     ],
   },
   {
     title: 'Contact',
     items: [
-      { label: `Business: ${phoneDisplay}`, href: phoneHref, isExternal: true },
+      { label: `Call or text: ${phoneDisplay}`, href: phoneHref, isExternal: true },
       {
-        label: `Personal WhatsApp/Telegram: ${personalPhoneDisplay}`,
+        label: `WhatsApp: ${phoneDisplay}`,
         href: CONTACT_DETAILS.whatsapp.link,
+        isExternal: true,
+      },
+      {
+        label: `Second line, texts only: ${secondaryPhone.display}`,
+        href: `sms:${secondaryPhone.e164}`,
         isExternal: true,
       },
       {
@@ -160,7 +167,7 @@ export function SiteFooter() {
 
             <div className="mb-6 flex items-center gap-2">
               <Clock size={18} className="text-orange-400" />
-              <h3 className="font-bold">Kennel Hours (Central Time)</h3>
+              <h3 className="font-bold">Calls &amp; Messages (Central Time)</h3>
             </div>
 
             <div className="mb-6 space-y-3 text-sm">
@@ -184,6 +191,8 @@ export function SiteFooter() {
                 );
               })}
             </div>
+
+            <p className="mb-4 text-sm text-slate-400">Visits are by appointment only.</p>
 
             <Link
               href="/contact"
@@ -220,7 +229,7 @@ export function SiteFooter() {
                   </Link>
                 </p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Street address shared after deposit for safety. Pickup in {cityState}.
+                  We share our street address when you schedule a visit. Pickup in {cityState}.
                 </p>
                 <p className="mt-2 text-[11px] text-slate-400">
                   <span className="font-semibold text-slate-300">Delivery available:</span>{' '}

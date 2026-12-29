@@ -131,6 +131,14 @@ describe('ArticlePage', () => {
       '/images/tatiana-author.webp',
     );
 
+    expect(
+      screen.getByRole('heading', { name: /how to handle raw food safely/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'CDC' })).toHaveAttribute(
+      'href',
+      'https://www.cdc.gov/healthy-pets/about/pet-food-safety.html',
+    );
+
     const articleSchema = document.querySelector('#blog-posting-dry-food-vs-raw-diet-bulldogs');
     const breadcrumbSchema = document.querySelector(
       'nav[aria-label="Breadcrumb"] script[type="application/ld+json"]',
@@ -239,6 +247,95 @@ describe('ArticlePage', () => {
         name: /Side-by-side comparison of a Fluffy French Bulldog and an English Bulldog/i,
       }),
     ).toHaveAttribute('src', '/images/blog/french-bulldog-vs-english-bulldog.jpg');
+  });
+
+  it('renders the puppy scam guide with its FAQ schema and official sources', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({
+        params: Promise.resolve({ slug: 'how-to-avoid-bulldog-puppy-scams-alabama' }),
+      }),
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Alaska Airlines' })).toHaveAttribute(
+      'href',
+      'https://www.alaskacargo.com/petconnect/restrictions',
+    );
+    expect(screen.getByRole('link', { name: /puppy families/i })).toHaveAttribute(
+      'href',
+      '/reviews',
+    );
+    const schema = JSON.parse(
+      document.getElementById('faq-how-to-avoid-bulldog-puppy-scams-alabama')?.textContent ?? '{}',
+    );
+    expect(schema.mainEntity).toHaveLength(4);
+  });
+
+  it('renders the French Bulldog color guide with its FAQ schema and sources', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({
+        params: Promise.resolve({ slug: 'french-bulldog-colors-genetics-buyers-guide' }),
+      }),
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'French Bulldog Colors & Genetics: What Buyers Should Know',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'French Bulldog breed standard' })).toHaveAttribute(
+      'href',
+      'https://frenchbulldogclub.org/breedstandard/',
+    );
+    expect(screen.getByRole('link', { name: 'guide to bulldog health tests' })).toHaveAttribute(
+      'href',
+      '/blog/choose-healthy-bulldog-puppy-health-tests',
+    );
+    const schema = JSON.parse(
+      document.getElementById('faq-french-bulldog-colors-genetics-buyers-guide')?.textContent ??
+        '{}',
+    );
+    expect(schema.mainEntity).toHaveLength(4);
+  });
+
+  it('links the health test guide to the color guide', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({
+        params: Promise.resolve({ slug: 'choose-healthy-bulldog-puppy-health-tests' }),
+      }),
+    );
+
+    expect(screen.getByRole('link', { name: 'guide to French Bulldog colors' })).toHaveAttribute(
+      'href',
+      '/blog/french-bulldog-colors-genetics-buyers-guide',
+    );
+  });
+
+  it('keeps the related links of the French vs English guide stable', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({ params: Promise.resolve({ slug: 'french-bulldog-vs-english-bulldog' }) }),
+    );
+
+    expect(screen.queryByRole('link', { name: /puppy scam/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /colors & genetics/i })).not.toBeInTheDocument();
   });
 
   it('uses search-focused metadata for the French vs English Bulldog guide', async () => {

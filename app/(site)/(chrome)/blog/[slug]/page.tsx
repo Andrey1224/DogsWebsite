@@ -30,6 +30,8 @@ import { BringingPuppyHomeFirstWeeks } from '@/components/blog/bringing-puppy-ho
 import { ChooseHealthyBulldogPuppy } from '@/components/blog/choose-healthy-bulldog-puppy-health-tests';
 import { HighCarbCommercialDogFoodRisks } from '@/components/blog/high-carb-commercial-dog-food-risks';
 import { FrenchBulldogVsEnglishBulldog } from '@/components/blog/french-bulldog-vs-english-bulldog';
+import { HowToAvoidBulldogPuppyScamsAlabama } from '@/components/blog/how-to-avoid-bulldog-puppy-scams-alabama';
+import { FrenchBulldogColorsGeneticsBuyersGuide } from '@/components/blog/french-bulldog-colors-genetics-buyers-guide';
 
 const LOCAL_POST_COMPONENTS: Record<string, ComponentType> = {
   'dry-food-vs-raw-diet-bulldogs': DryFoodVsRawDietBulldogs,
@@ -39,6 +41,8 @@ const LOCAL_POST_COMPONENTS: Record<string, ComponentType> = {
   'choose-healthy-bulldog-puppy-health-tests': ChooseHealthyBulldogPuppy,
   'high-carb-commercial-dog-food-risks': HighCarbCommercialDogFoodRisks,
   'french-bulldog-vs-english-bulldog': FrenchBulldogVsEnglishBulldog,
+  'how-to-avoid-bulldog-puppy-scams-alabama': HowToAvoidBulldogPuppyScamsAlabama,
+  'french-bulldog-colors-genetics-buyers-guide': FrenchBulldogColorsGeneticsBuyersGuide,
 };
 
 const categoryLabel: Record<string, string> = {

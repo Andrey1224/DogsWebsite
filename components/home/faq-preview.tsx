@@ -13,7 +13,8 @@ const topFaqs = [
   },
   {
     question: 'What are the pickup and delivery options?',
-    answer: 'You can pick up near Falkville, Alabama by appointment or choose courier delivery.',
+    answer:
+      'You can pick up near Falkville, Alabama by appointment, or we can deliver your puppy ourselves.',
   },
 ];
 

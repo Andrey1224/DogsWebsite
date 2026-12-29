@@ -49,7 +49,7 @@ const FeaturedReviewsCarousel = dynamic(
 export const metadata = buildMetadata({
   title: 'Bulldog Puppies in Alabama',
   description:
-    'French and English bulldog puppies available in Alabama with secure deposits, appointment pickup in Falkville, and vetted delivery options from Exotic Bulldog Legacy.',
+    'French and English bulldog puppies available in Alabama with secure deposits, appointment pickup in Falkville, and delivery by the breeder at Exotic Bulldog Legacy.',
   path: '/',
   image: 'https://images.exoticbulldog.dev/hero/english-bulldog.jpg',
 });
@@ -96,7 +96,7 @@ const serviceAreaCards = [
   {
     title: 'Huntsville Families',
     description:
-      'Pickup and flight nanny details for Huntsville, Madison, Decatur, and Rocket City families.',
+      'Pickup and delivery details for Huntsville, Madison, Decatur, and Rocket City families.',
     href: '/locations/huntsville-al',
   },
 ];
@@ -114,7 +114,8 @@ const faqs = [
   },
   {
     question: 'What are the pickup options?',
-    answer: 'You can pick up near Falkville, Alabama by appointment or choose courier delivery.',
+    answer:
+      'You can pick up near Falkville, Alabama by appointment, or we can deliver your puppy ourselves.',
   },
 ];
 
@@ -189,8 +190,8 @@ function HeroSection() {
           </h1>
           <p className="max-w-lg text-lg leading-relaxed text-slate-400 md:text-xl">
             Contact us to meet your future puppy. Once we&apos;ve confirmed your match and
-            you&apos;ve signed our contract, a $300 deposit secures your reservation. Choose
-            appointment pickup in Falkville or vetted courier delivery.
+            you&apos;ve signed our contract, a $300 deposit secures your reservation. Pick up in
+            Falkville by appointment, or ask us to deliver.
           </p>
           <div className="flex flex-wrap gap-4">
             <ActionLink href="/puppies" variant="primary">
@@ -273,7 +274,7 @@ function LogisticsSection() {
             your future puppy. Once we&apos;ve confirmed you as the buyer and confirmed the
             puppy&apos;s availability, you&apos;ll receive a contract to sign — then a $300 deposit
             secures your reservation. From there we coordinate pickup in Falkville (by appointment)
-            or arrange trusted delivery to your door.
+            or plan a delivery.
           </p>
           <div className="space-y-4 rounded-3xl border border-slate-800 bg-[#0f1629] p-6">
             <div className="flex gap-4">
@@ -295,8 +296,12 @@ function LogisticsSection() {
               <div>
                 <h3 className="text-lg font-semibold text-white">Pickup or delivery</h3>
                 <p className="text-sm text-slate-400">
-                  Meet us by appointment near Falkville, just outside Cullman, Alabama, or request
-                  vetted courier/flight nanny delivery. We share transport quotes upfront.
+                  Meet us by appointment near Falkville, just outside{' '}
+                  <Link href="/locations/cullman-al" className="text-orange-400! hover:underline">
+                    Cullman, Alabama
+                  </Link>
+                  , or ask us to deliver. We drive or fly with your puppy ourselves and agree on any
+                  cost with you in advance.
                 </p>
               </div>
             </div>
@@ -371,10 +376,9 @@ function ServiceAreasSection() {
             Pickup &amp; Delivery for Alabama Families
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-400 md:text-base">
-            Families across Alabama can schedule appointment pickup in Falkville or ask about
-            trusted delivery options. We regularly help buyers from Birmingham, Huntsville, and
-            nearby communities understand pickup timing, airport delivery, and what to expect before
-            bringing a puppy home.
+            Families across Alabama can pick up in Falkville by appointment or ask us to deliver.
+            Find drive times and delivery options for Birmingham, Huntsville, and nearby
+            communities.
           </p>
         </div>
 
@@ -483,6 +487,12 @@ function CallToAction() {
             Schedule a visit
           </ActionLink>
         </div>
+        <p className="relative z-10 mt-6 text-sm text-slate-400">
+          Don&apos;t see the right puppy?{' '}
+          <Link href="/waitlist" className="font-semibold text-orange-400! hover:underline">
+            Join our waitlist
+          </Link>
+        </p>
       </div>
     </section>
   );

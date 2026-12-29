@@ -4,13 +4,15 @@ type HoursEntry = {
   closes: string;
 };
 
+// Hours for calls and messages. Visits are by appointment only.
 const DEFAULT_HOURS: HoursEntry[] = [
-  { day: 'Monday', opens: '09:00', closes: '19:00' },
-  { day: 'Tuesday', opens: '09:00', closes: '19:00' },
-  { day: 'Wednesday', opens: '09:00', closes: '19:00' },
-  { day: 'Thursday', opens: '09:00', closes: '19:00' },
-  { day: 'Friday', opens: '09:00', closes: '19:00' },
-  { day: 'Saturday', opens: '09:00', closes: '17:00' },
+  { day: 'Monday', opens: '10:00', closes: '21:00' },
+  { day: 'Tuesday', opens: '10:00', closes: '21:00' },
+  { day: 'Wednesday', opens: '10:00', closes: '21:00' },
+  { day: 'Thursday', opens: '10:00', closes: '21:00' },
+  { day: 'Friday', opens: '10:00', closes: '21:00' },
+  { day: 'Saturday', opens: '10:00', closes: '21:00' },
+  { day: 'Sunday', opens: '10:00', closes: '21:00' },
 ];
 
 // Service Area Business: the kennel is a private home. Only the town is ever public, so the
@@ -88,7 +90,7 @@ export const BUSINESS_PROFILE = {
     'Responsible French & English bulldog breeding program in Falkville, Alabama with concierge placement support.',
   slogan: 'Trusted French & English bulldogs raised with southern warmth.',
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'mosss73@myyahoo.com',
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? '+17724044470',
+  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? '+17727779757',
   address: PUBLIC_ADDRESS,
   areaServed: ['Alabama', 'Georgia', 'Florida', 'Tennessee'],
   priceRange: '$$$',

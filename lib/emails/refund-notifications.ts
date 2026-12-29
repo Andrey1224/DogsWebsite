@@ -181,7 +181,7 @@ export function generateCustomerRefundEmail(data: RefundData): string {
   const safeReason = escapeHtml(data.reason);
   const puppyUrl = `${siteUrl}/puppies/${data.puppySlug}`;
   const providerLabel = data.paymentProvider === 'stripe' ? 'Stripe' : 'PayPal';
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@exoticbulldoglegacy.com';
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'mosss73@myyahoo.com';
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '';
 
   // Refund processing time varies by provider

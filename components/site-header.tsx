@@ -7,6 +7,7 @@ import { Menu, X, PawPrint, ChevronRight } from 'lucide-react';
 
 const navLinks = [
   { name: 'Available Puppies', href: '/puppies' },
+  { name: 'Waitlist', href: '/waitlist' },
   { name: 'Reviews', href: '/reviews' },
   { name: 'FAQ', href: '/faq' },
   { name: 'About', href: '/about' },
@@ -111,7 +112,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Links. `!`: the global `a { color: inherit }` rule overrides plain text color utilities */}
-          <div className="hidden items-center gap-8 lg:flex">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -125,8 +126,8 @@ export function SiteHeader() {
             ))}
           </div>
 
-          {/* Right Actions */}
-          <div className="hidden items-center gap-4 lg:flex">
+          {/* Right Actions: below xl the links need the space, and "Available Puppies" leads there too */}
+          <div className="hidden items-center gap-4 xl:flex">
             {/* CTA Button */}
             <Link
               href="/puppies"
@@ -156,7 +157,7 @@ export function SiteHeader() {
         id="mobile-menu"
         ref={mobileMenuRef}
         className={`
-          fixed inset-0 z-[60] bg-[#0B1120] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]
+          fixed inset-0 z-[60] flex flex-col bg-[#0B1120] transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]
           ${mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}
         `}
         aria-hidden={!mobileMenuOpen}
@@ -181,7 +182,7 @@ export function SiteHeader() {
         </div>
 
         {/* Mobile Links */}
-        <nav className="flex flex-col gap-6 p-8">
+        <nav className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -200,10 +201,10 @@ export function SiteHeader() {
         </nav>
 
         {/* Mobile Footer Actions */}
-        <div className="absolute bottom-0 left-0 w-full border-t border-slate-800 bg-[#0f1629] p-8">
+        <div className="border-t border-slate-800 bg-[#0f1629] px-8 py-6">
           <Link
             href="/puppies"
-            className="mb-4 block w-full rounded-xl border border-slate-700 bg-transparent py-4 text-center text-lg font-bold text-slate-300! transition-all hover:border-orange-500 hover:text-orange-400!"
+            className="block w-full rounded-xl border border-slate-700 bg-transparent py-4 text-center text-lg font-bold text-slate-300! transition-all hover:border-orange-500 hover:text-orange-400!"
             onClick={() => setMobileMenuOpen(false)}
           >
             Find Available Puppies

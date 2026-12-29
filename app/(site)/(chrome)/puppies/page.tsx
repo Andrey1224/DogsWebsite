@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { FaqAccordion } from '@/components/home/faq-accordion';
 import { JsonLd } from '@/components/json-ld';
+import { PriceRanges } from '@/components/price-ranges';
 import { PuppyCard } from '@/components/puppy-card';
 import { PuppyFilters } from '@/components/puppy-filters';
 import { bucketPuppiesByStatus, getFilteredPuppies } from '@/lib/supabase/queries';
@@ -43,7 +44,7 @@ const puppiesFaqs = [
   {
     question: 'What pickup or delivery options are available?',
     answer:
-      'Pickup takes place by appointment near Falkville, Alabama. Delivery options, including flight-nanny transport, may also be available depending on your location and timing — contact us for details, or see our Terms page for the full delivery policy.',
+      'Pickup takes place by appointment near Falkville, Alabama. We also deliver puppies ourselves, by car or by flying with your puppy. Contact us to plan it, or see our Terms page for the full delivery policy.',
   },
 ];
 
@@ -132,7 +133,7 @@ export default async function PuppiesPage({
           <p className="max-w-xl text-lg text-slate-400">
             {hasGlobalAvailable
               ? 'Meet our currently available French and English Bulldog puppies near Falkville, Alabama. Open a profile for photos, pricing, temperament notes, and available health information.'
-              : 'No puppies are available to reserve today. Browse previously placed puppies below or contact us about upcoming litters.'}
+              : 'No puppies are available to reserve today. Browse previously placed puppies below or join our free waitlist to hear about upcoming litters.'}
           </p>
           <div className="mt-6">
             {hasGlobalAvailable ? (
@@ -147,10 +148,10 @@ export default async function PuppiesPage({
               </Link>
             ) : (
               <Link
-                href="/contact"
+                href="/waitlist"
                 className="inline-flex items-center justify-center rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/20 transition-all hover:bg-orange-600"
               >
-                Ask About Upcoming Litters
+                Join the Waitlist
               </Link>
             )}
           </div>
@@ -167,8 +168,11 @@ export default async function PuppiesPage({
         <div id="available-now">
           {puppies.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-slate-700 bg-[#151e32]/50 p-10 text-center text-sm text-slate-400">
-              No puppies match the selected filters right now. Adjust your search or reach out via
-              the contact bar for upcoming litters.
+              No puppies match the selected filters right now. Adjust your search or{' '}
+              <Link href="/waitlist" className="text-orange-400! hover:underline">
+                join our waitlist
+              </Link>{' '}
+              to hear about upcoming litters.
             </div>
           ) : (
             <>
@@ -187,8 +191,8 @@ export default async function PuppiesPage({
                 <div className={available.length > 0 ? 'mt-16' : ''}>
                   <h2 className="text-2xl font-bold text-white md:text-3xl">Upcoming Litters</h2>
                   <p className="mt-2 max-w-2xl text-sm text-slate-400">
-                    These litters aren&apos;t available to reserve yet — contact us to ask about
-                    timing.
+                    You can&apos;t reserve these puppies yet. Join our waitlist, and we&apos;ll
+                    contact you with news.
                   </p>
                   <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {upcoming.map((puppy, index) => (
@@ -218,6 +222,32 @@ export default async function PuppiesPage({
               )}
             </>
           )}
+        </div>
+
+        <PriceRanges />
+
+        {/* Waitlist */}
+        <div className="mt-16 rounded-3xl border border-slate-800 bg-[#0f1629] p-8">
+          <h2 className="text-2xl font-bold text-white md:text-3xl">
+            Waiting for the Right Puppy?
+          </h2>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
+            Join our free waitlist, and we&apos;ll contact you when we have news about a litter.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Link
+              href="/waitlist?breed=french"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:border-orange-500"
+            >
+              Join Our French Bulldog Waitlist
+            </Link>
+            <Link
+              href="/waitlist?breed=english"
+              className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-center text-sm font-semibold text-white transition-all hover:border-orange-500"
+            >
+              Join Our English Bulldog Waitlist
+            </Link>
+          </div>
         </div>
 
         {/* How the Process Works */}
@@ -264,10 +294,16 @@ export default async function PuppiesPage({
             Pickup &amp; Delivery Options for Alabama Buyers
           </h2>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-400 md:text-base">
-            Found a puppy you love? Families from Birmingham, Huntsville, and surrounding Alabama
-            communities can review pickup and delivery options before reaching out.
+            Found a puppy you love? Families from Cullman, Huntsville, Birmingham, and nearby
+            Alabama communities can review pickup and delivery options before reaching out.
           </p>
           <div className="mt-6 flex flex-col gap-3 text-sm font-medium sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+            <Link
+              href="/locations/cullman-al"
+              className="text-orange-400 transition-colors hover:text-orange-300"
+            >
+              Cullman pickup details
+            </Link>
             <Link
               href="/locations/birmingham-al"
               className="text-orange-400 transition-colors hover:text-orange-300"
@@ -298,6 +334,13 @@ export default async function PuppiesPage({
               className="text-orange-400 hover:underline"
             >
               DNA &amp; Health Tests Guide
+            </Link>
+            , and see{' '}
+            <Link
+              href="/blog/how-to-avoid-bulldog-puppy-scams-alabama"
+              className="text-orange-400 hover:underline"
+            >
+              how to avoid a puppy scam
             </Link>
             .
           </p>

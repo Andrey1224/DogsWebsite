@@ -39,10 +39,9 @@ export default function LocationsPage() {
             French &amp; English Bulldog Puppies in Alabama
           </h1>
           <p className="text-lg text-slate-400">
-            Based in Alabama, Exotic Bulldog Legacy offers pickup by appointment and nationwide
-            delivery via flight nanny. Compare our Cullman, Decatur, Huntsville, and Birmingham
-            pages for honest drive-time estimates, local logistics, delivery options, and
-            city-specific FAQs.
+            Based in Alabama, Exotic Bulldog Legacy offers pickup by appointment and delivers
+            puppies in person. See our Cullman, Decatur, Huntsville, and Birmingham pages for drive
+            times, delivery options, and local FAQs.
           </p>
         </div>
       </div>
@@ -56,8 +55,7 @@ export default function LocationsPage() {
             <p>
               Exotic Bulldog Legacy is based near Falkville, about 20 minutes north of Cullman,
               Alabama. Families from Cullman, Decatur, Madison, Huntsville, Birmingham, and
-              surrounding communities can arrange pickup by appointment or ask about safe delivery
-              and flight nanny options.
+              surrounding communities can arrange pickup by appointment or ask us to deliver.
             </p>
             <p>
               Most families begin by viewing available puppies online, asking questions through our
@@ -134,9 +132,10 @@ export default function LocationsPage() {
               surprise visits because puppy care, family schedules, and safety come first.
             </p>
             <p>
-              For families outside the immediate area, delivery or meetup options may be available
-              depending on timing, distance, and puppy readiness. We can discuss ground
-              transportation, airport coordination, or flight nanny delivery when appropriate.
+              We deliver puppies ourselves, driving up to about eight hours from Falkville. Meeting
+              you halfway is usually free, and delivery to your door has a fee we agree on in
+              advance. For longer distances, the breeder can fly with your puppy to an airport we
+              agree on.
             </p>
           </div>
         </div>

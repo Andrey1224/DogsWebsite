@@ -88,9 +88,7 @@ describe('Reviews Page', () => {
   it('renders description text', async () => {
     await renderReviewsPage();
 
-    expect(
-      screen.getByText(/From first kennel visits to flight nanny hand-offs/i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Read what families say about meeting us/i)).toBeInTheDocument();
   });
 
   it('renders stats computed from real review data', async () => {

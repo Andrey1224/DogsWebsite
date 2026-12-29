@@ -63,9 +63,9 @@ describe('About Page', () => {
     renderAboutPage();
 
     expect(screen.getByText('10+')).toBeInTheDocument();
-    expect(screen.getByText('2019')).toBeInTheDocument();
+    expect(screen.queryByText(/2019/)).not.toBeInTheDocument();
     expect(screen.getByText('100%')).toBeInTheDocument();
-    expect(screen.getByText(/Years with bulldogs/i)).toBeInTheDocument();
+    expect(screen.getByText(/Years raising & showing dogs/i)).toBeInTheDocument();
   });
 
   it('renders quote block', () => {

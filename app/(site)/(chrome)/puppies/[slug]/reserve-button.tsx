@@ -145,10 +145,10 @@ export function ReserveButton({
         </p>
         <p className="text-sm text-slate-400">
           View our other listings or{' '}
-          <a href="/contact" className="font-semibold text-orange-400 hover:underline">
-            contact us
+          <a href="/waitlist" className="font-semibold text-orange-400 hover:underline">
+            join our waitlist
           </a>{' '}
-          about upcoming litters.
+          to hear about upcoming litters.
         </p>
       </div>
     );

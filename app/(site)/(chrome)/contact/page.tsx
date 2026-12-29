@@ -83,7 +83,7 @@ export default async function ContactPage({
               </div>
               <div className="flex items-center gap-2">
                 <Clock size={16} className="text-orange-400" />
-                <span>9am – 7pm CT (Mon-Sat)</span>
+                <span>Calls and messages: 10 AM – 9 PM CT, every day</span>
               </div>
             </div>
           </div>

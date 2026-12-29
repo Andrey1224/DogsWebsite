@@ -45,8 +45,8 @@ export function ContactBar({ channels, liveChatEnabled = false }: ContactBarProp
   return (
     <aside
       className={`fixed bottom-6 left-1/2 z-50 w-[95%] max-w-4xl -translate-x-1/2 ${
-        // On phones the bar covers the inquiry form, and /contact already lists every channel.
-        pathname === '/contact' ? 'hidden sm:block' : ''
+        // On phones the bar covers the form on these pages.
+        pathname === '/contact' || pathname === '/waitlist' ? 'hidden sm:block' : ''
       }`}
     >
       <div className="flex items-center justify-between rounded-full border border-slate-600/50 bg-[#1E293B]/80 p-1.5 pl-3 pr-1.5 shadow-2xl backdrop-blur-xl sm:gap-4 sm:justify-start sm:py-2 sm:pl-6 sm:pr-10">

@@ -65,8 +65,8 @@ export default async function ReviewsPage() {
             </span>
           </h1>
           <p className="text-lg text-slate-400">
-            From first kennel visits to flight nanny hand-offs, our team stays involved at every
-            step. These stories highlight the transparent experience we deliver.
+            Read what families say about meeting us, bringing their puppy home, and staying in touch
+            afterward.
           </p>
         </div>
 

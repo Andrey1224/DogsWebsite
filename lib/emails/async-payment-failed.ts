@@ -56,7 +56,7 @@ function generateAsyncPaymentFailedEmail(data: AsyncPaymentFailedData): string {
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
   const safePuppyName = escapeHtml(data.puppyName);
   const puppyUrl = `${siteUrl}/puppies/${data.puppySlug}`;
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@exoticbulldoglegacy.com';
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'mosss73@myyahoo.com';
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '';
 
   return `

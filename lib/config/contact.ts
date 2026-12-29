@@ -80,18 +80,19 @@ function normalizeInstagramHandle(raw?: string, fallback?: string): string | und
 
 const DEFAULTS = {
   phone: {
+    display: '+1 (772) 777-9757',
+    e164: '+17727779757',
+  },
+  // Extra line: SMS and WhatsApp only, no calls.
+  secondaryPhone: {
     display: '+1 (772) 404-4470',
     e164: '+17724044470',
-  },
-  personalPhone: {
-    display: '+1 (772) 777-9442',
-    e164: '+17727779442',
   },
   email: {
     address: 'mosss73@myyahoo.com',
   },
   whatsapp: {
-    link: 'https://wa.me/17727779442',
+    link: 'https://wa.me/17727779757',
   },
   telegram: {
     handle: 'exoticbulldoglevel',
@@ -113,15 +114,9 @@ const envPhoneE164 = normalizeE164(envPhoneRaw);
 const phoneDisplay = formatDisplayPhone(envPhoneE164, envPhoneRaw) ?? DEFAULTS.phone.display;
 const phoneE164 = envPhoneE164 ?? DEFAULTS.phone.e164;
 
-const envPersonalPhoneRaw =
-  readEnv('NEXT_PUBLIC_PERSONAL_PHONE') ?? readEnv('NEXT_PUBLIC_WHATSAPP');
-const envPersonalPhoneE164 = normalizeE164(envPersonalPhoneRaw);
-const personalPhoneDisplay =
-  formatDisplayPhone(envPersonalPhoneE164, envPersonalPhoneRaw) ?? DEFAULTS.personalPhone.display;
-const personalPhoneE164 = envPersonalPhoneE164 ?? DEFAULTS.personalPhone.e164;
-
 const emailAddress = readEnv('NEXT_PUBLIC_CONTACT_EMAIL') ?? DEFAULTS.email.address;
-const whatsAppLink = buildWhatsappLink(personalPhoneE164, DEFAULTS.whatsapp.link);
+// WhatsApp always follows the main number, so a stale env value cannot bring back an old one.
+const whatsAppLink = buildWhatsappLink(phoneE164, DEFAULTS.whatsapp.link);
 const telegramDetails = buildTelegramLink(
   readEnv('NEXT_PUBLIC_TELEGRAM_USERNAME'),
   DEFAULTS.telegram.link,
@@ -135,10 +130,7 @@ export const CONTACT_DETAILS = {
     display: phoneDisplay,
     e164: phoneE164,
   },
-  personalPhone: {
-    display: personalPhoneDisplay,
-    e164: personalPhoneE164,
-  },
+  secondaryPhone: DEFAULTS.secondaryPhone,
   email: {
     address: emailAddress,
   },
@@ -168,28 +160,27 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
 export const CONTACT_CARDS: ContactCard[] = [
   {
     id: 'call',
-    label: 'Business phone',
+    label: 'Call or text',
     value: CONTACT_DETAILS.phone.display,
     href: `tel:${CONTACT_DETAILS.phone.e164}`,
     description:
-      'Primary business line for calls, SMS, appointments, pickup logistics, and official questions.',
+      'Our main number for questions, visits, video calls, and pickup or delivery plans.',
   },
   {
     id: 'whatsapp',
-    label: 'WhatsApp (personal)',
-    value: CONTACT_DETAILS.personalPhone.display,
+    label: 'WhatsApp',
+    value: CONTACT_DETAILS.phone.display,
     href: CONTACT_DETAILS.whatsapp.link,
-    description:
-      'Personal line for fast WhatsApp replies, puppy photos, videos, and quick updates.',
+    description: `Message us for puppy photos and videos. You can also text or WhatsApp our second line, ${CONTACT_DETAILS.secondaryPhone.display}.`,
   },
   ...(TELEGRAM_CONFIRMED
     ? [
         {
           id: 'telegram' as const,
-          label: 'Telegram (personal)',
-          value: CONTACT_DETAILS.personalPhone.display,
+          label: 'Telegram',
+          value: `@${CONTACT_DETAILS.telegram.handle}`,
           href: CONTACT_DETAILS.telegram.link,
-          description: 'Personal Telegram contact for quick questions and direct messaging.',
+          description: 'Message us on Telegram with quick questions.',
         },
       ]
     : []),
@@ -206,6 +197,6 @@ export const CONTACT_COPY = {
   crisp: {
     welcome:
       'Hi there! Tell us about the bulldog you’re looking for and we’ll share photos, pricing, and timelines.',
-    offline: `We’re currently away. Tap WhatsApp or Telegram at ${CONTACT_DETAILS.personalPhone.display}, or call the business line at ${CONTACT_DETAILS.phone.display}.`,
+    offline: `We’re away right now. Call, text, or WhatsApp us at ${CONTACT_DETAILS.phone.display}.`,
   },
 };

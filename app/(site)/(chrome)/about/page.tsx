@@ -27,8 +27,8 @@ export const metadata = buildMetadata({
 });
 
 const stats = [
-  { value: '10+', label: 'Years with bulldogs' },
-  { value: '2019', label: 'Family-run since' },
+  { value: '10+', label: 'Years raising & showing dogs' },
+  { value: '2', label: 'Bulldog breeds' },
   { value: '100%', label: 'Lifetime support' },
 ];
 
@@ -80,10 +80,10 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="max-w-xl text-lg leading-relaxed text-slate-400">
-              We are a small family breeder in Alabama, founded in 2019 with one goal in mind:
-              raising healthy, confident, and well-balanced Bulldogs. What began with a single puppy
-              who stole our hearts grew into a program shaped by intention, responsibility, and
-              genuine care.
+              We are a small family breeder in Alabama with over a decade of hands-on experience in
+              raising, caring for, and showing dogs. Exotic Bulldog Legacy grew naturally from a
+              lifelong passion for dogs, and we work to raise healthy, confident, and well-balanced
+              Bulldogs.
             </p>
             <p className="max-w-xl text-lg leading-relaxed text-slate-400">
               Every pairing, every pregnancy, and every puppy is raised as if they were our own. No
