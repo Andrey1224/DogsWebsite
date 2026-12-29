@@ -210,7 +210,16 @@ describe('submitContactInquiry', () => {
     expect(mocks.sendCustomerConfirmation).toHaveBeenCalledWith({
       name: 'Jane Doe',
       email: 'jane@example.com',
+      kind: 'inquiry',
     });
+  });
+
+  it('sends the waitlist confirmation for a waitlist request', async () => {
+    await submitContactInquiry({ status: 'idle' }, createFormData({ contextPath: '/waitlist' }));
+
+    expect(mocks.sendCustomerConfirmation).toHaveBeenCalledWith(
+      expect.objectContaining({ kind: 'waitlist' }),
+    );
   });
 
   it('saves where the family came from and tells the owner', async () => {

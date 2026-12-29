@@ -110,6 +110,29 @@ describe('Email Notifications', () => {
   });
 
   describe('sendCustomerConfirmation', () => {
+    it('confirms a waitlist request without promising puppies or a date', async () => {
+      await sendCustomerConfirmation({
+        name: 'Jane Smith',
+        email: 'jane@example.com',
+        kind: 'waitlist',
+      });
+
+      const { subject, html } = mockSend.mock.calls[0][0];
+      expect(subject).toContain('Waitlist');
+      expect(html).toContain("You're on the Waitlist");
+      expect(html).toContain("doesn't reserve a puppy");
+      expect(html).not.toContain('within one business day');
+    });
+
+    it('keeps the button readable and formats the phone number', async () => {
+      await sendCustomerConfirmation({ name: 'Jane Smith', email: 'jane@example.com' });
+
+      const { html } = mockSend.mock.calls[0][0];
+      expect(html).toContain('within one business day');
+      expect(html).toMatch(/class="btn" style="color: #ffffff;"/);
+      expect(html).toMatch(/href="tel:\+1\d{10}" class="contact-value">\+1 \(\d{3}\) \d{3}-\d{4}</);
+    });
+
     it('should send customer confirmation with correct parameters', async () => {
       await sendCustomerConfirmation({
         name: 'John Doe',

@@ -1,5 +1,6 @@
 import { Resend } from 'resend';
 import { generateCustomerConfirmationEmail } from './simple-templates';
+import type { CustomerConfirmationKind } from './simple-templates';
 import { getEmailDeliveryReason, shouldSendTransactionalEmails } from './delivery-control';
 
 // Create a factory function for better testability
@@ -19,9 +20,19 @@ function getResendClient() {
 interface CustomerConfirmationParams {
   name: string;
   email: string;
+  kind?: CustomerConfirmationKind;
 }
 
-export async function sendCustomerConfirmation({ name, email }: CustomerConfirmationParams) {
+const SUBJECTS: Record<CustomerConfirmationKind, string> = {
+  inquiry: "Your Exotic Bulldog Legacy Inquiry - We'll Be in Touch Soon! 🐾",
+  waitlist: "You're on the Exotic Bulldog Legacy Waitlist 🐾",
+};
+
+export async function sendCustomerConfirmation({
+  name,
+  email,
+  kind = 'inquiry',
+}: CustomerConfirmationParams) {
   if (!shouldSendTransactionalEmails()) {
     console.info(
       `[Email] Skipping customer confirmation (delivery disabled: ${getEmailDeliveryReason()})`,
@@ -33,8 +44,8 @@ export async function sendCustomerConfirmation({ name, email }: CustomerConfirma
     const { data, error } = await getResendClient().emails.send({
       from: process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev',
       to: [email],
-      subject: "Your Exotic Bulldog Legacy Inquiry - We'll Be in Touch Soon! 🐾",
-      html: generateCustomerConfirmationEmail(name),
+      subject: SUBJECTS[kind],
+      html: generateCustomerConfirmationEmail(name, kind),
     });
 
     if (error) {

@@ -31,6 +31,12 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
+## In `dev`, not deployed: waitlist confirmation email (Dec 29, 2026, `EBL-T-011`)
+
+- **`sendCustomerConfirmation`** takes `kind: 'inquiry' | 'waitlist'`; `submitContactInquiry` picks it from `contextPath`. The waitlist copy promises no date and no reserved puppy.
+- **Email links:** mail clients recolor links, so button text color is set inline. The phone number is formatted, and the customer button opens `/puppies`.
+- **Checks:** links, lint, typecheck, unit tests (917 passed, 12 skipped), build. Playwright E2E and a real send of the new email weren't run.
+
 ## Live (PR #39): raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/dry-food-vs-raw-diet-bulldogs`** has a new "How to Handle Raw Food Safely" section (CDC, FDA). The rest is the owner's text and stays as is.
