@@ -50,7 +50,7 @@ export const locations: Location[] = [
       {
         type: 'Pickup by Appointment',
         description:
-          'Our pickup area is near Falkville, approximately an hour from much of the Birmingham metro depending on the starting point, route, and traffic. Contact us to arrange an appointment before traveling. The private pickup address is shared according to our reservation and safety process.',
+          'Our pickup area is near Falkville, approximately an hour from much of the Birmingham metro depending on the starting point, route, and traffic. Contact us to arrange an appointment before traveling. We will send you the full address when you schedule a visit.',
       },
       {
         type: 'Delivery by Car',
@@ -188,7 +188,7 @@ export const locations: Location[] = [
       {
         type: 'Local Pickup by Appointment',
         description:
-          'Cullman families are close enough for a straightforward pickup near Falkville. We confirm the appointment and share the private pickup details after a puppy is reserved.',
+          'Cullman families are close enough for a straightforward pickup near Falkville. We will send you the full address when you schedule a visit.',
       },
       {
         type: 'Meetup or Home Delivery',
@@ -205,7 +205,7 @@ export const locations: Location[] = [
       {
         question: 'How close is Exotic Bulldog Legacy to Cullman?',
         answer:
-          'We are based near Falkville, approximately 16 miles or about 20 minutes north of Cullman in normal driving conditions. Travel time varies by your starting point, traffic, and weather. The private pickup location is shared after a puppy is reserved.',
+          'We are based near Falkville, approximately 16 miles or about 20 minutes north of Cullman in normal driving conditions. Travel time varies by your starting point, traffic, and weather. We will send you the full address when you schedule a visit.',
       },
       {
         question: 'Do you have a public storefront in Cullman?',
@@ -261,7 +261,7 @@ export const locations: Location[] = [
       {
         question: 'How far is the pickup area from Decatur?',
         answer:
-          'Falkville is roughly 20 miles south of Decatur, commonly around a 30-minute drive in normal conditions. Your actual time depends on your starting point, traffic, and weather. We confirm the private pickup details after reservation.',
+          'Falkville is roughly 20 miles south of Decatur, commonly around a 30-minute drive in normal conditions. Your actual time depends on your starting point, traffic, and weather. We will send you the full address when you schedule a visit.',
       },
       {
         question: 'Do you serve Hartselle and Priceville families?',
