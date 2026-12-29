@@ -241,6 +241,47 @@ describe('ArticlePage', () => {
     ).toHaveAttribute('src', '/images/blog/french-bulldog-vs-english-bulldog.jpg');
   });
 
+  it('renders the puppy scam guide with its FAQ schema and official sources', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({
+        params: Promise.resolve({ slug: 'how-to-avoid-bulldog-puppy-scams-alabama' }),
+      }),
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Alaska Airlines' })).toHaveAttribute(
+      'href',
+      'https://www.alaskacargo.com/petconnect/restrictions',
+    );
+    expect(screen.getByRole('link', { name: /puppy families/i })).toHaveAttribute(
+      'href',
+      '/reviews',
+    );
+    const schema = JSON.parse(
+      document.getElementById('faq-how-to-avoid-bulldog-puppy-scams-alabama')?.textContent ?? '{}',
+    );
+    expect(schema.mainEntity).toHaveLength(4);
+  });
+
+  it('keeps the related links of the French vs English guide stable', async () => {
+    const { sanityFetch } = await import('@/sanity/lib/client');
+    vi.mocked(sanityFetch).mockResolvedValueOnce([]);
+
+    render(
+      await ArticlePage({ params: Promise.resolve({ slug: 'french-bulldog-vs-english-bulldog' }) }),
+    );
+
+    expect(screen.queryByRole('link', { name: /puppy scam/i })).not.toBeInTheDocument();
+  });
+
   it('uses search-focused metadata for the French vs English Bulldog guide', async () => {
     const metadata = await generateMetadata({
       params: Promise.resolve({ slug: 'french-bulldog-vs-english-bulldog' }),

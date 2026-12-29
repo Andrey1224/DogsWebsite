@@ -148,6 +148,25 @@ export const LOCAL_POSTS: LocalPostDetails[] = [
       'Learn how high-carbohydrate commercial dog food affects digestion, skin health, and metabolism. Discover how to choose a healthier diet for your dog.',
     publishedAt: '2026-03-11T21:03:37.502Z',
   },
+  {
+    // Kept last: "You might also like" takes the first posts of this list.
+    id: 'local-post-how-to-avoid-bulldog-puppy-scams-alabama',
+    slug: 'how-to-avoid-bulldog-puppy-scams-alabama',
+    title: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+    excerpt:
+      'Scammers have used our puppies’ photos and copied our page. Learn how common bulldog scams work and how to check a breeder before you send money.',
+    category: 'Care',
+    categoryLabel: 'Puppy Buyer Safety',
+    readTime: '6 min',
+    date: 'December 29, 2026',
+    image: '/images/blog/how-to-avoid-bulldog-puppy-scams-alabama.jpg',
+    imageAlt: 'French Bulldog puppy raised by Exotic Bulldog Legacy sitting in the grass.',
+    featured: false,
+    seoTitle: 'How to Avoid a Bulldog Puppy Scam in Alabama',
+    seoDescription:
+      'Scammers copied our page and used our puppy photos. Learn how bulldog puppy scams work and how to check a breeder in Alabama before you send money.',
+    publishedAt: '2026-12-29T18:00:00.000Z',
+  },
 ];
 
 export function getLocalPost(slug: string): LocalPostDetails | undefined {

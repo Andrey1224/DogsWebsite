@@ -326,6 +326,13 @@ export default async function PuppiesPage({
             >
               DNA &amp; Health Tests Guide
             </Link>
+            , and see{' '}
+            <Link
+              href="/blog/how-to-avoid-bulldog-puppy-scams-alabama"
+              className="text-orange-400 hover:underline"
+            >
+              how to avoid a puppy scam
+            </Link>
             .
           </p>
           <div className="mt-4 flex flex-col gap-3 text-sm font-medium sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">

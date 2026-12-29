@@ -31,6 +31,12 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
+## Local in `dev`, not deployed: puppy scam guide (Dec 29, 2026, `EBL-T-012`)
+
+- **`/blog/how-to-avoid-bulldog-puppy-scams-alabama`**, linked from `/puppies` and `/faq`. Claims were checked against BBB, FTC, Alaska Cargo, and Delta on Dec 29, 2026; recheck airline rules before reusing them.
+- **Order matters:** it's last in `LOCAL_POSTS`, so related links on the French vs English guide (observation window until Jan 23) don't change. A unit test covers this.
+- **At release:** set `date` and `publishedAt` in `lib/blog/local-posts.ts` to the release day.
+
 ## Local in `dev`, not deployed: waitlist page (Dec 29, 2026, `EBL-T-011`)
 
 - **`/waitlist`** (`?breed=french|english` preselects): free request, no dates, no reserved place, no deposit. `joinWaitlist` composes a message ("Waitlist request: French Bulldog") and calls `submitContactInquiry`, so storage, rate limit, bot check, and both emails are the contact form's. No migration. In the DB, `utm.context_path` is `/waitlist`.

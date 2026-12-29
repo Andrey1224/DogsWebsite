@@ -33,6 +33,10 @@ export const faqData: FaqCategory[] = [
         question: 'How do I know the site is legitimate?',
         answer:
           "Meet us and your puppy on a video call or in person before you pay anything. You'll get a written contract to sign first, and we only take a deposit after that. Card deposits go through Stripe. Once you reserve, we send regular videos and updates until your puppy goes home.",
+        link: {
+          text: 'Learn how to spot a puppy scam →',
+          href: '/blog/how-to-avoid-bulldog-puppy-scams-alabama',
+        },
       },
       {
         question: 'What is the price range for your puppies?',
