@@ -1,3 +1,5 @@
+import { CONTACT_DETAILS } from '@/lib/config/contact';
+
 interface InquiryData {
   name: string;
   email: string;
@@ -127,9 +129,9 @@ export function generateOwnerNotificationEmail(inquiry: InquiryData): string {
 
         <div class="actions">
             <h3>Quick Actions</h3>
-            <a href="mailto:${safeEmail}" class="btn btn-email">📧 Reply via Email</a>
-            ${safePhone ? `<a href="tel:${safePhone}" class="btn btn-phone">📞 Call Customer</a>` : ''}
-            ${safePuppySlug ? `<a href="${siteUrl}/puppies/${safePuppySlug}" class="btn btn-view">👁️ View Puppy</a>` : ''}
+            <a href="mailto:${safeEmail}" class="btn btn-email" style="color: #ffffff;">📧 Reply via Email</a>
+            ${safePhone ? `<a href="tel:${safePhone}" class="btn btn-phone" style="color: #ffffff;">📞 Call Customer</a>` : ''}
+            ${safePuppySlug ? `<a href="${siteUrl}/puppies/${safePuppySlug}" class="btn btn-view" style="color: #ffffff;">👁️ View Puppy</a>` : ''}
         </div>
 
         <div class="footer">
@@ -142,8 +144,30 @@ export function generateOwnerNotificationEmail(inquiry: InquiryData): string {
   `;
 }
 
-export function generateCustomerConfirmationEmail(name: string): string {
-  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE || '+17727779757';
+export type CustomerConfirmationKind = 'inquiry' | 'waitlist';
+
+const CONFIRMATION_COPY: Record<
+  CustomerConfirmationKind,
+  { title: string; intro: string; next: string }
+> = {
+  inquiry: {
+    title: 'Thank You for Your Interest!',
+    intro: 'Your inquiry has been received by Exotic Bulldog Legacy',
+    next: "we've received your message and will respond within one business day with information about our available puppies, pricing, and next steps.",
+  },
+  waitlist: {
+    title: "You're on the Waitlist",
+    intro: 'Exotic Bulldog Legacy has your request',
+    next: "we'll contact you when we have news about a litter. We can't promise a date, and joining the waitlist doesn't reserve a puppy. If your plans change or you have a question, call or text us.",
+  },
+};
+
+export function generateCustomerConfirmationEmail(
+  name: string,
+  kind: CustomerConfirmationKind = 'inquiry',
+): string {
+  const copy = CONFIRMATION_COPY[kind];
+  const { e164: contactPhone, display: contactPhoneDisplay } = CONTACT_DETAILS.phone;
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'mosss73@myyahoo.com';
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
@@ -181,14 +205,14 @@ export function generateCustomerConfirmationEmail(name: string): string {
     <div class="container">
         <div class="header">
             <div style="font-size: 48px; margin-bottom: 20px;">🐾</div>
-            <h1>Thank You for Your Interest!</h1>
-            <p>Your inquiry has been received by Exotic Bulldog Legacy</p>
+            <h1>${copy.title}</h1>
+            <p>${copy.intro}</p>
         </div>
 
         <div class="section">
             <div class="highlight">
                 <h2>What Happens Next?</h2>
-                <p>Hi ${safeName}, we've received your message and will respond within one business day with information about our available puppies, pricing, and next steps.</p>
+                <p>Hi ${safeName}, ${copy.next}</p>
             </div>
         </div>
 
@@ -200,7 +224,7 @@ export function generateCustomerConfirmationEmail(name: string): string {
                         <div class="contact-label">📞 Phone</div>
                         <div style="font-size: 14px; color: #666;">Call or text us</div>
                     </div>
-                    <a href="tel:${contactPhone}" class="contact-value">${contactPhone}</a>
+                    <a href="tel:${contactPhone}" class="contact-value">${contactPhoneDisplay}</a>
                 </div>
                 <div class="contact-item">
                     <div>
@@ -227,12 +251,12 @@ export function generateCustomerConfirmationEmail(name: string): string {
         </div>
 
         <div class="cta">
-            <a href="${siteUrl}" class="btn">🌐 View Available Puppies</a>
+            <a href="${siteUrl}/puppies" class="btn" style="color: #ffffff;">View Available Puppies</a>
         </div>
 
         <div class="footer">
             <p>Questions? Feel free to reach out through any of the contact methods above.</p>
-            <p style="margin-top: 10px; font-size: 12px;">© 2025 Exotic Bulldog Legacy. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 12px;">© ${new Date().getFullYear()} Exotic Bulldog Legacy. All rights reserved.</p>
         </div>
     </div>
 </body>

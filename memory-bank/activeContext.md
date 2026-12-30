@@ -31,36 +31,41 @@
   [full report](../SEO-GSC-report-2026-11-09.md). Full verify skipped for docs-only review.
   _(Note: Subsequent Dec 2026 audits and the `ads_conversion_Contact_Us_1` root cause are recorded in Obsidian.)_
 
-## Released in PR #39: raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
+## In `dev`, not deployed: waitlist confirmation email (Dec 29, 2026, `EBL-T-011`)
+
+- **`sendCustomerConfirmation`** takes `kind: 'inquiry' | 'waitlist'`; `submitContactInquiry` picks it from `contextPath`. The waitlist copy promises no date and no reserved puppy.
+- **Email links:** mail clients recolor links, so button text color is set inline. The phone number is formatted, and the customer button opens `/puppies`.
+- **Checks:** links, lint, typecheck, unit tests (917 passed, 12 skipped), build. Playwright E2E and a real send of the new email weren't run.
+
+## Live (PR #39): raw feeding safety note (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/dry-food-vs-raw-diet-bulldogs`** has a new "How to Handle Raw Food Safely" section (CDC, FDA). The rest is the owner's text and stays as is.
 - **`/blog/high-carb-commercial-dog-food-risks`** is also the owner's text. A rewrite in `b02d714` was undone on Andrii's word, so don't rewrite it again.
 - **`components/blog/article-parts.tsx`** holds the shared section and link components for the scam and color guides.
 - **Dates:** the articles are dated Dec 29, 2026, the release day.
 
-## Released in PR #39: French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
+## Live (PR #39): French Bulldog color guide (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/french-bulldog-colors-genetics-buyers-guide`**, linked from the health test guide. It's last in `LOCAL_POSTS` for the same reason as the scam guide.
 - **Sources read on Dec 29, 2026:** FBDCA standard, AKC (two pages), Animal Genetics (merle, dilute, cocoa, long hair), Merck, the cocoa study, and the abstract of the merle deafness study. UC Davis blocks automated reading, so it isn't cited.
 - **Don't add without the owner's confirmation:** how the kennel pairs merle dogs, its test results, or OFA results.
 - **Checks:** types, lint, links, 914 unit tests, build, and 39 safe Playwright tests passed. Form submission, live Stripe, and admin mutations weren't run.
-- **At release:** set `date` and `publishedAt` to the release day.
+- **Dates:** set to Dec 29, 2026, the release day.
 
-## Released in PR #39: typical prices (Dec 29, 2026)
+## Live (PR #39): typical prices (Dec 29, 2026)
 
 - `lib/config/prices.ts` is the only source for the ranges on `/puppies#prices` and `/faq`. The Full AKC range already includes the $700 breeding rights fee, so don't add it again.
 - **`/locations/cullman-al`** now covers visits, prices, and the waitlist. The URL, title, and H1 are unchanged.
-- **Not in PR #39.** Pushing `dev` adds it to that PR.
 - No `Offer` markup: these are ranges, not a price for a specific puppy.
 
-## Local in `dev`, not deployed: puppy scam guide (Dec 29, 2026, `EBL-T-012`)
+## Live (PR #39): puppy scam guide (Dec 29, 2026, `EBL-T-012`)
 
 - **`/blog/how-to-avoid-bulldog-puppy-scams-alabama`**, linked from `/puppies` and `/faq`. Claims were checked against BBB, FTC, Alaska Cargo, and Delta on Dec 29, 2026; recheck airline rules before reusing them.
 - **Address wording:** the footer and all four `/locations/*` pages now say the street address is shared when a visit is scheduled, not after a deposit (owner rule, Dec 29, 2026).
 - **Order matters:** it's last in `LOCAL_POSTS`, so related links on the French vs English guide (observation window until Jan 23) don't change. A unit test covers this.
-- **At release:** set `date` and `publishedAt` in `lib/blog/local-posts.ts` to the release day.
+- **Dates:** set to Dec 29, 2026, the release day.
 
-## Local in `dev`, not deployed: waitlist page (Dec 29, 2026, `EBL-T-011`)
+## Live (PR #39): waitlist page (Dec 29, 2026, `EBL-T-011`)
 
 - **`/waitlist`** (`?breed=french|english` preselects): free request, no dates, no reserved place, no deposit. `joinWaitlist` composes a message ("Waitlist request: French Bulldog") and calls `submitContactInquiry`, so storage, rate limit, bot check, and both emails are the contact form's. No migration. In the DB, `utm.context_path` is `/waitlist`.
 - **BotID:** `/waitlist` is in `FORM_PATHS` (`instrumentation-client.ts`). Without it real visitors are treated as bots.
@@ -69,12 +74,12 @@
 - **`PromoModal`** is still a stub that saves nothing. Keep it disabled.
 - **Not verified:** a real submission (no staging DB). BotID can only be checked on Vercel: under local `next start` its script returns 404 and both forms show the generic error; `next dev` works.
 
-## Local in `dev`, not deployed: owner facts across the site (Dec 29, 2026, `EBL-T-016d`, `EBL-T-016e`)
+## Live (PR #39): owner facts across the site (Dec 29, 2026, `EBL-T-016d`, `EBL-T-016e`)
 
 - **Contacts:** main number `+17727779757` (calls, SMS, WhatsApp); `+17724044470` is `secondaryPhone` (texts only). The WhatsApp link always follows the main number. `NEXT_PUBLIC_PERSONAL_PHONE` and `NEXT_PUBLIC_WHATSAPP` are no longer read.
 - **Hours:** 10 AM – 9 PM CT daily, labelled as calls and messages; visits by appointment. The `/contact` hours line is static text, so change it together with `DEFAULT_HOURS`.
 - **Copy:** guarantee per contract, delivery by the breeder (no flight nanny), AKC for every puppy, no client portal, no PayPal, no `2019` on `/about`. `/locations/huntsville-al` delivery copy changed too.
-- **Before release:** set `NEXT_PUBLIC_CONTACT_PHONE=+17727779757` in Vercel (the env value overrides the code) and check `NEXT_PUBLIC_CONTACT_HOURS`. CI now has the phone inline. Local `.env.local` still has old values.
+- **Vercel:** `NEXT_PUBLIC_CONTACT_PHONE` is `+17727779757` (the env value overrides the code); `NEXT_PUBLIC_CONTACT_HOURS` is not set. CI now has the phone inline. Local `.env.local` still has old values.
 - **Open:** `/terms` section 5 no longer promises a replacement or deposit return before pickup; it points to the signed contract. Waiting for the owner's answer.
 - **Checks run:** links, lint, typecheck, unit (893 passed, 12 skipped), build, 15 pages at 390 and 1280 px (no overflow, no old facts), safe Playwright set (36 passed, 1 skipped, 2 workers). With default workers, `reservation.spec.ts` deposit test failed twice: the click on the puppy card did not navigate. Old code with 2 workers also passes; cause of the flake not established.
 - **Playwright trap:** `reuseExistingServer` reuses anything on port 3000, including another project's dev server. Check the port first.

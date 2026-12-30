@@ -6,6 +6,7 @@ import { describeVisitSource, parseVisitSource } from '@/lib/attribution/visit-s
 import { CONTACT_DETAILS } from '@/lib/config/contact';
 import { checkInquiryRateLimit } from '@/lib/inquiries/rate-limit';
 import { inquirySubmissionSchema } from '@/lib/inquiries/schema';
+import { WAITLIST_PATH } from '@/lib/inquiries/waitlist';
 import { isLikelyBot } from '@/lib/security/bot-check';
 import { createServiceRoleClient } from '@/lib/supabase/client';
 import { sendOwnerNotification } from '@/lib/emails/owner-notification';
@@ -163,6 +164,7 @@ export async function submitContactInquiry(
     sendCustomerConfirmation({
       name: submission.name,
       email: submission.email,
+      kind: submission.contextPath === WAITLIST_PATH ? 'waitlist' : 'inquiry',
     }),
   ]);
   for (const result of emailResults) {
